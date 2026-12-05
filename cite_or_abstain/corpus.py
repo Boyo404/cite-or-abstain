@@ -114,6 +114,11 @@ NOTE_RE = re.compile(
     r")"
 )
 
+# A block made only of DOF dates and separators: "30-12-2002, 07-06-2005".
+DATES_ONLY_RE = re.compile(
+    r"^(?:DOF\s+)?\d{2}-\d{2}-\d{4}(?:\s*[,.;y]?\s*(?:DOF\s+)?\d{2}-\d{2}-\d{4})*\s*[,.;]?$"
+)
+
 HEADING_RE = re.compile(r"^(CAP[IÍ]TULO|Secci[oó]n)\s+[IVXL]+(?:\s+BIS)?$")
 FRACTION_RE = re.compile(r"^([IVXL]+)\s*\.\s*-?\s")
 FOOTER_RE = re.compile(r"^\d+ de \d+$")
@@ -235,6 +240,22 @@ def parse(text):
             items[-1][1] += " " + text_
             items[-1][2].extend(idx)
             result.page_joins += 1
+            continue
+        if kind == "body" and items and items[-1][0] == "note" and DATES_ONLY_RE.match(text_):
+            # A wrapped note whose dates landed in their own block (source
+            # lines 861-863, art. 5o.): the dates belong to the note.
+            items[-1][1] += " " + text_
+            items[-1][2].extend(idx)
+            continue
+        if kind == "note":
+            # Several notes can share a block, one per line; keep them apart.
+            for i, line in block:
+                s = line.strip()
+                if NOTE_RE.match(s) or not items or items[-1][0] != "note" or i == idx[0]:
+                    items.append(["note", s, [i]])
+                else:
+                    items[-1][1] += " " + s
+                    items[-1][2].append(i)
             continue
         if kind == "heading":
             # "CAPITULO I" and its title can share a block: keep them apart.

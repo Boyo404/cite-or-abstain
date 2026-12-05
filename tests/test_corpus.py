@@ -21,6 +21,7 @@ LEFTOVER = re.compile(
     r"(?:reformad|adicionad|derogad)[ao]s?\s+(?:DOF\s+)?\d{2}-\d{2}-\d{4}"
     r"|Última Reforma DOF|CÁMARA DE DIPUTADOS|Secretaría de Servicios Parlamentarios"
     r"|\b\d+ de 128\b|TRANSITORI|Artículo Primero\.-"
+    r"|\b\d{2}-\d{2}-\d{4}\b"
 )
 
 
@@ -98,6 +99,12 @@ class CommittedCorpusTest(unittest.TestCase):
         self.assertEqual(len(editorial), 1)
         self.assertTrue(editorial[0]["text"].startswith("Nota:"))
 
+    def test_note_continuation_is_not_body(self):
+        # Source lines 861-863: the article note wraps onto a block of dates.
+        art5 = self.by_id["5"]
+        self.assertFalse(art5["paragraphs"][-1]["text"].startswith("30-12-2002"))
+        self.assertTrue(any(n["text"].endswith("30-12-2002, 07-06-2005") for n in art5["notes"]))
+
     def test_last_article_stops_before_transitory_provisions(self):
         last = self.articles[-1]
         self.assertEqual(last["id"], "43")
@@ -164,6 +171,10 @@ Secretaría de Servicios Parlamentarios                          Última Reforma
 
 y aquí termina.
 
+                                   Fracción reformada DOF 01-01-2001, 02-02-2002,
+
+                                                         03-03-2003, 04-04-2004
+
     Nota: El párrafo anterior es una nota editorial de la Cámara.
 
     Artículo 1o.-A BIS. (Se deroga).
@@ -217,8 +228,12 @@ class ParserTest(unittest.TestCase):
 
     def test_notes(self):
         notes = self.by_id["1"]["notes"]
-        self.assertEqual([n["kind"] for n in notes], ["reform", "editorial"])
+        self.assertEqual([n["kind"] for n in notes], ["reform", "reform", "editorial"])
         self.assertEqual(notes[0]["after"], 0)
+        # A block with only dates right after a note continues that note.
+        self.assertEqual(
+            notes[1]["text"], "Fracción reformada DOF 01-01-2001, 02-02-2002, 03-03-2003, 04-04-2004"
+        )
         multi = self.by_id["1-A-BIS"]["notes"][0]["text"]
         self.assertTrue(multi.endswith("21-11-1991. Derogado DOF 15-12-1995"))
 
