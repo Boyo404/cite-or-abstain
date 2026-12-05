@@ -9,8 +9,10 @@ ARTICLES = corpus.load_articles()
 BY_ID = {a["id"]: a for a in ARTICLES}
 INDEX = bm25.BM25Index(ARTICLES)
 Q = "¿Cuál es la tasa general del IVA?"
-GOOD = {"answer": "La tasa es del 16%.", "citations": [{"article_id": "1o.", "quote": "la tasa del 16%"}]}
-BAD = {"answer": "La tasa es del 15%.", "citations": [{"article_id": "1", "quote": "la tasa del 15%"}]}
+GOOD = {"answer": "La tasa es del 16%.",
+        "citations": [{"article_id": "1o.", "quote": "aplicando a los valores que señala esta Ley, la tasa del 16%"}]}
+BAD = {"answer": "La tasa es del 15%.",
+       "citations": [{"article_id": "1", "quote": "aplicando a los valores que señala esta Ley, la tasa del 15%"}]}
 
 
 def search(query="tasa del impuesto", id_=None):
@@ -130,6 +132,13 @@ class AgentTest(unittest.TestCase):
         result, _ = run(script)
         self.assertEqual(result["outcome"], "answer")
 
+    def test_too_short_quote_is_a_failed_attempt_with_a_retry(self):
+        short = {"answer": "16%.", "citations": [{"article_id": "1", "quote": "la tasa del 16%"}]}
+        result, backend = run([respond(get("1")), respond(tool_use("answer", short)), respond(tool_use("answer", GOOD))])
+        self.assertEqual(result["attempts"][0]["problems"][0]["problem"], "quote_too_short")
+        self.assertIn("quote_too_short", last_results(backend, 2)[0]["content"])
+        self.assertEqual(result["outcome"], "answer")
+
     def test_malformed_answer_is_a_failed_attempt(self):
         result, _ = run([respond(get("1")), respond(tool_use("answer", {"answer": "16%"})),
                          respond(tool_use("answer", GOOD))])
@@ -165,7 +174,8 @@ class BaselineTest(unittest.TestCase):
     QUESTION = "tasa del 0% a medicinas de patente y alimentos"
 
     def test_one_search_and_answer_tools_only(self):
-        quote = {"answer": "Tasa 0%.", "citations": [{"article_id": "2-A", "quote": "Medicinas de patente"}]}
+        quote = {"answer": "Tasa 0%.", "citations": [{"article_id": "2-A",
+                                                  "quote": "Medicinas de patente y productos destinados a la alimentación"}]}
         result, backend = run([respond(tool_use("answer", quote))], variant="baseline",
                               question=self.QUESTION, k=5)
         self.assertEqual(result["outcome"], "answer")

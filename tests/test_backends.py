@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTICLES = corpus.load_articles()
 BY_ID = {a["id"]: a for a in ARTICLES}
 INDEX = bm25.BM25Index(ARTICLES)
-GOOD = {"answer": "16%.", "citations": [{"article_id": "1", "quote": "la tasa del 16%"}]}
+GOOD = {"answer": "16%.", "citations": [{"article_id": "1", "quote": "aplicando a los valores que señala esta Ley"}]}
 HEADER = {"model": "scripted", "partition": "desarrollo", "k": 5, "max_turns": 6, "max_chars": 6000}
 FAKE_KEY = "fake-key-for-tests"
 

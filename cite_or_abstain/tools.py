@@ -58,7 +58,8 @@ ANSWER = {
     "name": "answer",
     "description": (
         "Final answer, in Spanish, with at least one citation. Each quote must be copied word for "
-        "word from an article text returned by the tools in this conversation; it is checked."
+        "word from an article text returned by the tools in this conversation, with at least 5 words "
+        "or 25 characters; it is checked."
     ),
     "input_schema": {
         "type": "object",

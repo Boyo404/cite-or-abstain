@@ -4,7 +4,9 @@ A citation is {"article_id": ..., "quote": ...}. It passes when:
   1. the id, normalized with corpus.normalize_id, is an article of the law;
   2. that article came out of the tools in this conversation (search results,
      get_article, or the baseline context);
-  3. the quote is not empty and appears in the article text, comparing with
+  3. the quote has at least MIN_QUOTE_WORDS words or MIN_QUOTE_CHARS
+     characters once whitespace is folded ("quote_too_short" otherwise), and
+     appears in the article text, comparing with
      runs of whitespace folded to one space. Case, accents and punctuation
      must match: the quote is the law's words, not a paraphrase;
   4. the quote appears in the text of that article the model actually
@@ -22,12 +24,19 @@ from .corpus import article_text, normalize_id
 
 Verdict = namedtuple("Verdict", "ok problems")
 
+# A quote must carry enough of the law to be checked: "la tasa" or "16%"
+# would match almost anywhere. Every derogated article quoted whole
+# ("Artículo 13.- (Se deroga).", 26 characters) still passes.
+MIN_QUOTE_WORDS = 5
+MIN_QUOTE_CHARS = 25
+
 PROBLEMS = (
     "no_citations",
     "malformed",
     "unknown_article",
     "not_retrieved",
     "empty_quote",
+    "quote_too_short",
     "quote_not_found",
     "quote_not_in_seen_text",
 )
@@ -67,6 +76,9 @@ def verify_citations(citations, articles_by_id, seen_text):
         if not quote:
             problems.append({"article_id": art_id, "problem": "empty_quote"})
             continue
+        if len(quote.split(" ")) < MIN_QUOTE_WORDS and len(quote) < MIN_QUOTE_CHARS:
+            problems.append({"article_id": art_id, "problem": "quote_too_short"})
+            continue
         if quote not in squash(article_text(articles_by_id[art_id])):
             problems.append({"article_id": art_id, "problem": "quote_not_found"})
         elif not any(quote in squash(piece) for piece in seen_text[art_id]):
@@ -80,6 +92,7 @@ _EXPLAIN = {
     "unknown_article": "this article id does not exist in the law",
     "not_retrieved": "this article was not returned by a tool in this conversation",
     "empty_quote": "the quote is empty",
+    "quote_too_short": "the quote needs at least %d words or %d characters" % (MIN_QUOTE_WORDS, MIN_QUOTE_CHARS),
     "quote_not_found": "the quote is not in the text of this article; copy it word for word",
     "quote_not_in_seen_text": "the quote is in this article but not in the part you received; read it first",
 }

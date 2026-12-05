@@ -53,6 +53,7 @@ Every citation in an answer goes through `cite_or_abstain/verify.py`. A citation
 
 - the article exists in the law, whatever way its number is written;
 - a tool showed that article in this conversation;
+- the quote has at least 5 words or 25 characters, after folding runs of whitespace; a shorter one fails as `quote_too_short`, because "la tasa" or "16%" would match almost anywhere. A derogated article quoted whole ("Artículo 13.- (Se deroga).") passes;
 - the quote appears word for word in the article (only runs of whitespace are folded);
 - the quote appears in the text of that article the model actually received: a search snippet, the pages of it the model read, or the baseline's retrieved articles. A quote that is in the article but outside what the model received fails as `quote_not_in_seen_text`, and counts as a hallucinated citation: the model cited text it did not read.
 
