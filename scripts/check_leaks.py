@@ -42,7 +42,7 @@ SKIP_SUFFIXES = (".pyc",)
 PATTERNS = [
     ("rfc", re.compile(r"\b[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}\b")),
     ("curp", re.compile(r"\b[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d\b")),
-    ("email", re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})")),
+    ("email", re.compile(r"[A-Za-z0-9][A-Za-z0-9._%+-]*@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})")),
     ("home path", re.compile(r"(?i)\b[a-z]:[\\/]{1,2}users[\\/]{1,2}[^\\/\s]+")),
     ("home path", re.compile(r"(?i)(?<![a-z0-9])/(?:[a-z]/users|users|home)/[a-z0-9._-]+/")),
     ("cloud folder", re.compile(r"(?i)\bonedrive\b")),

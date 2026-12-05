@@ -45,6 +45,8 @@ class ScanTextTest(unittest.TestCase):
             "sha256 4d825baa09459a058a3afb5717d30a4bee5fd0e27ab4528fca984df2a4a46e6e",
             GOOD_NAME + " <" + GOOD_EMAIL + ">",
             "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+            # A decorator on an added line of a patch is not an e-mail address.
+            "+@unittest.skipUnless(cond, 'reason')",
         ]
         for text in clean:
             with self.subTest(text=text):
