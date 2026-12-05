@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import os
 import shutil
 import subprocess
@@ -128,7 +130,9 @@ class ScanHistoryTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, not_a_repo, True)
         with self.assertRaises(RuntimeError):
             leaks.scan_history(not_a_repo)
-        self.assertEqual(leaks.main(["--root", not_a_repo]), 2)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(leaks.main(["--root", not_a_repo]), 2)
+        self.assertIn("history: ERROR", out.getvalue())
 
     def test_trailer_in_the_middle_of_a_line(self):
         trailer = "Done. \U0001F916 Generated " + "with [Claude Code](https://claude.com/claude-code)"
