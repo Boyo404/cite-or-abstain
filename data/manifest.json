@@ -1,0 +1,24 @@
+{
+  "anchor_pdf": {
+    "bytes": 1249332,
+    "file": "LIVA.pdf",
+    "sha256": "f2b5b1770441a6a4e48f3ade408f9ff7a3e9c81bd5d529e52484f49e4a8e91a6"
+  },
+  "articles_file": {
+    "count": 80,
+    "derogated": 15,
+    "file": "articles.jsonl",
+    "sha256": "4d825baa09459a058a3afb5717d30a4bee5fd0e27ab4528fca984df2a4a46e6e"
+  },
+  "last_reform_dof": "12-11-2021",
+  "law": "Ley del Impuesto al Valor Agregado",
+  "parser_version": "1",
+  "short_name": "LIVA",
+  "source_text": {
+    "bytes": 441824,
+    "file": "liva__2026-10-02.txt",
+    "sha256": "d4edc7d915f2f3d968eb4a597e903e9325b3ee60bf719c536edc0f69d57847a0"
+  },
+  "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+  "transitory_cut_at_line": 3185
+}

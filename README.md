@@ -1,0 +1,38 @@
+# cite-or-abstain
+
+Work in progress. An agent that answers questions about the Mexican VAT law (Ley del Impuesto al Valor Agregado) with a quoted, checked article, or abstains.
+
+This first stage has the corpus and the retriever. The agent, the citation verifier and the evaluation come next.
+
+## What is here
+
+- `cite_or_abstain/corpus.py` splits the official text into its 80 articles with canonical ids (`1-A-BIS`, `18-H-QUATER`). It removes page headers and footers, moves reform notes ("Párrafo reformado DOF ...") into metadata, marks the 15 derogated articles and cuts the transitory provisions. It never rewrites the words of the law.
+- `cite_or_abstain/bm25.py` is BM25 over the opening text and each fraction of every article; an article takes the score of its best fraction. When a question names an article ("artículo 5o.-A"), that article comes first.
+- `data/articles.jsonl` and `data/manifest.json` hold the split law. The manifest records the SHA-256 of the source text and of the official PDF it came from.
+- `build_corpus.py` rebuilds `data/` from the text of the official PDF; `--check` fails if the committed files are out of date.
+- `scripts/check_leaks.py` scans the tree and the whole git history for personal data, local paths, keys, the wrong commit author and model trailers.
+
+Standard library only. No network and no API key.
+
+## Run
+
+```
+python -I -m unittest -v
+python -I scripts/check_leaks.py
+```
+
+To check the corpus against the source text, download the PDF from the Chamber of Deputies, extract it with `pdftotext -layout -enc UTF-8`, and run:
+
+```
+python -I build_corpus.py --text liva.txt --pdf LIVA.pdf --check
+```
+
+## Limits
+
+- The text is the one in force at the date in the manifest (last reform DOF 12-11-2021). It is not tax advice.
+- Paragraphs that follow the last fraction of an article are indexed with that fraction.
+- BM25 matches words, not meaning; colloquial questions are expected to be harder. The evaluation will measure it.
+
+## License
+
+MIT. The law itself is not protected by copyright in Mexico (Ley Federal del Derecho de Autor, art. 14, fracción VIII).
