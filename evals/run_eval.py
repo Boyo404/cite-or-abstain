@@ -30,8 +30,12 @@ Metric definitions (counts are runs: questions x repeats, per variant):
                       least one expected article / answerable runs
   citation precision  citations of verified answers to answerable questions
                       that name an expected article / all those citations
-  correct abstention  sin_respuesta runs that end in abstention (voluntary or
-                      forced) / sin_respuesta runs
+  correct abstention  sin_respuesta runs that end in a deliberate abstention:
+                      the model's own, or forced by the verifier after a retry
+                      / sin_respuesta runs
+  ended by a failure  sin_respuesta runs cut by a refusal, max_tokens, the turn
+                      limit or a stop without a decision; they do not score as
+                      correct abstentions / sin_respuesta runs
   answered w/o basis  sin_respuesta runs that end in a verified answer
   wrongful abstention answerable runs that end in abstention / answerable runs
   hallucination, first attempt   runs whose first answer failed the verifier
@@ -74,6 +78,8 @@ RESULTS = os.path.join(ROOT, "evals", "results")
 DEFAULT_MODEL = "claude-haiku-5-5"
 ANSWERABLE = ("juridica", "coloquial", "derogado")
 RECALL_TYPES = ("juridica", "coloquial")
+# Forced abstentions that are a decision of the pipeline, not a failure of the run.
+DELIBERATE_CAUSES = (None, "verification")
 SCRIPTED_USAGE = {}  # usage the scripted stand-in reports per call (tests set it)
 ERROR_PREFIX = "error: "
 
@@ -178,7 +184,10 @@ def compute_metrics(runs, questions_by_id, model, prices):
             "runs": len(rs),
             "correct": (sum(1 for r in answered if exp(r) & {c["article_id"] for c in r["citations"]}), len(ans)),
             "citation_precision": (len(good_cites), len(cites)),
-            "correct_abstention": (sum(1 for r in una if r["outcome"] == "abstain"), len(una)),
+            "correct_abstention": (
+                sum(1 for r in una if r["outcome"] == "abstain" and r["cause"] in DELIBERATE_CAUSES), len(una)),
+            "failed_unanswerable": (
+                sum(1 for r in una if r["outcome"] == "abstain" and r["cause"] not in DELIBERATE_CAUSES), len(una)),
             "answered_unanswerable": (sum(1 for r in una if r["outcome"] == "answer"), len(una)),
             "wrongful_abstention": (sum(1 for r in ans if r["outcome"] == "abstain"), len(ans)),
             "hallucination_first": (sum(1 for r in tried if not r["attempts"][0]["ok"]), len(tried)),
@@ -261,6 +270,8 @@ def render_markdown(meta, recall, metrics, review):
         ("Correct article (answerable)", _frac(a["correct"]), _frac(b["correct"])),
         ("Citation precision", _frac(a["citation_precision"]), _frac(b["citation_precision"])),
         ("Correct abstention (no answer in the law)", _frac(a["correct_abstention"]), _frac(b["correct_abstention"])),
+        ("Ended by a failure, no answer in the law (refusal, max_tokens, turn limit, no decision)",
+         _frac(a["failed_unanswerable"]), _frac(b["failed_unanswerable"])),
         ("Answered without basis in the law", _frac(a["answered_unanswerable"]), _frac(b["answered_unanswerable"])),
         ("Wrongful abstention (answerable)", _frac(a["wrongful_abstention"]), _frac(b["wrongful_abstention"])),
         ("Hallucinated citation, first attempt", _frac(a["hallucination_first"]), _frac(b["hallucination_first"])),

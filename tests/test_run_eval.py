@@ -76,7 +76,8 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(a["correct_abstention"], (1, 2))
         self.assertEqual(a["answered_unanswerable"], (1, 2))
         self.assertEqual(a["wrongful_abstention"], (0, 2))
-        self.assertEqual(b["correct_abstention"], (2, 2))
+        self.assertEqual(b["correct_abstention"], (1, 2))  # U2 ran out of turns: a failure, not a correct abstention
+        self.assertEqual(b["failed_unanswerable"], (1, 2))
         self.assertEqual(b["wrongful_abstention"], (1, 2))
         self.assertEqual(b["forced"], {"turn_limit": 1})
         self.assertEqual(a["forced"], {"verification": 1})
@@ -86,6 +87,20 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(a["hallucination_first"], (2, 4))
         self.assertEqual(a["hallucination_last"], (1, 4))
         self.assertEqual(self.m["baseline"]["hallucination_first"], (0, 1))
+
+    def test_only_deliberate_abstentions_score_as_correct(self):
+        runs = [run("agentic", "U2", "sin_respuesta", outcome="abstain", attempts=(), repeat=1)]
+        runs.append(run("agentic", "U2", "sin_respuesta", outcome="abstain", forced=True, cause="verification",
+                        attempts=(False, False), repeat=2))
+        for n, cause in enumerate(("refusal", "max_tokens", "turn_limit", "no_decision"), 3):
+            runs.append(run("agentic", "U2", "sin_respuesta", outcome="abstain", forced=True, cause=cause,
+                            attempts=(), repeat=n))
+        a = run_eval.compute_metrics(runs, QUESTIONS, "m", PRICES)["agentic"]
+        self.assertEqual(a["correct_abstention"], (2, 6))
+        self.assertEqual(a["failed_unanswerable"], (4, 6))
+        md = run_eval.render_markdown(dict(MarkdownTest.META), None,
+                                      run_eval.compute_metrics(runs, QUESTIONS, "m", PRICES), [])
+        self.assertIn("Ended by a failure, no answer in the law", md)
 
     def test_after_the_retry_counts_only_runs_that_retried(self):
         runs = [
