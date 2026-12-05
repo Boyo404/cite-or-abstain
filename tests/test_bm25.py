@@ -43,6 +43,13 @@ class MentionTest(unittest.TestCase):
             "Artículo 18-H QUÁTER, fracción II": ["18-H-QUATER"],
             "el artículo 5o. fracción V": ["5"],
             "arte moderno 5": [],
+            # Other laws: no shortcut into the VAT law.
+            "¿Qué dice el artículo 9 de la LISR?": [],
+            "artículo 5o. del Reglamento de la Ley del IVA": [],
+            "artículo 17-A del Código Fiscal de la Federación": [],
+            "art. 29 del CFF y el artículo 32 de la LIVA": ["32"],
+            "artículo 2o.-A de la Ley del Impuesto al Valor Agregado": ["2-A"],
+            "artículo 1o.-A de esta Ley": ["1-A"],
             "sin artículo": [],
         }
         for query, expected in cases.items():

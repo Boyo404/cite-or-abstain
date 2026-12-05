@@ -55,10 +55,28 @@ _MENTION_RE = re.compile(
 )
 
 
+# Another law or regulation named right after the article: "artículo 9 de la
+# LISR", "del Reglamento", "del Código Fiscal". Matched on folded text. "Ley del
+# IVA", "Ley del Impuesto al Valor Agregado", "LIVA" and "esta Ley" do not count.
+_OTHER_LAW_RE = re.compile(
+    r"\b(?:lisr|cff|lieps|lfd|cpeum|rmf|rlisr|rliva|rcff|reglamento|codigo|constitucion|miscelanea"
+    r"|ley(?!\s+del?\s+(?:iva|impuesto\s+al\s+valor))\s+(?:del?|federal|general|sobre|aduanera|organica))\b"
+)
+
+
 def mentioned_articles(query):
-    """Canonical ids the query names explicitly, in order, without repeats."""
+    """Canonical ids of the VAT law that the query names, in order, without repeats.
+
+    A mention followed by the name of another law or regulation is skipped:
+    "artículo 9 de la LISR" is not article 9 of this law.
+    """
     out = []
-    for m in _MENTION_RE.finditer(query):
+    mentions = list(_MENTION_RE.finditer(query))
+    for n, m in enumerate(mentions):
+        end = mentions[n + 1].start() if n + 1 < len(mentions) else len(query)
+        tail = fold(query[m.end():min(end, m.end() + 80)])
+        if _OTHER_LAW_RE.search(tail):
+            continue
         art_id = normalize_id(m.group(1))
         if art_id and art_id not in out:
             out.append(art_id)
