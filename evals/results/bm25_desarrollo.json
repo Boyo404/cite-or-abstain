@@ -1,0 +1,284 @@
+{
+  "articles_sha256": "899f2a1a8d50116b4c0d1dede9cf4758cfbc187142876d62e1103d855ce7a3ef",
+  "dataset_sha256": "db104ce985a2defa2283ab7a9677008d6844c5db6ccf8c46beb3d3a313624d5d",
+  "partition": "desarrollo",
+  "per_question": [
+    {
+      "expected": [
+        "4-A"
+      ],
+      "first_hit_rank": 1,
+      "id": "J03",
+      "ranked": [
+        "4-A",
+        "1",
+        "5",
+        "2-A",
+        "4",
+        "32",
+        "7",
+        "39",
+        "5-A",
+        "24"
+      ],
+      "tipo": "juridica",
+      "via": [
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25"
+      ]
+    },
+    {
+      "expected": [
+        "5"
+      ],
+      "first_hit_rank": 1,
+      "id": "J04",
+      "ranked": [
+        "5",
+        "5-B",
+        "18-B",
+        "3",
+        "5-A",
+        "4",
+        "15",
+        "18-M",
+        "5-D",
+        "30"
+      ],
+      "tipo": "juridica",
+      "via": [
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25"
+      ]
+    },
+    {
+      "expected": [
+        "10"
+      ],
+      "first_hit_rank": 1,
+      "id": "J06",
+      "ranked": [
+        "10",
+        "24",
+        "11",
+        "21",
+        "29",
+        "18-C",
+        "4-A",
+        "16",
+        "14",
+        "25"
+      ],
+      "tipo": "juridica",
+      "via": [
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25"
+      ]
+    },
+    {
+      "expected": [
+        "18-H-BIS"
+      ],
+      "first_hit_rank": 3,
+      "id": "J09",
+      "ranked": [
+        "16",
+        "18-D",
+        "18-H-BIS",
+        "18-I",
+        "18-J",
+        "18-E",
+        "1-A-BIS",
+        "18-C",
+        "29",
+        "32"
+      ],
+      "tipo": "juridica",
+      "via": [
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25"
+      ]
+    },
+    {
+      "expected": [
+        "15"
+      ],
+      "first_hit_rank": null,
+      "id": "C05",
+      "ranked": [
+        "18-J"
+      ],
+      "tipo": "coloquial",
+      "via": [
+        "bm25"
+      ]
+    },
+    {
+      "expected": [
+        "20"
+      ],
+      "first_hit_rank": null,
+      "id": "C06",
+      "ranked": [
+        "18-D",
+        "15",
+        "18-J"
+      ],
+      "tipo": "coloquial",
+      "via": [
+        "bm25",
+        "bm25",
+        "bm25"
+      ]
+    },
+    {
+      "expected": [
+        "24",
+        "25"
+      ],
+      "first_hit_rank": null,
+      "id": "C09",
+      "ranked": [
+        "18-J",
+        "18-E",
+        "18-D",
+        "18-H-BIS",
+        "18-I",
+        "29",
+        "16",
+        "10",
+        "1-A-BIS",
+        "18-A"
+      ],
+      "tipo": "coloquial",
+      "via": [
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25"
+      ]
+    },
+    {
+      "expected": [
+        "1"
+      ],
+      "first_hit_rank": 4,
+      "id": "C14",
+      "ranked": [
+        "18-J",
+        "18-D",
+        "1-C",
+        "1",
+        "19",
+        "18-K",
+        "5-C",
+        "18-F",
+        "9",
+        "18-M"
+      ],
+      "tipo": "coloquial",
+      "via": [
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25",
+        "bm25"
+      ]
+    }
+  ],
+  "retriever": "bm25 k1=1.5 b=0.75, article shortcut on",
+  "summary": {
+    "coloquial": {
+      "n": 4,
+      "recall@1": {
+        "found": 0,
+        "value": 0.0
+      },
+      "recall@10": {
+        "found": 1,
+        "value": 0.25
+      },
+      "recall@5": {
+        "found": 1,
+        "value": 0.25
+      }
+    },
+    "juridica": {
+      "n": 4,
+      "recall@1": {
+        "found": 3,
+        "value": 0.75
+      },
+      "recall@10": {
+        "found": 4,
+        "value": 1.0
+      },
+      "recall@5": {
+        "found": 4,
+        "value": 1.0
+      }
+    },
+    "total": {
+      "n": 8,
+      "recall@1": {
+        "found": 3,
+        "value": 0.375
+      },
+      "recall@10": {
+        "found": 5,
+        "value": 0.625
+      },
+      "recall@5": {
+        "found": 5,
+        "value": 0.625
+      }
+    }
+  },
+  "types": [
+    "juridica",
+    "coloquial"
+  ]
+}
