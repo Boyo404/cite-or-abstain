@@ -284,6 +284,12 @@ class PricingTest(unittest.TestCase):
             guard.complete("s", [], [])
         self.assertEqual(len(inner.requests), 1)
 
+    def test_budget_cap_must_be_finite_and_positive(self):
+        for cap in (float("nan"), float("inf"), 0, -1):
+            with self.subTest(cap=cap):
+                with self.assertRaises(ValueError):
+                    pricing.BudgetBackend(scripted.ScriptedBackend([]), model="m", max_usd=cap, prices=self.PRICES)
+
     def test_budget_needs_a_price(self):
         with self.assertRaises(pricing.PriceUnknown):
             pricing.BudgetBackend(scripted.ScriptedBackend([]), model="other", max_usd=1, prices=self.PRICES)

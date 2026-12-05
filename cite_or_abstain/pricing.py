@@ -8,6 +8,8 @@ as copied in the project plan (section 6). [confirmar] on the official
 pricing page before the live run.
 """
 
+import math
+
 PRICES_AS_OF = "2026-11-03"
 
 PRICES = {
@@ -63,6 +65,9 @@ class BudgetBackend:
     """
 
     def __init__(self, inner, model, max_usd, prices=PRICES):
+        if isinstance(max_usd, bool) or not isinstance(max_usd, (int, float)) or not math.isfinite(max_usd) \
+                or max_usd <= 0:
+            raise ValueError("max_usd must be a finite amount above 0, got %r" % (max_usd,))
         if prices.get(model) is None or prices[model].get("input") is None or prices[model].get("output") is None:
             raise PriceUnknown("no price for %s in pricing.PRICES; --max-usd cannot be enforced" % model)
         self.inner = inner

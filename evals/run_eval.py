@@ -282,6 +282,17 @@ def render_markdown(meta, recall, metrics, review):
 # -- main --------------------------------------------------------------------
 
 
+def positive_usd(text):
+    """A finite amount above zero: "nan" would make every comparison false and lift the cap."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError("not a number: %r" % text)
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError("must be a finite amount above 0, got %r" % text)
+    return value
+
+
 def parse_args(argv):
     ap = argparse.ArgumentParser(description="Evaluate the agent and the one-search baseline.")
     ap.add_argument("--backend", choices=("anthropic", "scripted", "replay"), default="replay")
@@ -291,7 +302,7 @@ def parse_args(argv):
     ap.add_argument("--i-know-this-is-holdout", action="store_true", dest="holdout_ok",
                     help="required to touch the held-out partition (run it once, at the end)")
     ap.add_argument("--repeats", type=int, default=1)
-    ap.add_argument("--max-usd", type=float, default=None, help="stop the run once this much is spent")
+    ap.add_argument("--max-usd", type=positive_usd, default=None, help="stop the run once this much is spent")
     ap.add_argument("--k", type=int, default=5, help="articles per search, both variants")
     ap.add_argument("--max-turns", type=int, default=agent.DEFAULT_MAX_TURNS)
     ap.add_argument("--max-chars", type=int, default=6000, help="characters per get_article page")

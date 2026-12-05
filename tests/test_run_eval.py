@@ -246,6 +246,17 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("no price", out)
 
+    def test_max_usd_must_be_finite_and_positive(self):
+        prices = {"scripted": {"input": 1.0, "output": 1.0, "cache_read": None, "cache_write": None,
+                               "max_prompt_tokens": None}}
+        with mock.patch.object(pricing, "PRICES", prices), \
+                mock.patch.object(run_eval, "SCRIPTED_USAGE", {"input_tokens": 1000, "output_tokens": 0}):
+            for value in ("nan", "inf", "0", "-1", "abc"):
+                with self.subTest(value=value):
+                    with self.assertRaises(SystemExit) as ctx:
+                        quiet(run_eval.main, ["--backend", "scripted", "--dataset", self.toy, "--max-usd", value])
+                    self.assertEqual(ctx.exception.code, 2)
+
     def test_budget_cut_marks_the_run_partial(self):
         prices = {"scripted": {"input": 1.0, "output": 1.0, "cache_read": None, "cache_write": None,
                                "max_prompt_tokens": None}}
