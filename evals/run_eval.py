@@ -20,6 +20,10 @@ Backends:
 Held-out questions: --partition reserva refuses to run without
 --i-know-this-is-holdout. The partition is filtered before anything else.
 
+Exit codes: 0 complete; 2 refused (settings, cassette, holdout); 3 stopped by
+the spending cap; 4 stopped by an API or network error. With 3 and 4 the
+table of the runs that finished is still printed, marked PARTIAL.
+
 Metric definitions (counts are runs: questions x repeats, per variant):
   answerable          tipo juridica, coloquial or derogado (an article is expected)
   correct article     answerable runs that end in a verified answer citing at
@@ -71,6 +75,7 @@ DEFAULT_MODEL = "claude-haiku-5-5"
 ANSWERABLE = ("juridica", "coloquial", "derogado")
 RECALL_TYPES = ("juridica", "coloquial")
 SCRIPTED_USAGE = {}  # usage the scripted stand-in reports per call (tests set it)
+ERROR_PREFIX = "error: "
 
 _spec = importlib.util.spec_from_file_location("measure_bm25", os.path.join(ROOT, "evals", "measure_bm25.py"))
 measure_bm25 = importlib.util.module_from_spec(_spec)
@@ -102,7 +107,8 @@ class Stop(Exception):
 def run_questions(questions, make_agent, model, repeats, progress=None, recorder=None):
     """Every question x repeat x variant. Returns (runs, stop reason or None).
 
-    A run cut by the budget is dropped, so every run kept is complete. With a
+    A run cut by the budget or by an API error is dropped, so every run kept is
+    complete, and the reason is returned instead of raised. With a
     recorder, a cached run whose requests stop matching is restarted live from
     its first call, and every run that ends is marked complete in the cassette.
     """
@@ -119,6 +125,10 @@ def run_questions(questions, make_agent, model, repeats, progress=None, recorder
                         result = make_agent(variant).run(q["pregunta"], key=key)
                 except (pricing.BudgetExceeded, pricing.PriceUnknown) as exc:
                     return runs, "%s: %s" % (type(exc).__name__, exc)
+                except (replay.CassetteMiss, replay.CassetteMismatch):
+                    raise  # a stale cassette is a usage error, not a partial run
+                except Exception as exc:  # an API or network error: keep what finished
+                    return runs, "%s%s: %s" % (ERROR_PREFIX, type(exc).__name__, str(exc)[:300])
                 if recorder is not None:
                     recorder.finish_run(key)
                 result.update(question_id=q["id"], tipo=q["tipo"], repeat=repeat, key=key)
@@ -439,7 +449,9 @@ def main(argv=None):
         with open(base + ".json", "w", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(record, ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n")
         print("saved %s.md and .json" % rel(base))
-    return 0 if stop is None else 3
+    if stop is None:
+        return 0
+    return 4 if stop.startswith(ERROR_PREFIX) else 3
 
 
 if __name__ == "__main__":

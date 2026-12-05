@@ -246,6 +246,32 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("no price", out)
 
+    def test_api_error_prints_the_partial_table_and_fails(self):
+        real = run_eval.scripted.mechanical_policy
+
+        def failing_after(n):
+            def factory(usage=None):
+                policy, calls = real(usage), []
+
+                def wrapped(system, messages, tools):
+                    calls.append(1)
+                    if len(calls) > n:
+                        raise ConnectionError("simulated API outage")
+                    return policy(system, messages, tools)
+                return wrapped
+            return factory
+
+        cassette = os.path.join(self.tmp.name, "cut.jsonl")
+        with mock.patch.object(run_eval.scripted, "mechanical_policy", failing_after(4)):
+            code, out = quiet(run_eval.main, ["--backend", "scripted", "--dataset", self.toy, "--record", cassette])
+        self.assertEqual(code, 4)
+        self.assertIn("PARTIAL", out)
+        self.assertIn("ConnectionError: simulated API outage", out)
+        self.assertIn("| Runs | 1 | 1 |", out)  # T01 in both variants finished before the outage
+        with open(cassette, encoding="utf-8") as fh:
+            runs = [json.loads(l)["key"] for l in fh if '"type": "run"' in l]
+        self.assertEqual(runs, ["scripted|agentic|T01|1", "scripted|baseline|T01|1"])
+
     def test_max_usd_must_be_finite_and_positive(self):
         prices = {"scripted": {"input": 1.0, "output": 1.0, "cache_read": None, "cache_write": None,
                                "max_prompt_tokens": None}}
