@@ -180,6 +180,31 @@ class MainTest(unittest.TestCase):
         table = lambda text: text[text.index("| Metric"):]
         self.assertEqual(table(replayed), table(live))
 
+    def test_replay_without_model_uses_the_only_cassette_of_the_partition(self):
+        with mock.patch.object(run_eval, "CASSETTES", self.tmp.name):
+            fixture = os.path.join(self.tmp.name, "scripted-desarrollo.jsonl")
+            self.assertEqual(quiet(run_eval.main, ["--backend", "scripted", "--dataset", self.toy,
+                                                   "--record", fixture])[0], 0)
+            code, out = quiet(run_eval.main, ["--backend", "replay", "--dataset", self.toy])
+            self.assertEqual(code, 0, out)
+            self.assertIn("scripted-desarrollo.jsonl", out)
+            with open(os.path.join(self.tmp.name, "other-desarrollo.jsonl"), "w", encoding="utf-8") as fh:
+                fh.write("")
+            code, out = quiet(run_eval.main, ["--backend", "replay", "--dataset", self.toy])
+            self.assertEqual(code, 2)
+            self.assertIn("--model", out)
+
+    def test_stale_or_incomplete_cassette_exits_cleanly(self):
+        cassette = os.path.join(self.tmp.name, "fixture.jsonl")
+        quiet(run_eval.main, ["--backend", "scripted", "--dataset", self.toy, "--record", cassette])
+        with open(cassette, encoding="utf-8") as fh:
+            lines = [l for l in fh if '"type": "run"' not in l or '|T01|' not in l]
+        with open(cassette, "w", encoding="utf-8", newline="\n") as fh:
+            fh.writelines(lines)
+        code, out = quiet(run_eval.main, ["--backend", "replay", "--dataset", self.toy, "--cassette", cassette])
+        self.assertEqual(code, 2)
+        self.assertIn("record the cassette again", out)
+
     def test_live_backend_needs_a_cap_and_a_price(self):
         code, out = quiet(run_eval.main, ["--backend", "anthropic", "--dataset", self.toy])
         self.assertEqual(code, 2)

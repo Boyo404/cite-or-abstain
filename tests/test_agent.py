@@ -99,6 +99,14 @@ class AgentTest(unittest.TestCase):
         result, _ = run([respond(tool_use("answer", GOOD), stop_reason="refusal")])
         self.assertEqual(result["cause"], "refusal")
 
+    def test_tools_run_only_on_a_tool_use_stop(self):
+        # A call cut by max_tokens can carry a truncated tool call: never run it.
+        cut = {"answer": "La tasa", "citations": [{"article_id": "1", "quote": "la ta"}]}
+        result, _ = run([respond(get("1")), respond(tool_use("answer", cut), stop_reason="max_tokens")])
+        self.assertEqual((result["outcome"], result["forced"], result["cause"]), ("abstain", True, "max_tokens"))
+        self.assertEqual(result["attempts"], [])
+        self.assertEqual(result["tool_calls"], [{"name": "get_article", "input": {"article_id": "1"}}])
+
     def test_every_tool_use_gets_a_result(self):
         script = [
             respond(search(id_="a"), tool_use("answer", BAD, "b"), get("1", "c")),

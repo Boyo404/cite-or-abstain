@@ -116,7 +116,8 @@ class Agent:
             if response.stop_reason == "refusal":
                 return finish("abstain", True, "refusal")
             uses = [b for b in response.content if b["type"] == "tool_use"]
-            if not uses:
+            if response.stop_reason != "tool_use" or not uses:
+                # Tools run only on a tool_use stop: any other stop can cut a call off.
                 return finish("abstain", True, "max_tokens" if response.stop_reason == "max_tokens" else "no_decision")
             messages.append({"role": "assistant", "content": response.assistant_content()})
 

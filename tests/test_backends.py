@@ -42,12 +42,49 @@ class CassetteTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def record(self):
+    KEY = "scripted|agentic|X01|1"
+
+    def record(self, finish=True, cache=None, live=None):
         writer = replay.CassetteWriter(self.path, HEADER)
-        backend = replay.RecordingBackend(scripted.ScriptedBackend(script()), writer)
+        live = live or scripted.ScriptedBackend(script())
+        backend = replay.RecordingBackend(live, writer, cache=cache)
         result = run_agent(backend)
+        if finish:
+            backend.finish_run(self.KEY)
         writer.close()
         return result
+
+    def test_incomplete_run_is_not_replayed(self):
+        self.record(finish=False)
+        with self.assertRaises(replay.CassetteMiss):
+            run_agent(replay.ReplayBackend(self.path))
+
+    def test_live_cache_reruns_an_incomplete_run_from_scratch(self):
+        self.record(finish=False)
+        live = scripted.ScriptedBackend(script())
+        self.record(cache=replay.load_cassette(self.path)[1], live=live)
+        self.assertEqual(len(live.requests), 3)
+        self.assertEqual(run_agent(replay.ReplayBackend(self.path))["outcome"], "answer")
+
+    def test_divergence_restarts_the_run_live(self):
+        self.record()
+        cache = replay.load_cassette(self.path)[1]
+        cache[(self.KEY, 1)] = ("0" * 64, cache[(self.KEY, 1)][1])  # as if the tool output had changed
+        writer = replay.CassetteWriter(self.path, HEADER)
+        live = scripted.ScriptedBackend(script())
+        backend = replay.RecordingBackend(live, writer, cache=cache)
+        with self.assertRaises(replay.CacheDiverged):
+            run_agent(backend)
+        self.assertEqual(live.requests, [])  # nothing live was mixed into a cached history
+        backend.restart(self.KEY)
+        result = run_agent(backend)
+        backend.finish_run(self.KEY)
+        writer.close()
+        self.assertEqual(len(live.requests), 3)
+        self.assertEqual(run_agent(replay.ReplayBackend(self.path)), result)
+        with open(self.path, encoding="utf-8") as fh:
+            takes = {json.loads(l).get("take") for l in fh} - {None}
+        self.assertEqual(takes, {1, 2})
 
     def test_replay_reproduces_the_run(self):
         recorded = self.record()
@@ -64,7 +101,7 @@ class CassetteTest(unittest.TestCase):
         rows = [json.loads(l, parse_constant=no_constants) for l in lines]
         self.assertEqual(rows[0]["type"], "header")
         self.assertEqual(rows[0]["model"], "scripted")
-        self.assertEqual(len(rows), 4)
+        self.assertEqual([r["type"] for r in rows], ["header", "call", "call", "call", "run"])
         self.assertNotIn(self.tmp.name, "\n".join(lines))
 
     def test_writer_refuses_infinity(self):
@@ -72,7 +109,7 @@ class CassetteTest(unittest.TestCase):
         bad = Response([{"type": "text", "text": "x"}], "end_turn")
         bad.latency_ms = float("inf")
         with self.assertRaises(ValueError):
-            writer.write_call("k", 0, "0" * 64, bad)
+            writer.write_call("k", 1, 0, "0" * 64, bad)
         writer.close()
 
     def test_changed_request_is_an_error_not_a_network_call(self):

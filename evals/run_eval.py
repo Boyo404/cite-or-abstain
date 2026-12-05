@@ -7,13 +7,15 @@
 Backends:
   anthropic  the live API. Needs --max-usd and a price for the model in
              cite_or_abstain/pricing.py. Every call is recorded in
-             evals/cassettes/<model>-<partition>.jsonl, and a call already in
-             that cassette with the same request is served from it, not paid
-             again.
+             evals/cassettes/<model>-<partition>.jsonl. A run already complete
+             in that cassette, with the same requests, is served from it and
+             not paid again; if its requests stop matching, the run is redone
+             live from its first call.
   scripted   a mechanical stand-in (backends/scripted.py), no model. Only for
              the offline fixture; its numbers say nothing about any model.
-  replay     answers from a cassette (--cassette, or the default path for
-             --model); fails if an entry is missing or the request changed.
+  replay     answers from a cassette: --cassette, or <model>-<partition>.jsonl
+             for --model, or the only cassette of the partition. Fails if a
+             run is missing or incomplete or a request changed.
 
 Held-out questions: --partition reserva refuses to run without
 --i-know-this-is-holdout. The partition is filtered before anything else.
@@ -94,10 +96,12 @@ class Stop(Exception):
     pass
 
 
-def run_questions(questions, make_agent, model, repeats, progress=None):
+def run_questions(questions, make_agent, model, repeats, progress=None, recorder=None):
     """Every question x repeat x variant. Returns (runs, stop reason or None).
 
-    A run cut by the budget is dropped, so every run kept is complete.
+    A run cut by the budget is dropped, so every run kept is complete. With a
+    recorder, a cached run whose requests stop matching is restarted live from
+    its first call, and every run that ends is marked complete in the cassette.
     """
     runs = []
     for repeat in range(1, repeats + 1):
@@ -105,9 +109,15 @@ def run_questions(questions, make_agent, model, repeats, progress=None):
             for variant in agent.VARIANTS:
                 key = run_key(model, variant, q["id"], repeat)
                 try:
-                    result = make_agent(variant).run(q["pregunta"], key=key)
+                    try:
+                        result = make_agent(variant).run(q["pregunta"], key=key)
+                    except replay.CacheDiverged:
+                        recorder.restart(key)
+                        result = make_agent(variant).run(q["pregunta"], key=key)
                 except (pricing.BudgetExceeded, pricing.PriceUnknown) as exc:
                     return runs, "%s: %s" % (type(exc).__name__, exc)
+                if recorder is not None:
+                    recorder.finish_run(key)
                 result.update(question_id=q["id"], tipo=q["tipo"], repeat=repeat, key=key)
                 runs.append(result)
                 if progress:
@@ -300,8 +310,20 @@ def main(argv=None):
     writer = None
     cassette_rel = None
     header = {"partition": args.partition, "k": args.k, "max_turns": args.max_turns, "max_chars": args.max_chars}
+    recorder = None
     if args.backend == "replay":
-        path = args.cassette or os.path.join(CASSETTES, "%s-%s.jsonl" % (args.model or DEFAULT_MODEL, args.partition))
+        path = args.cassette
+        if path is None and args.model:
+            path = os.path.join(CASSETTES, "%s-%s.jsonl" % (args.model, args.partition))
+        if path is None:
+            suffix = "-%s.jsonl" % args.partition
+            found = sorted(n for n in (os.listdir(CASSETTES) if os.path.isdir(CASSETTES) else [])
+                           if n.endswith(suffix))
+            if len(found) != 1:
+                print("replay: %s cassettes for %s (%s); pick one with --model or --cassette" % (
+                    "no" if not found else len(found), args.partition, ", ".join(found) or "none"), file=sys.stderr)
+                return 2
+            path = os.path.join(CASSETTES, found[0])
         try:
             backend = replay.ReplayBackend(path)
         except (FileNotFoundError, replay.CassetteMismatch) as exc:
@@ -351,7 +373,7 @@ def main(argv=None):
             cache = None if fresh or not os.path.exists(record_path) else replay.load_cassette(record_path)[1]
             writer = replay.CassetteWriter(record_path, dict(header, model=model, recorded_at=date,
                                                              backend=args.backend), fresh=fresh)
-            backend = replay.RecordingBackend(inner, writer, cache=cache)
+            backend = recorder = replay.RecordingBackend(inner, writer, cache=cache)
             cassette_rel = rel(record_path)
 
     questions = load_questions(args.dataset, args.partition)
@@ -365,7 +387,10 @@ def main(argv=None):
                            max_chars=args.max_chars)
 
     try:
-        runs, stop = run_questions(questions, make_agent, model, args.repeats)
+        runs, stop = run_questions(questions, make_agent, model, args.repeats, recorder=recorder)
+    except (replay.CassetteMiss, replay.CassetteMismatch) as exc:
+        print("replay: %s" % exc, file=sys.stderr)
+        return 2
     finally:
         if writer:
             writer.close()
