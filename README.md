@@ -2,7 +2,7 @@
 
 Work in progress. An agent that answers questions about the Mexican VAT law (Ley del Impuesto al Valor Agregado) with a quoted, checked article, or abstains.
 
-This first stage has the corpus and the retriever. The agent, the citation verifier and the evaluation come next.
+The corpus, the retriever, the agent, the citation verifier and the evaluation harness are in place. No live model run has been recorded yet, so there are no results to report.
 
 ## What is here
 
@@ -10,15 +10,31 @@ This first stage has the corpus and the retriever. The agent, the citation verif
 - `cite_or_abstain/bm25.py` is BM25 over the opening text and each fraction of every article; an article takes the score of its best fraction. When a question names an article ("artículo 5o.-A"), that article comes first.
 - `data/articles.jsonl` and `data/manifest.json` hold the split law. The manifest records the SHA-256 of the source text and of the official PDF it came from.
 - `build_corpus.py` rebuilds `data/` from the text of the official PDF; `--check` fails if the committed files are out of date.
+- `cite_or_abstain/agent.py` is a manual tool-use loop over the Messages API with four tools: `search_law`, `get_article` (paged, 6,000 characters per page), `answer` (with a verbatim quote per citation) and `abstain`. At most 6 model calls per run. The same file has the baseline: one BM25 search on the question, the top 5 articles in the prompt, the same model and the same verifier.
+- `cite_or_abstain/verify.py` checks every citation: the article exists, a tool showed it in this conversation, and the quote appears in its text (whitespace aside). A failed check gives the model one retry; a second failure ends the run as a forced abstention, with the cause recorded.
+- `cite_or_abstain/backends/` has three backends: `anthropic` (the official SDK, imported only when used; the key is read only from `ANTHROPIC_API_KEY`), `scripted` (fixed responses for tests and the offline fixture) and `replay` (recorded calls in `evals/cassettes/`, no network).
+- `evals/run_eval.py` runs both variants on the evaluation questions and prints a Markdown table: correct article, citation precision, correct and wrongful abstention, hallucinated citations before and after the retry, tokens, cost and latency p50/p95. The held-out partition refuses to run without `--i-know-this-is-holdout`. Prices live in `cite_or_abstain/pricing.py`, with their date.
 - `scripts/check_leaks.py` scans the tree and the whole git history for personal data, local paths, keys, the wrong commit author and model trailers.
 
-Standard library only. No network and no API key.
+Standard library only. The tests and the replay need no network and no API key.
 
 ## Run
 
 ```
 python -I -m unittest -v
 python -I scripts/check_leaks.py
+```
+
+The offline evaluation replays a cassette. Today the only one is `evals/cassettes/scripted-desarrollo.jsonl`, recorded with the scripted stand-in; it tests the pipeline and its numbers say nothing about any model:
+
+```
+python -I evals/run_eval.py --backend replay --partition desarrollo --model scripted
+```
+
+The live run needs the `anthropic` package and `ANTHROPIC_API_KEY`, and refuses to start without a spending cap:
+
+```
+python -I evals/run_eval.py --backend anthropic --partition desarrollo --max-usd 2
 ```
 
 The pre-push hook in `scripts/hooks/` runs the full leak scan, history included, and blocks the push if it finds anything. Enable it once per clone with `git config core.hooksPath scripts/hooks` and set `LEAK_TERMS_FILE` to a private term list kept outside the repo.

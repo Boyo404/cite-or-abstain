@@ -1,0 +1,394 @@
+"""Run the agent and the one-search baseline on the evaluation questions.
+
+    python -I evals/run_eval.py --backend replay --model scripted          # offline, CI
+    python -I evals/run_eval.py --backend scripted --record evals/cassettes/scripted-desarrollo.jsonl
+    python -I evals/run_eval.py --backend anthropic --max-usd 2            # live, needs ANTHROPIC_API_KEY
+
+Backends:
+  anthropic  the live API. Needs --max-usd and a price for the model in
+             cite_or_abstain/pricing.py. Every call is recorded in
+             evals/cassettes/<model>-<partition>.jsonl, and a call already in
+             that cassette with the same request is served from it, not paid
+             again.
+  scripted   a mechanical stand-in (backends/scripted.py), no model. Only for
+             the offline fixture; its numbers say nothing about any model.
+  replay     answers from a cassette (--cassette, or the default path for
+             --model); fails if an entry is missing or the request changed.
+
+Held-out questions: --partition reserva refuses to run without
+--i-know-this-is-holdout. The partition is filtered before anything else.
+
+Metric definitions (counts are runs: questions x repeats, per variant):
+  answerable          tipo juridica, coloquial or derogado (an article is expected)
+  correct article     answerable runs that end in a verified answer citing at
+                      least one expected article / answerable runs
+  citation precision  citations of verified answers to answerable questions
+                      that name an expected article / all those citations
+  correct abstention  sin_respuesta runs that end in abstention (voluntary or
+                      forced) / sin_respuesta runs
+  answered w/o basis  sin_respuesta runs that end in a verified answer
+  wrongful abstention answerable runs that end in abstention / answerable runs
+  hallucination, first attempt   runs whose first answer failed the verifier
+                      / runs with at least one answer attempt
+  hallucination, last attempt    runs whose last answer failed the verifier,
+                      the ones the forced abstention kept from the user / same base
+  expected retrieved  answerable runs where a tool showed an expected article
+  retriever recall@k  BM25 on the question text alone (juridica and coloquial),
+                      the same for both variants
+  tokens, cost        summed over runs; cost is "n/d" if any call lacks a price
+  latency             per run, the sum of its model calls; p50 and p95 by
+                      nearest rank
+Answers to questions with a "rubrica" are listed for manual review: there is
+no LLM judge, so the prose is not scored.
+"""
+
+import argparse
+import datetime
+import importlib.util
+import json
+import math
+import os
+import sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from cite_or_abstain import agent, bm25, corpus, pricing  # noqa: E402
+from cite_or_abstain.backends import replay, scripted  # noqa: E402
+from cite_or_abstain.backends.base import USAGE_FIELDS  # noqa: E402
+
+DATASET = os.path.join(ROOT, "evals", "preguntas.jsonl")
+CASSETTES = os.path.join(ROOT, "evals", "cassettes")
+RESULTS = os.path.join(ROOT, "evals", "results")
+DEFAULT_MODEL = "claude-haiku-5-5"
+ANSWERABLE = ("juridica", "coloquial", "derogado")
+RECALL_TYPES = ("juridica", "coloquial")
+SCRIPTED_USAGE = {}  # usage the scripted stand-in reports per call (tests set it)
+
+_spec = importlib.util.spec_from_file_location("measure_bm25", os.path.join(ROOT, "evals", "measure_bm25.py"))
+measure_bm25 = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(measure_bm25)
+
+
+def rel(path):
+    """Path relative to the repo, with forward slashes, for printing and records."""
+    try:
+        return os.path.relpath(path, ROOT).replace(os.sep, "/")
+    except ValueError:
+        return os.path.basename(path)
+
+
+def load_questions(path, partition):
+    with open(path, encoding="utf-8") as fh:
+        rows = [json.loads(line) for line in fh if line.strip()]
+    return [r for r in rows if r["particion"] == partition]
+
+
+def run_key(model, variant, qid, repeat):
+    return "%s|%s|%s|%d" % (model, variant, qid, repeat)
+
+
+class Stop(Exception):
+    pass
+
+
+def run_questions(questions, make_agent, model, repeats, progress=None):
+    """Every question x repeat x variant. Returns (runs, stop reason or None).
+
+    A run cut by the budget is dropped, so every run kept is complete.
+    """
+    runs = []
+    for repeat in range(1, repeats + 1):
+        for q in questions:
+            for variant in agent.VARIANTS:
+                key = run_key(model, variant, q["id"], repeat)
+                try:
+                    result = make_agent(variant).run(q["pregunta"], key=key)
+                except (pricing.BudgetExceeded, pricing.PriceUnknown) as exc:
+                    return runs, "%s: %s" % (type(exc).__name__, exc)
+                result.update(question_id=q["id"], tipo=q["tipo"], repeat=repeat, key=key)
+                runs.append(result)
+                if progress:
+                    progress(result)
+    return runs, None
+
+
+# -- metrics -----------------------------------------------------------------
+
+
+def percentile(values, p):
+    if not values:
+        return None
+    ordered = sorted(values)
+    return ordered[max(0, math.ceil(p / 100 * len(ordered)) - 1)]
+
+
+def _run_cost(run, model, prices):
+    total = 0.0
+    for usage in run["call_usage"]:
+        cost = pricing.call_cost(model, usage, prices)
+        if cost is None:
+            return None
+        total += cost
+    return total
+
+
+def compute_metrics(runs, questions_by_id, model, prices):
+    metrics = {}
+    for variant in agent.VARIANTS:
+        rs = [r for r in runs if r["variant"] == variant]
+
+        def exp(r):
+            return set(questions_by_id[r["question_id"]]["articulos_esperados"])
+
+        ans =[r for r in rs if r["tipo"] in ANSWERABLE]
+        una = [r for r in rs if r["tipo"] not in ANSWERABLE]
+        answered = [r for r in ans if r["outcome"] == "answer"]
+        cites = [c for r in answered for c in r["citations"]]
+        good_cites = [c for r in answered for c in r["citations"] if c["article_id"] in exp(r)]
+        tried = [r for r in rs if r["attempts"]]
+        costs = [_run_cost(r, model, prices) for r in rs]
+        latencies = [sum(r["latency_ms"]) for r in rs]
+        metrics[variant] = {
+            "runs": len(rs),
+            "correct": (sum(1 for r in answered if exp(r) & {c["article_id"] for c in r["citations"]}), len(ans)),
+            "citation_precision": (len(good_cites), len(cites)),
+            "correct_abstention": (sum(1 for r in una if r["outcome"] == "abstain"), len(una)),
+            "answered_unanswerable": (sum(1 for r in una if r["outcome"] == "answer"), len(una)),
+            "wrongful_abstention": (sum(1 for r in ans if r["outcome"] == "abstain"), len(ans)),
+            "hallucination_first": (sum(1 for r in tried if not r["attempts"][0]["ok"]), len(tried)),
+            "hallucination_last": (sum(1 for r in tried if not r["attempts"][-1]["ok"]), len(tried)),
+            "retrieved_expected": (sum(1 for r in ans if exp(r) & set(r["retrieved"])), len(ans)),
+            "forced": dict(Counter(r["cause"] for r in rs if r["forced"])),
+            "turns_mean": (sum(r["turns"] for r in rs) / len(rs)) if rs else None,
+            "tokens": {f: sum(r["usage"][f] for r in rs) for f in USAGE_FIELDS},
+            "cost_usd": None if (not rs or any(c is None for c in costs)) else sum(costs),
+            "latency_ms": {"p50": percentile(latencies, 50), "p95": percentile(latencies, 95)},
+        }
+    return metrics
+
+
+def retriever_recall(questions, index):
+    measured = [q for q in questions if q["tipo"] in RECALL_TYPES]
+    _, summary = measure_bm25.measure(measured, index)
+    total = summary["total"]
+    out = {"n": total["n"]}
+    for k in measure_bm25.KS:
+        out["recall@%d" % k] = (total["recall@%d" % k]["found"], total["n"])
+    return out
+
+
+def rubric_review(runs, questions_by_id):
+    out = []
+    for r in runs:
+        rubric = questions_by_id[r["question_id"]].get("rubrica")
+        if rubric and r["outcome"] == "answer":
+            out.append({"question_id": r["question_id"], "variant": r["variant"], "repeat": r["repeat"],
+                        "answer": r["answer"], "citations": [c["article_id"] for c in r["citations"]],
+                        "rubrica": rubric})
+    return sorted(out, key=lambda x: (x["question_id"], x["variant"], x["repeat"]))
+
+
+# -- Markdown ----------------------------------------------------------------
+
+
+def _frac(pair):
+    n, d = pair
+    return "%d/%d (%d%%)" % (n, d, round(100 * n / d)) if d else "0/0"
+
+
+def _usd(value):
+    return "n/d" if value is None else "USD %.4f" % value
+
+
+def _ms(value):
+    return "n/d" if value is None else "%.1f s" % (value / 1000)
+
+
+def render_markdown(meta, recall, metrics, review):
+    a, b = metrics["agentic"], metrics["baseline"]
+    lines = [
+        "### cite-or-abstain: %s partition, %d questions x %d repeat%s" % (
+            meta["partition"], meta["questions"], meta["repeats"], "" if meta["repeats"] == 1 else "s"),
+        "",
+        "Backend `%s`, model `%s`, %s, k=%d, at most %d model calls per run. Prices as of %s." % (
+            meta["backend"], meta["model"], meta["date"], meta["k"], meta["max_turns"], meta["prices_as_of"]),
+    ]
+    if meta.get("cassette"):
+        lines.append("Cassette: `%s`." % meta["cassette"])
+    if meta["model"] == "scripted":
+        lines += ["", "> Scripted fixture: a mechanical stand-in, not a model. These numbers only test the "
+                      "pipeline and say nothing about any model."]
+    if not meta["complete"]:
+        lines += ["", "> PARTIAL: the run stopped early (%s). Only complete runs are counted." % meta["stop"]]
+    if recall:
+        lines += ["", "Retriever, BM25 on the question text (%d juridica and coloquial questions): "
+                      "recall@1 %s, recall@5 %s, recall@10 %s." % (
+                          recall["n"], _frac(recall["recall@1"]), _frac(recall["recall@5"]),
+                          _frac(recall["recall@10"]))]
+    rows = [
+        ("Runs", str(a["runs"]), str(b["runs"])),
+        ("Correct article (answerable)", _frac(a["correct"]), _frac(b["correct"])),
+        ("Citation precision", _frac(a["citation_precision"]), _frac(b["citation_precision"])),
+        ("Correct abstention (no answer in the law)", _frac(a["correct_abstention"]), _frac(b["correct_abstention"])),
+        ("Answered without basis in the law", _frac(a["answered_unanswerable"]), _frac(b["answered_unanswerable"])),
+        ("Wrongful abstention (answerable)", _frac(a["wrongful_abstention"]), _frac(b["wrongful_abstention"])),
+        ("Hallucinated citation, first attempt", _frac(a["hallucination_first"]), _frac(b["hallucination_first"])),
+        ("Hallucinated citation, after the retry", _frac(a["hallucination_last"]), _frac(b["hallucination_last"])),
+        ("Expected article retrieved (answerable)", _frac(a["retrieved_expected"]), _frac(b["retrieved_expected"])),
+        ("Model calls per run (mean)", "%.1f" % (a["turns_mean"] or 0), "%.1f" % (b["turns_mean"] or 0)),
+        ("Input / output tokens", "%d / %d" % (a["tokens"]["input_tokens"], a["tokens"]["output_tokens"]),
+         "%d / %d" % (b["tokens"]["input_tokens"], b["tokens"]["output_tokens"])),
+        ("Cost", _usd(a["cost_usd"]), _usd(b["cost_usd"])),
+        ("Latency p50 / p95", "%s / %s" % (_ms(a["latency_ms"]["p50"]), _ms(a["latency_ms"]["p95"])),
+         "%s / %s" % (_ms(b["latency_ms"]["p50"]), _ms(b["latency_ms"]["p95"]))),
+    ]
+    lines += ["", "| Metric | Agentic | Baseline |", "|---|---|---|"]
+    lines += ["| %s | %s | %s |" % row for row in rows]
+    causes = sorted(set(a["forced"]) | set(b["forced"]))
+    if causes:
+        lines += ["", "Forced abstentions by cause: " + "; ".join(
+            "%s %d agentic, %d baseline" % (c, a["forced"].get(c, 0), b["forced"].get(c, 0)) for c in causes) + "."]
+    if review:
+        lines += ["", "Answers waiting for manual review against their rubric (not scored):", ""]
+        for r in review:
+            lines.append("- %s, %s, repeat %d, cites %s: %s" % (
+                r["question_id"], r["variant"], r["repeat"], ", ".join(r["citations"]) or "none",
+                (r["answer"] or "").replace("\n", " ")[:200]))
+    return "\n".join(lines) + "\n"
+
+
+# -- main --------------------------------------------------------------------
+
+
+def parse_args(argv):
+    ap = argparse.ArgumentParser(description="Evaluate the agent and the one-search baseline.")
+    ap.add_argument("--backend", choices=("anthropic", "scripted", "replay"), default="replay")
+    ap.add_argument("--model", default=None, help="model id (default %s; replay reads it from the cassette)"
+                    % DEFAULT_MODEL)
+    ap.add_argument("--partition", choices=("desarrollo", "reserva"), default="desarrollo")
+    ap.add_argument("--i-know-this-is-holdout", action="store_true", dest="holdout_ok",
+                    help="required to touch the held-out partition (run it once, at the end)")
+    ap.add_argument("--repeats", type=int, default=1)
+    ap.add_argument("--max-usd", type=float, default=None, help="stop the run once this much is spent")
+    ap.add_argument("--k", type=int, default=5, help="articles per search, both variants")
+    ap.add_argument("--max-turns", type=int, default=agent.DEFAULT_MAX_TURNS)
+    ap.add_argument("--max-chars", type=int, default=6000, help="characters per get_article page")
+    ap.add_argument("--effort", choices=("low", "medium", "high"), default=None, help="anthropic only")
+    ap.add_argument("--cassette", default=None, help="cassette to replay (replay backend)")
+    ap.add_argument("--record", default=None, help="write a new cassette (scripted backend)")
+    ap.add_argument("--dataset", default=DATASET, help=argparse.SUPPRESS)
+    ap.add_argument("--save", action="store_true", help="write evals/results/run-<model>-<partition>.{json,md}")
+    return ap.parse_args(argv)
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        # A Windows console code page cannot print every character of an answer.
+        sys.stdout.reconfigure(errors="backslashreplace")
+    args = parse_args(argv)
+    if args.partition == "reserva" and not args.holdout_ok:
+        print("refused: the reserva partition is held out. It runs once, at the end, with "
+              "--i-know-this-is-holdout.", file=sys.stderr)
+        return 2
+    if args.repeats < 1:
+        print("--repeats must be 1 or more", file=sys.stderr)
+        return 2
+
+    writer = None
+    cassette_rel = None
+    header = {"partition": args.partition, "k": args.k, "max_turns": args.max_turns, "max_chars": args.max_chars}
+    if args.backend == "replay":
+        path = args.cassette or os.path.join(CASSETTES, "%s-%s.jsonl" % (args.model or DEFAULT_MODEL, args.partition))
+        try:
+            backend = replay.ReplayBackend(path)
+        except (FileNotFoundError, replay.CassetteMismatch) as exc:
+            print("replay: %s" % str(exc).replace(path, rel(path)), file=sys.stderr)
+            return 2
+        mismatched = [f for f in header if backend.header.get(f) != header[f]]
+        if mismatched:
+            print("replay: the cassette was recorded with other settings: %s" % ", ".join(mismatched),
+                  file=sys.stderr)
+            return 2
+        model, date, cassette_rel = backend.model, backend.header.get("recorded_at", "n/d"), rel(path)
+    else:
+        model = args.model or (DEFAULT_MODEL if args.backend == "anthropic" else "scripted")
+        date = datetime.date.today().isoformat()
+        if args.backend == "anthropic":
+            if args.max_usd is None:
+                print("refused: the live backend needs --max-usd", file=sys.stderr)
+                return 2
+            if pricing.PRICES.get(model) is None:
+                print("refused: no price for %s in cite_or_abstain/pricing.py, so --max-usd cannot be enforced"
+                      % model, file=sys.stderr)
+                return 2
+            from cite_or_abstain.backends import anthropic_api
+
+            try:
+                live = anthropic_api.AnthropicBackend(model=model, effort=args.effort)
+            except anthropic_api.MissingApiKey as exc:
+                print("refused: %s" % exc, file=sys.stderr)
+                return 2
+            record_path = os.path.join(CASSETTES, "%s-%s.jsonl" % (model, args.partition))
+        else:
+            live = scripted.ScriptedBackend(scripted.mechanical_policy(usage=SCRIPTED_USAGE), model=model)
+            record_path = args.record
+        inner = live
+        if args.max_usd is not None:
+            try:
+                inner = pricing.BudgetBackend(live, model, args.max_usd, prices=pricing.PRICES)
+            except pricing.PriceUnknown as exc:
+                print("refused: %s" % exc, file=sys.stderr)
+                return 2
+        backend = inner
+        if record_path:
+            os.makedirs(os.path.dirname(os.path.abspath(record_path)), exist_ok=True)
+            # The scripted fixture is rewritten from scratch; a live cassette is
+            # appended to and doubles as a cache of calls already paid for.
+            fresh = args.backend == "scripted"
+            cache = None if fresh or not os.path.exists(record_path) else replay.load_cassette(record_path)[1]
+            writer = replay.CassetteWriter(record_path, dict(header, model=model, recorded_at=date,
+                                                             backend=args.backend), fresh=fresh)
+            backend = replay.RecordingBackend(inner, writer, cache=cache)
+            cassette_rel = rel(record_path)
+
+    questions = load_questions(args.dataset, args.partition)
+    by_q = {q["id"]: q for q in questions}
+    articles = corpus.load_articles()
+    by_id = {a["id"]: a for a in articles}
+    index = bm25.BM25Index(articles)
+
+    def make_agent(variant):
+        return agent.Agent(backend, by_id, index, variant=variant, k=args.k, max_turns=args.max_turns,
+                           max_chars=args.max_chars)
+
+    try:
+        runs, stop = run_questions(questions, make_agent, model, args.repeats)
+    finally:
+        if writer:
+            writer.close()
+
+    meta = {"backend": args.backend, "model": model, "date": date, "partition": args.partition,
+            "questions": len(questions), "repeats": args.repeats, "k": args.k, "max_turns": args.max_turns,
+            "cassette": cassette_rel, "complete": stop is None, "stop": stop, "prices_as_of": pricing.PRICES_AS_OF}
+    recall = retriever_recall(questions, index)
+    metrics = compute_metrics(runs, by_q, model, pricing.PRICES)
+    review = rubric_review(runs, by_q)
+    markdown = render_markdown(meta, recall, metrics, review)
+    print(markdown, end="")
+    if args.save:
+        os.makedirs(RESULTS, exist_ok=True)
+        base = os.path.join(RESULTS, "run-%s-%s" % (model, args.partition))
+        with open(base + ".md", "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(markdown)
+        record = {"meta": meta, "recall": recall, "metrics": metrics, "review": review, "runs": runs}
+        with open(base + ".json", "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n")
+        print("saved %s.md and .json" % rel(base))
+    return 0 if stop is None else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
