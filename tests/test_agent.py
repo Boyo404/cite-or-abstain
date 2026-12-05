@@ -64,6 +64,13 @@ class AgentTest(unittest.TestCase):
         self.assertEqual([a["ok"] for a in result["attempts"]], [False, False])
         self.assertIsNone(result["answer"])
 
+    def test_quote_from_a_part_the_model_never_received(self):
+        # Only the first page of article 5 was read; the quote is from its fraction VI, further on.
+        later = {"answer": "x", "citations": [{"article_id": "5", "quote": "VI. Tratándose de gastos e inversiones en periodos preoperativos"}]}
+        result, _ = run([respond(get("5")), respond(tool_use("answer", later)), respond(tool_use("answer", later))])
+        self.assertEqual(result["cause"], "verification")
+        self.assertEqual(result["attempts"][0]["problems"][0]["problem"], "quote_not_in_seen_text")
+
     def test_citation_of_an_article_the_tools_never_showed(self):
         result, _ = run([respond(tool_use("answer", GOOD)), respond(tool_use("answer", GOOD))])
         self.assertEqual(result["cause"], "verification")

@@ -11,12 +11,32 @@ def cite(article_id, quote):
     return {"article_id": article_id, "quote": quote}
 
 
+def seen_whole(*ids):
+    """As if the tools had shown each of these articles in full."""
+    return {i: [corpus.article_text(ARTICLES[i])] for i in ids}
+
+
 class VerifyTest(unittest.TestCase):
     def check(self, citations, seen=("1", "13", "5-A")):
-        return verify.verify_citations(citations, ARTICLES, set(seen))
+        seen_text = seen if isinstance(seen, dict) else seen_whole(*seen)
+        return verify.verify_citations(citations, ARTICLES, seen_text)
 
     def problems(self, citations, seen=("1", "13", "5-A")):
         return [p["problem"] for p in self.check(citations, seen).problems]
+
+    def test_quote_must_be_in_the_text_the_model_received(self):
+        opening = {"1": ["Artículo 1o.- Están obligadas al pago del impuesto al valor agregado"]}
+        self.assertTrue(self.check([cite("1", "obligadas al pago del impuesto")], seen=opening).ok)
+        # In the article, but the model never received that part.
+        self.assertEqual(self.problems([cite("1", "aplicando a los valores que señala esta Ley")], seen=opening),
+                         ["quote_not_in_seen_text"])
+        # Not in the article at all is still quote_not_found.
+        self.assertEqual(self.problems([cite("1", "texto que la ley no dice")], seen=opening), ["quote_not_found"])
+
+    def test_seen_pieces_are_matched_one_by_one(self):
+        pieces = {"1": ["Están obligadas al pago", "I.- Enajenen bienes."]}
+        self.assertTrue(self.check([cite("1", "I.- Enajenen bienes.")], seen=pieces).ok)
+        self.assertEqual(self.problems([cite("1", "al pago I.- Enajenen")], seen=pieces), ["quote_not_found"])
 
     def test_good_citation(self):
         verdict = self.check([cite("1", QUOTE_1)])

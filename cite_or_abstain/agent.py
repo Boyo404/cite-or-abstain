@@ -34,7 +34,7 @@ VARIANTS = ("agentic", "baseline")
 
 _RULES = """Rules:
 - Answer only from the text of the law returned in this conversation, never from memory.
-- When the law answers the question, call answer with a short answer in Spanish and at least one citation: the article id and a quote copied word for word from that article's text.
+- When the law answers the question, call answer with a short answer in Spanish and at least one citation: the article id and a quote copied word for word from the text of that article you received in this conversation (a search snippet, a page you read or the retrieved articles).
 - If the article that answers is derogated ("(Se deroga)"), say so and cite it.
 - When the law does not answer the question, or the text you have does not support an answer, call abstain with the reason.
 - End with exactly one call to answer or abstain. Citations are checked; a failed check gives you one more attempt."""
@@ -137,7 +137,7 @@ class Agent:
                     text, is_error = "Abstention recorded.", False
                 elif name == "answer":
                     payload = payload if isinstance(payload, dict) else {}
-                    verdict = verify.verify_citations(payload.get("citations"), self.articles, box.seen)
+                    verdict = verify.verify_citations(payload.get("citations"), self.articles, box.seen_text())
                     state["attempts"].append({"ok": verdict.ok, "problems": verdict.problems})
                     if verdict.ok:
                         state["answer"] = payload.get("answer") if isinstance(payload.get("answer"), str) else ""

@@ -38,6 +38,12 @@ class SearchLawTest(unittest.TestCase):
             self.assertIn(hit["article_id"], BY_ID)
         self.assertEqual(b.seen, {h["article_id"] for h in hits})
 
+    def test_seen_text_is_the_snippet_without_the_marker(self):
+        b = box(k=1, snippet_chars=40)
+        hit = strict_json(b.call("search_law", {"query": "artículo 1o."})[0])["results"][0]
+        self.assertTrue(hit["snippet"].endswith(" [...]"))
+        self.assertEqual(b.seen_text(), {"1": [hit["snippet"][: -len(" [...]")]]})
+
     def test_no_hits_is_not_an_error(self):
         out, is_error = box().call("search_law", {"query": "de la el"})
         self.assertFalse(is_error)
@@ -66,6 +72,14 @@ class GetArticleTest(unittest.TestCase):
             offset = page["next_offset"]
         self.assertEqual("".join(pages), full)
         self.assertEqual(b.seen, {"5"})
+        self.assertEqual(b.seen_text(), {"5": [full]})  # contiguous pages join, so a quote may cross them
+
+    def test_seen_text_is_only_the_pages_read(self):
+        b = box(max_chars=6000)
+        b.call("get_article", {"article_id": "5"})
+        b.call("get_article", {"article_id": "5", "offset": 12000})
+        full = corpus.article_text(BY_ID["5"])
+        self.assertEqual(b.seen_text(), {"5": [full[:6000], full[12000:]]})
 
     def test_short_article_in_one_page(self):
         out, _ = box().call("get_article", {"article_id": "Artículo 1o.-A BIS"})
@@ -110,6 +124,7 @@ class BaselineContextTest(unittest.TestCase):
         for item in context:
             self.assertLessEqual(len(item["text"]), 500)
         self.assertEqual(b.seen, {c["article_id"] for c in context})
+        self.assertEqual(b.seen_text(), {c["article_id"]: [c["text"]] for c in context})
         json.dumps(context, allow_nan=False)
 
 

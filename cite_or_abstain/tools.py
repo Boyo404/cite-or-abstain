@@ -5,8 +5,11 @@ conversation and are handled by the agent, not here. Every tool output is a
 JSON string with finite numbers only: the BM25 shortcut score (infinity) is
 sent as null, with "via": "shortcut".
 
-A ToolBox lives for one conversation and records in `seen` every article id
-its outputs showed the model. The verifier accepts citations only of those.
+A ToolBox lives for one conversation. It records in `seen` every article id
+its outputs showed the model, and seen_text() returns, per article, the exact
+law text the model received: search snippets (without the " [...]" marker),
+the character ranges of get_article pages (contiguous pages joined) and the
+baseline context. The verifier accepts a quote only if it is in that text.
 """
 
 import json
@@ -101,8 +104,15 @@ def _dump(payload):
     return json.dumps(payload, ensure_ascii=False, allow_nan=False)
 
 
+_MARK = " [...]"
+
+
 def _cut(text, limit):
-    return text if len(text) <= limit else text[:limit].rstrip() + " [...]"
+    """(law text shown, text sent): the snippet without and with the cut marker."""
+    if len(text) <= limit:
+        return text, text
+    shown = text[:limit].rstrip()
+    return shown, shown + _MARK
 
 
 class ToolBox:
@@ -115,11 +125,37 @@ class ToolBox:
         self.snippet_chars = snippet_chars
         self.seen = set()
         self.retrieved = []  # ids in the order the tools first showed them
+        self._spans = {}  # id -> [(start, end)] of get_article pages
+        self._pieces = {}  # id -> [text] of snippets and baseline context
 
     def _saw(self, art_id):
         if art_id not in self.seen:
             self.seen.add(art_id)
             self.retrieved.append(art_id)
+
+    def _piece(self, art_id, text):
+        pieces = self._pieces.setdefault(art_id, [])
+        if text not in pieces:
+            pieces.append(text)
+
+    def seen_text(self):
+        """{article id: [law text the model received]}, pages first, merged when contiguous."""
+        out = {}
+        for art_id in self.retrieved:
+            texts = []
+            spans = sorted(self._spans.get(art_id, []))
+            merged = []
+            for start, end in spans:
+                if merged and start <= merged[-1][1]:
+                    merged[-1][1] = max(merged[-1][1], end)
+                else:
+                    merged.append([start, end])
+            if merged:
+                full = article_text(self.articles[art_id])
+                texts += [full[start:end] for start, end in merged]
+            texts += [t for t in self._pieces.get(art_id, []) if t not in texts]
+            out[art_id] = texts
+        return out
 
     def call(self, name, payload):
         """(output text, is_error) for search_law and get_article."""
@@ -144,6 +180,8 @@ class ToolBox:
         results = []
         for hit in self.index.search(query, k=self.k):
             art = self.articles[hit.article_id]
+            shown, snippet = _cut(self._chunk_text(art, hit.fraction), self.snippet_chars)
+            self._piece(hit.article_id, shown)
             results.append({
                 "article_id": hit.article_id,
                 "label": art["label"],
@@ -151,7 +189,7 @@ class ToolBox:
                 "fraction": hit.fraction,
                 "via": hit.via,
                 "score": _finite(hit.score),
-                "snippet": _cut(self._chunk_text(art, hit.fraction), self.snippet_chars),
+                "snippet": snippet,
             })
             self._saw(hit.article_id)
         return _dump({"query": query, "results": results}), False
@@ -181,6 +219,7 @@ class ToolBox:
         }
         if art["derogated"]:
             page["notes"] = [n["text"] for n in art.get("notes", [])]
+        self._spans.setdefault(art_id, []).append((offset, end))
         self._saw(art_id)
         return _dump(page), False
 
@@ -204,5 +243,6 @@ class ToolBox:
                 "fraction": hit.fraction,
                 "text": text[: self.max_chars],
             })
+            self._piece(hit.article_id, text[: self.max_chars])
             self._saw(hit.article_id)
         return context

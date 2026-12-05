@@ -47,6 +47,17 @@ python -I build_corpus.py --text liva.txt --pdf LIVA.pdf --check
 
 A fresh extraction of the official PDF with `pdftotext -layout -enc UTF-8` (Xpdf 4.06) gives the same 80 articles with the same words, but typographic quotes and some spacing differ from the source text, so its hashes differ and `--check` reports the files as out of date.
 
+## How it is measured
+
+Every citation in an answer goes through `cite_or_abstain/verify.py`. A citation passes only when:
+
+- the article exists in the law, whatever way its number is written;
+- a tool showed that article in this conversation;
+- the quote appears word for word in the article (only runs of whitespace are folded);
+- the quote appears in the text of that article the model actually received: a search snippet, the pages of it the model read, or the baseline's retrieved articles. A quote that is in the article but outside what the model received fails as `quote_not_in_seen_text`, and counts as a hallucinated citation: the model cited text it did not read.
+
+A failed check gives the model one retry, inside the limit of 6 model calls. A second failure ends the run as a forced abstention. The definition of every metric is at the top of `evals/run_eval.py`.
+
 ## Limits
 
 - The text is the one in force at the date in the manifest (last reform DOF 12-11-2021). It is not tax advice.

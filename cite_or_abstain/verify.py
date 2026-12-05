@@ -6,7 +6,11 @@ A citation is {"article_id": ..., "quote": ...}. It passes when:
      get_article, or the baseline context);
   3. the quote is not empty and appears in the article text, comparing with
      runs of whitespace folded to one space. Case, accents and punctuation
-     must match: the quote is the law's words, not a paraphrase.
+     must match: the quote is the law's words, not a paraphrase;
+  4. the quote appears in the text of that article the model actually
+     received (a snippet, the pages it read, the baseline context). A quote
+     that is in the article but not in what the model received is
+     "quote_not_in_seen_text": the model cited what it did not read.
 
 An answer passes when it has at least one citation and every citation passes.
 """
@@ -25,6 +29,7 @@ PROBLEMS = (
     "not_retrieved",
     "empty_quote",
     "quote_not_found",
+    "quote_not_in_seen_text",
 )
 
 
@@ -32,8 +37,12 @@ def squash(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def verify_citations(citations, articles_by_id, seen_ids):
-    """Verdict(ok, problems); each problem is {"article_id", "problem"}."""
+def verify_citations(citations, articles_by_id, seen_text):
+    """Verdict(ok, problems); each problem is {"article_id", "problem"}.
+
+    seen_text maps each article id the tools showed to the list of texts of
+    it that the model received (ToolBox.seen_text()).
+    """
     problems = []
     if not isinstance(citations, list) or not citations:
         return Verdict(False, [{"article_id": None, "problem": "no_citations"}])
@@ -51,7 +60,7 @@ def verify_citations(citations, articles_by_id, seen_ids):
         if art_id is None or art_id not in articles_by_id:
             problems.append({"article_id": raw, "problem": "unknown_article"})
             continue
-        if art_id not in seen_ids:
+        if art_id not in seen_text:
             problems.append({"article_id": art_id, "problem": "not_retrieved"})
             continue
         quote = squash(cit["quote"])
@@ -60,6 +69,8 @@ def verify_citations(citations, articles_by_id, seen_ids):
             continue
         if quote not in squash(article_text(articles_by_id[art_id])):
             problems.append({"article_id": art_id, "problem": "quote_not_found"})
+        elif not any(quote in squash(piece) for piece in seen_text[art_id]):
+            problems.append({"article_id": art_id, "problem": "quote_not_in_seen_text"})
     return Verdict(not problems, problems)
 
 
@@ -70,6 +81,7 @@ _EXPLAIN = {
     "not_retrieved": "this article was not returned by a tool in this conversation",
     "empty_quote": "the quote is empty",
     "quote_not_found": "the quote is not in the text of this article; copy it word for word",
+    "quote_not_in_seen_text": "the quote is in this article but not in the part you received; read it first",
 }
 
 
