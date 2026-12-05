@@ -21,6 +21,8 @@ python -I -m unittest -v
 python -I scripts/check_leaks.py
 ```
 
+The pre-push hook in `scripts/hooks/` runs the full leak scan, history included, and blocks the push if it finds anything. Enable it once per clone with `git config core.hooksPath scripts/hooks` and set `LEAK_TERMS_FILE` to a private term list kept outside the repo.
+
 To check the corpus against the source text recorded in the manifest (same SHA-256), run:
 
 ```
