@@ -23,7 +23,9 @@ import os
 import re
 import unicodedata
 
-PARSER_VERSION = "1"
+# Bump on every change to the parser output and register the new output hash
+# in tests/test_corpus.py. "2": wrapped note dates kept out of article bodies.
+PARSER_VERSION = "2"
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 ARTICLES_FILE = os.path.join(DATA_DIR, "articles.jsonl")

@@ -12,7 +12,7 @@
   },
   "last_reform_dof": "12-11-2021",
   "law": "Ley del Impuesto al Valor Agregado",
-  "parser_version": "1",
+  "parser_version": "2",
   "short_name": "LIVA",
   "source_text": {
     "bytes": 441824,

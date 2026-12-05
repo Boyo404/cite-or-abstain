@@ -5,7 +5,7 @@
 Checks, for every question:
   - the fields and their types, unique ids, a known type and partition;
   - every expected article id is canonical and exists in data/articles.jsonl;
-  - cita_soporte appears word for word (spacing aside) in the first expected
+  - cita_soporte is not empty and appears word for word (spacing aside) in the first expected
     article, and that article is derogated exactly when the type is "derogado";
   - "sin_respuesta" questions expect no article and quote nothing.
 
@@ -56,12 +56,14 @@ def validate(rows, articles):
     errors += ["%s: duplicate id" % i for i, n in seen.items() if n > 1]
     for row in rows:
         qid = row.get("id", "?")
+        bad_field = False
         for field, kind in FIELDS.items():
             if not isinstance(row.get(field), kind):
                 errors.append("%s: field %s missing or not %s" % (qid, field, kind.__name__))
+                bad_field = True
         if set(row) - set(FIELDS):
             errors.append("%s: unknown fields %s" % (qid, sorted(set(row) - set(FIELDS))))
-        if errors and errors[-1].startswith(qid + ": field"):
+        if bad_field:
             continue
         if row["tipo"] not in TYPES:
             errors.append("%s: unknown tipo %r" % (qid, row["tipo"]))
@@ -83,7 +85,9 @@ def validate(rows, articles):
         first = by_id.get(expected[0])
         if first is None:
             continue
-        if squash(row["cita_soporte"]) not in squash(corpus.article_text(first)):
+        if not squash(row["cita_soporte"]):
+            errors.append("%s: empty cita_soporte" % qid)
+        elif squash(row["cita_soporte"]) not in squash(corpus.article_text(first)):
             errors.append("%s: cita_soporte not found in article %s" % (qid, expected[0]))
         if first["derogated"] != (row["tipo"] == "derogado"):
             errors.append("%s: article %s derogated=%s but tipo=%s" % (qid, expected[0], first["derogated"], row["tipo"]))

@@ -52,6 +52,19 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual(self.errors(row(tipo="sin_respuesta", articulos_esperados=[], cita_soporte="")), [])
         self.assertEqual(len(self.errors(row(tipo="sin_respuesta"))), 1)
 
+    def test_misspelled_field_is_reported_not_raised(self):
+        bad = row()
+        bad["tpo"] = bad.pop("tipo")
+        errors = self.errors(bad)
+        self.assertIn("X01: field tipo missing or not str", errors)
+        self.assertTrue(any("unknown fields" in e for e in errors))
+
+    def test_quote_must_not_be_empty_when_an_article_is_expected(self):
+        for tipo, art_id in (("juridica", "1"), ("coloquial", "1"), ("derogado", "13")):
+            with self.subTest(tipo=tipo):
+                errors = self.errors(row(tipo=tipo, articulos_esperados=[art_id], cita_soporte="  "))
+                self.assertEqual(errors, ["X01: empty cita_soporte"])
+
     def test_duplicates_and_unknown_values(self):
         self.assertIn("duplicate id", self.errors(row(), row())[0])
         self.assertEqual(len(self.errors(row(particion="otra"))), 1)

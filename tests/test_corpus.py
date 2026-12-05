@@ -127,6 +127,16 @@ class CommittedCorpusTest(unittest.TestCase):
         text_v = dict(corpus.chunks(self.by_id["5"]))["V"]
         self.assertTrue(text_v.startswith("V."))
 
+    def test_parser_version_names_its_output(self):
+        # Every change to the parser output gets a new PARSER_VERSION, and the
+        # hash it produces from the source text is registered here.
+        outputs = {
+            "1": "4d825baa09459a058a3afb5717d30a4bee5fd0e27ab4528fca984df2a4a46e6e",
+            "2": "899f2a1a8d50116b4c0d1dede9cf4758cfbc187142876d62e1103d855ce7a3ef",
+        }
+        self.assertEqual(self.manifest["parser_version"], corpus.PARSER_VERSION)
+        self.assertEqual(self.manifest["articles_file"]["sha256"], outputs[corpus.PARSER_VERSION])
+
     def test_manifest_matches_files(self):
         with open(corpus.ARTICLES_FILE, "rb") as fh:
             data = fh.read()

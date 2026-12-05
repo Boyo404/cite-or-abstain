@@ -68,6 +68,19 @@ def measure(questions, index):
     return per_question, summary
 
 
+def summary_lines(summary):
+    """The recall table as text lines; an empty group reads "0/0 = n/a"."""
+    lines = ["%-10s %3s  %-11s %-11s %-11s" % ("group", "n", "recall@1", "recall@5", "recall@10")]
+    for name, s in summary.items():
+        cells = []
+        for k in KS:
+            cell = s["recall@%d" % k]
+            value = "n/a" if cell["value"] is None else "%.2f" % cell["value"]
+            cells.append("%d/%d = %s" % (cell["found"], s["n"], value))
+        lines.append("%-10s %3d  %-11s %-11s %-11s" % (name, s["n"], *cells))
+    return lines
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="BM25 recall on the development questions.")
     ap.add_argument("--save", action="store_true", help="write the raw output to evals/results/")
@@ -79,10 +92,8 @@ def main(argv=None):
         print("%-4s %-9s expected %-22s rank %-4s top5 %s" % (
             p["id"], p["tipo"], ",".join(p["expected"]), p["first_hit_rank"], ",".join(p["ranked"][:5])))
     print()
-    print("%-10s %3s  %-11s %-11s %-11s" % ("group", "n", "recall@1", "recall@5", "recall@10"))
-    for name, s in summary.items():
-        cells = ["%d/%d = %.2f" % (s["recall@%d" % k]["found"], s["n"], s["recall@%d" % k]["value"]) for k in KS]
-        print("%-10s %3d  %-11s %-11s %-11s" % (name, s["n"], *cells))
+    for line in summary_lines(summary):
+        print(line)
     if args.save:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         record = {
