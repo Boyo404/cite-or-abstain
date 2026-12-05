@@ -4,8 +4,10 @@
     python build_corpus.py --text liva.txt --pdf LIVA.pdf --check
 
 --text is the layout text of the PDF that the Chamber of Deputies publishes
-(https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf). One way to get it is
-`pdftotext -layout -enc UTF-8 LIVA.pdf liva.txt` (Xpdf or Poppler).
+(https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf). --check only passes
+with the exact text named in data/manifest.json. A new extraction with
+`pdftotext -layout -enc UTF-8` (Xpdf 4.06) yields the same 80 articles and
+words, but quotes and spacing differ, so it rebuilds different files.
 --pdf is hashed and recorded as the anchor: it says which publication the
 text came from. --check rebuilds in memory and fails if the committed files
 differ. Only file names and hashes go into the manifest, never local paths.

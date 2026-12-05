@@ -21,11 +21,13 @@ python -I -m unittest -v
 python -I scripts/check_leaks.py
 ```
 
-To check the corpus against the source text, download the PDF from the Chamber of Deputies, extract it with `pdftotext -layout -enc UTF-8`, and run:
+To check the corpus against the source text recorded in the manifest (same SHA-256), run:
 
 ```
 python -I build_corpus.py --text liva.txt --pdf LIVA.pdf --check
 ```
+
+A fresh extraction of the official PDF with `pdftotext -layout -enc UTF-8` (Xpdf 4.06) gives the same 80 articles with the same words, but typographic quotes and some spacing differ from the source text, so its hashes differ and `--check` reports the files as out of date.
 
 ## Limits
 
