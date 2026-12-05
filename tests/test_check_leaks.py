@@ -58,6 +58,16 @@ class ScanTextTest(unittest.TestCase):
         self.assertEqual(kinds(leaks.scan_text("zoe", "t", terms)), ["private term"])
         self.assertEqual(leaks.scan_text("zoetrope", "t", terms), [])
 
+    def test_allowed_domains_are_exact(self):
+        allowed = ["a" + "@" + "example.com", "a" + "@" + "sub.example.com", GOOD_EMAIL]
+        for text in allowed:
+            with self.subTest(text=text):
+                self.assertEqual(leaks.scan_text(text, "t"), [])
+        flagged = ["a" + "@" + "notexample.com", "a" + "@" + "evilusers.noreply.github.com"]
+        for text in flagged:
+            with self.subTest(text=text):
+                self.assertEqual(kinds(leaks.scan_text(text, "t")), ["email"])
+
     def test_matches_are_masked(self):
         sample = leaks.scan_text(FAKE_KEY, "t")[0][2]
         self.assertNotIn(FAKE_KEY, sample)
@@ -112,6 +122,19 @@ class ScanHistoryTest(unittest.TestCase):
 
     def test_no_commits(self):
         self.assertEqual(leaks.scan_history(self.tmp), (None, 0))
+
+    def test_git_failure_is_an_error_not_an_empty_history(self):
+        not_a_repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, not_a_repo, True)
+        with self.assertRaises(RuntimeError):
+            leaks.scan_history(not_a_repo)
+        self.assertEqual(leaks.main(["--root", not_a_repo]), 2)
+
+    def test_trailer_in_the_middle_of_a_line(self):
+        trailer = "Done. \U0001F916 Generated " + "with [Claude Code](https://claude.com/claude-code)"
+        self.commit("a.txt", "hola\n", "Add a\n\n" + trailer)
+        found, _ = leaks.scan_history(self.tmp)
+        self.assertEqual(kinds(found), ["model trailer"])
 
     def test_clean_history(self):
         self.commit("a.txt", "hola\n", "Add a")

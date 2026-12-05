@@ -17,7 +17,7 @@ variable LEAK_TERMS_FILE, one per line, # for comments. Without a list the
 scan still runs the generic patterns and says that the private list was not
 checked.
 
-Exit code 0 when nothing is found, 1 otherwise.
+Exit code 0 when nothing is found, 1 when something is, 2 when git fails.
 """
 
 import argparse
@@ -59,7 +59,11 @@ PATTERNS = [
     ),
 ]
 
-MODEL_TRAILERS = re.compile(r"(?im)^\s*(?:co-authored-by:|generated with\b)|noreply@anthropic\.com")
+# Model trailers anywhere in a commit message, not only at the start of a line.
+MODEL_TRAILERS = re.compile(
+    r"(?im)^\s*co-authored-by:|^\s*generated with\b|generated with \[?claude|noreply@anthropic\.com"
+    "|\U0001F916"
+)
 
 
 def fold(text):
@@ -92,12 +96,18 @@ def mask(text):
     return text[:2] + "***" + text[-2:]
 
 
+def allowed_domain(domain):
+    """Exact allowed domain or one of its subdomains, nothing else."""
+    domain = domain.lower()
+    return any(domain == d or domain.endswith("." + d) for d in ALLOWED_EMAIL_DOMAINS)
+
+
 def scan_text(text, where, terms=()):
     """Findings in one piece of text: [(where, kind, masked match)]."""
     findings = []
     for kind, rx in PATTERNS:
         for m in rx.finditer(text):
-            if kind == "email" and m.group(1).lower().endswith(ALLOWED_EMAIL_DOMAINS):
+            if kind == "email" and allowed_domain(m.group(1)):
                 continue
             findings.append((where, kind, mask(m.group(0))))
     if terms:
@@ -138,20 +148,26 @@ def scan_tree(root, terms=()):
     return findings
 
 
-def git(root, *args):
-    return subprocess.run(
-        ["git", "-C", root] + list(args),
-        capture_output=True,
-        check=False,
-    )
+def git(root, *args, ok=(0,)):
+    """Run git; any exit code outside `ok` is an error, never an empty result."""
+    try:
+        proc = subprocess.run(["git", "-C", root] + list(args), capture_output=True, check=False)
+    except OSError as exc:
+        raise RuntimeError("git could not run: %s" % exc)
+    if proc.returncode not in ok:
+        err = proc.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError("git %s failed (%d): %s" % (args[0], proc.returncode, err))
+    return proc
 
 
 def scan_history(root, terms=(), name=EXPECTED_NAME, email=EXPECTED_EMAIL):
     """Findings in every commit: identity, trailers and patches.
 
-    Returns (findings, commits_scanned) or (None, 0) when there is no git history.
+    Returns (findings, commits_scanned), or (None, 0) for a repository with no
+    commits yet. Raises RuntimeError when git fails or root is not a repository.
     """
-    probe = git(root, "rev-parse", "--verify", "HEAD")
+    git(root, "rev-parse", "--git-dir")
+    probe = git(root, "rev-parse", "--verify", "--quiet", "HEAD", ok=(0, 1))
     if probe.returncode != 0:
         return None, 0
     fmt = "%H%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x1e"
@@ -201,7 +217,11 @@ def main(argv=None):
     cassettes = os.path.join(args.root, "evals", "cassettes")
     print("tree: scanned (evals/cassettes %s)" % ("included" if os.path.isdir(cassettes) else "absent"))
     if not args.no_history:
-        hist, commits = scan_history(args.root, terms)
+        try:
+            hist, commits = scan_history(args.root, terms)
+        except RuntimeError as exc:
+            print("history: ERROR %s" % exc)
+            return 2
         if hist is None:
             print("history: no commits yet")
         else:
