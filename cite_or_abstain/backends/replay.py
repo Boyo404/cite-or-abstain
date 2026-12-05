@@ -1,7 +1,7 @@
 """Cassettes: record model calls once, replay them without network or key.
 
 A cassette is a JSONL file. The first line is the header (model, partition,
-k, max_turns, max_chars and the recording date). Then:
+k, max_turns, max_chars, effort, max_tokens and the recording date). Then:
   call lines  run key, take, call index, SHA-256 of the request
               (base.request_fingerprint) and the normalized response;
   run lines   run key, take and number of calls, written when a run ends.
@@ -28,7 +28,9 @@ from collections import defaultdict
 from .base import Response, request_fingerprint
 
 FORMAT = 2
-MATCH_FIELDS = ("model", "partition", "k", "max_turns", "max_chars")
+# Settings a recording is only valid for. effort and max_tokens change what the
+# model answers without changing the request fingerprint, so they live here.
+MATCH_FIELDS = ("model", "partition", "k", "max_turns", "max_chars", "effort", "max_tokens")
 
 
 class CassetteMiss(LookupError):

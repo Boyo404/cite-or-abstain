@@ -61,7 +61,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from cite_or_abstain import agent, bm25, corpus, pricing  # noqa: E402
-from cite_or_abstain.backends import replay, scripted  # noqa: E402
+from cite_or_abstain.backends import anthropic_api, replay, scripted  # noqa: E402
 from cite_or_abstain.backends.base import USAGE_FIELDS  # noqa: E402
 
 DATASET = os.path.join(ROOT, "evals", "preguntas.jsonl")
@@ -229,8 +229,10 @@ def render_markdown(meta, recall, metrics, review):
         "### cite-or-abstain: %s partition, %d questions x %d repeat%s" % (
             meta["partition"], meta["questions"], meta["repeats"], "" if meta["repeats"] == 1 else "s"),
         "",
-        "Backend `%s`, model `%s`, %s, k=%d, at most %d model calls per run. Prices as of %s." % (
-            meta["backend"], meta["model"], meta["date"], meta["k"], meta["max_turns"], meta["prices_as_of"]),
+        "Backend `%s`, model `%s`, %s, effort %s, max_tokens %d, k=%d, at most %d model calls per run. "
+        "Prices as of %s." % (
+            meta["backend"], meta["model"], meta["date"], meta.get("effort") or "model default",
+            meta.get("max_tokens") or 0, meta["k"], meta["max_turns"], meta["prices_as_of"]),
     ]
     if meta.get("cassette"):
         lines.append("Cassette: `%s`." % meta["cassette"])
@@ -293,7 +295,10 @@ def parse_args(argv):
     ap.add_argument("--k", type=int, default=5, help="articles per search, both variants")
     ap.add_argument("--max-turns", type=int, default=agent.DEFAULT_MAX_TURNS)
     ap.add_argument("--max-chars", type=int, default=6000, help="characters per get_article page")
-    ap.add_argument("--effort", choices=("low", "medium", "high"), default=None, help="anthropic only")
+    ap.add_argument("--effort", choices=("low", "medium", "high"), default=None,
+                    help="output_config.effort sent to the model (default: the model's own)")
+    ap.add_argument("--max-tokens", type=int, default=anthropic_api.DEFAULT_MAX_TOKENS,
+                    help="max_tokens per model call")
     ap.add_argument("--cassette", default=None, help="cassette to replay (replay backend)")
     ap.add_argument("--record", default=None, help="write a new cassette (scripted backend)")
     ap.add_argument("--dataset", default=DATASET, help=argparse.SUPPRESS)
@@ -316,7 +321,8 @@ def main(argv=None):
 
     writer = None
     cassette_rel = None
-    header = {"partition": args.partition, "k": args.k, "max_turns": args.max_turns, "max_chars": args.max_chars}
+    header = {"partition": args.partition, "k": args.k, "max_turns": args.max_turns, "max_chars": args.max_chars,
+              "effort": args.effort, "max_tokens": args.max_tokens}
     recorder = None
     if args.backend == "replay":
         path = args.cassette
@@ -353,10 +359,8 @@ def main(argv=None):
                 print("refused: no price for %s in cite_or_abstain/pricing.py, so --max-usd cannot be enforced"
                       % model, file=sys.stderr)
                 return 2
-            from cite_or_abstain.backends import anthropic_api
-
             try:
-                live = anthropic_api.AnthropicBackend(model=model, effort=args.effort)
+                live = anthropic_api.AnthropicBackend(model=model, max_tokens=args.max_tokens, effort=args.effort)
             except anthropic_api.MissingApiKey as exc:
                 print("refused: %s" % exc, file=sys.stderr)
                 return 2
@@ -377,9 +381,13 @@ def main(argv=None):
             # The scripted fixture is rewritten from scratch; a live cassette is
             # appended to and doubles as a cache of calls already paid for.
             fresh = args.backend == "scripted"
-            cache = None if fresh or not os.path.exists(record_path) else replay.load_cassette(record_path)[1]
-            writer = replay.CassetteWriter(record_path, dict(header, model=model, recorded_at=date,
-                                                             backend=args.backend), fresh=fresh)
+            try:
+                cache = None if fresh or not os.path.exists(record_path) else replay.load_cassette(record_path)[1]
+                writer = replay.CassetteWriter(record_path, dict(header, model=model, recorded_at=date,
+                                                                 backend=args.backend), fresh=fresh)
+            except replay.CassetteMismatch as exc:
+                print("refused: %s (%s)" % (exc, rel(record_path)), file=sys.stderr)
+                return 2
             backend = recorder = replay.RecordingBackend(inner, writer, cache=cache)
             cassette_rel = rel(record_path)
 
@@ -404,6 +412,7 @@ def main(argv=None):
 
     meta = {"backend": args.backend, "model": model, "date": date, "partition": args.partition,
             "questions": len(questions), "repeats": args.repeats, "k": args.k, "max_turns": args.max_turns,
+            "effort": args.effort, "max_tokens": args.max_tokens,
             "cassette": cassette_rel, "complete": stop is None, "stop": stop, "prices_as_of": pricing.PRICES_AS_OF}
     recall = retriever_recall(questions, index)
     metrics = compute_metrics(runs, by_q, model, pricing.PRICES)

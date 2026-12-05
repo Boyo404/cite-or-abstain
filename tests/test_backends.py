@@ -132,6 +132,14 @@ class CassetteTest(unittest.TestCase):
         with self.assertRaises(replay.CassetteMismatch):
             replay.CassetteWriter(self.path, dict(HEADER, k=10))
 
+    def test_effort_and_max_tokens_must_match_when_appending(self):
+        recorded = dict(HEADER, effort="medium", max_tokens=8000)
+        replay.CassetteWriter(self.path, recorded).close()
+        for change in ({"effort": "high"}, {"effort": None}, {"max_tokens": 4000}):
+            with self.subTest(change=change):
+                with self.assertRaises(replay.CassetteMismatch):
+                    replay.CassetteWriter(self.path, dict(recorded, **change))
+
     def test_recording_serves_cached_calls(self):
         self.record()
         writer = replay.CassetteWriter(self.path, HEADER)

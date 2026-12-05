@@ -213,6 +213,19 @@ class MainTest(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertIn("--model", out)
 
+    def test_replay_refuses_another_effort_or_max_tokens(self):
+        cassette = os.path.join(self.tmp.name, "fixture.jsonl")
+        quiet(run_eval.main, ["--backend", "scripted", "--dataset", self.toy, "--record", cassette])
+        code, out = quiet(run_eval.main, ["--backend", "replay", "--dataset", self.toy, "--cassette", cassette])
+        self.assertEqual(code, 0, out)
+        self.assertIn("effort model default, max_tokens 8000", out)
+        for extra, field in ((["--effort", "high"], "effort"), (["--max-tokens", "4000"], "max_tokens")):
+            with self.subTest(field=field):
+                code, out = quiet(run_eval.main, ["--backend", "replay", "--dataset", self.toy, "--cassette",
+                                                  cassette] + extra)
+                self.assertEqual(code, 2)
+                self.assertIn(field, out)
+
     def test_stale_or_incomplete_cassette_exits_cleanly(self):
         cassette = os.path.join(self.tmp.name, "fixture.jsonl")
         quiet(run_eval.main, ["--backend", "scripted", "--dataset", self.toy, "--record", cassette])
