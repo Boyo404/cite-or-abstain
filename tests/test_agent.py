@@ -127,6 +127,19 @@ class AgentTest(unittest.TestCase):
         self.assertEqual([r["tool_use_id"] for r in results], ["a", "b", "c"])
         self.assertEqual([r["is_error"] for r in results], [False, True, False])
 
+    def test_tools_of_the_same_turn_do_not_count_as_received(self):
+        # The model asks for the article and answers in the same turn: it had not read it yet.
+        result, _ = run([respond(get("1"), tool_use("answer", GOOD)), respond(tool_use("answer", GOOD))])
+        self.assertEqual(result["attempts"][0]["problems"][0]["problem"], "not_retrieved")
+        self.assertEqual(result["outcome"], "answer")  # the retry, a turn later, has the page
+        # An article seen only as a snippet: a page read in the same turn does not count yet.
+        later = {"answer": "x", "citations": [{"article_id": "5",
+                                                "quote": "VI. Tratándose de gastos e inversiones en periodos preoperativos"}]}
+        result, _ = run([respond(tool_use("search_law", {"query": "artículo 5o."})),
+                         respond(tool_use("get_article", {"article_id": "5", "offset": 6000}), tool_use("answer", later)),
+                         respond(tool_use("abstain", {"reason": "x"}))])
+        self.assertEqual(result["attempts"][0]["problems"][0]["problem"], "quote_not_in_seen_text")
+
     def test_only_the_first_decision_counts(self):
         script = [respond(get("1")), respond(tool_use("answer", GOOD), tool_use("abstain", {"reason": "x"}))]
         result, _ = run(script)

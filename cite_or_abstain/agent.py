@@ -124,6 +124,9 @@ class Agent:
 
             results = []
             decided = None
+            # What the model had received when it wrote this turn: tools called in
+            # the same turn run after it wrote, so their output does not count.
+            received = box.seen_text()
             for use in uses:
                 name, payload = use["name"], use["input"]
                 state["tool_calls"].append({"name": name, "input": payload})
@@ -138,7 +141,7 @@ class Agent:
                     text, is_error = "Abstention recorded.", False
                 elif name == "answer":
                     payload = payload if isinstance(payload, dict) else {}
-                    verdict = verify.verify_citations(payload.get("citations"), self.articles, box.seen_text())
+                    verdict = verify.verify_citations(payload.get("citations"), self.articles, received)
                     state["attempts"].append({"ok": verdict.ok, "problems": verdict.problems})
                     if verdict.ok:
                         state["answer"] = payload.get("answer") if isinstance(payload.get("answer"), str) else ""
