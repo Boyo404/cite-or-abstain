@@ -87,6 +87,23 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(a["hallucination_last"], (1, 4))
         self.assertEqual(self.m["baseline"]["hallucination_first"], (0, 1))
 
+    def test_after_the_retry_counts_only_runs_that_retried(self):
+        runs = [
+            run("agentic", "A1", "juridica", outcome="abstain", attempts=(False,), repeat=1),
+            run("agentic", "A1", "juridica", outcome="abstain", forced=True, cause="turn_limit", attempts=(False,),
+                repeat=2),
+            run("agentic", "A1", "juridica", outcome="abstain", forced=True, cause="verification",
+                attempts=(False, False), repeat=3),
+            run("agentic", "A1", "juridica", attempts=(False, True), repeat=4),
+        ]
+        a = run_eval.compute_metrics(runs, QUESTIONS, "m", PRICES)["agentic"]
+        self.assertEqual(a["hallucination_first"], (4, 4))
+        self.assertEqual(a["hallucination_last"], (1, 4))
+        self.assertEqual(a["gave_up_after_failure"], (2, 4))
+        md = run_eval.render_markdown(dict(MarkdownTest.META), None, run_eval.compute_metrics(runs, QUESTIONS, "m",
+                                                                                               PRICES), [])
+        self.assertIn("No retry after a failed citation", md)
+
     def test_retrieval_cost_latency(self):
         a = self.m["agentic"]
         self.assertEqual(a["retrieved_expected"], (2, 2))
@@ -113,12 +130,14 @@ class MetricsTest(unittest.TestCase):
 
 
 class MarkdownTest(unittest.TestCase):
+    META = {"backend": "replay", "model": "scripted", "date": "2026-12-05", "partition": "desarrollo",
+            "questions": 1, "repeats": 1, "k": 5, "max_turns": 6, "cassette": "evals/cassettes/x.jsonl",
+            "complete": True, "stop": None, "prices_as_of": "2026-11-03"}
+
     def test_table_states_backend_model_date_partition(self):
         m = run_eval.compute_metrics([run("agentic", "A1", "juridica"), run("baseline", "A1", "juridica")],
                                      QUESTIONS, "unpriced", PRICES)
-        meta = {"backend": "replay", "model": "scripted", "date": "2026-12-05", "partition": "desarrollo",
-                "questions": 1, "repeats": 1, "k": 5, "max_turns": 6, "cassette": "evals/cassettes/x.jsonl",
-                "complete": True, "stop": None, "prices_as_of": "2026-11-03"}
+        meta = dict(self.META)
         md = run_eval.render_markdown(meta, {"n": 1, "recall@1": (1, 1), "recall@5": (1, 1), "recall@10": (1, 1)},
                                       m, [])
         for needle in ("replay", "scripted", "2026-12-05", "desarrollo", "| Metric | Agentic | Baseline |", "n/d",

@@ -32,8 +32,11 @@ Metric definitions (counts are runs: questions x repeats, per variant):
   wrongful abstention answerable runs that end in abstention / answerable runs
   hallucination, first attempt   runs whose first answer failed the verifier
                       / runs with at least one answer attempt
-  hallucination, last attempt    runs whose last answer failed the verifier,
-                      the ones the forced abstention kept from the user / same base
+  hallucination, after the retry runs that retried and failed the verifier
+                      again (forced abstention, cause "verification"), the ones
+                      the forced abstention kept from the user / same base
+  no retry after a failed citation  runs whose only answer failed and that
+                      then abstained or ran out of turns / same base
   expected retrieved  answerable runs where a tool showed an expected article
   retriever recall@k  BM25 on the question text alone (juridica and coloquial),
                       the same for both variants
@@ -169,7 +172,10 @@ def compute_metrics(runs, questions_by_id, model, prices):
             "answered_unanswerable": (sum(1 for r in una if r["outcome"] == "answer"), len(una)),
             "wrongful_abstention": (sum(1 for r in ans if r["outcome"] == "abstain"), len(ans)),
             "hallucination_first": (sum(1 for r in tried if not r["attempts"][0]["ok"]), len(tried)),
-            "hallucination_last": (sum(1 for r in tried if not r["attempts"][-1]["ok"]), len(tried)),
+            "hallucination_last": (
+                sum(1 for r in tried if len(r["attempts"]) >= 2 and not r["attempts"][-1]["ok"]), len(tried)),
+            "gave_up_after_failure": (
+                sum(1 for r in tried if len(r["attempts"]) == 1 and not r["attempts"][0]["ok"]), len(tried)),
             "retrieved_expected": (sum(1 for r in ans if exp(r) & set(r["retrieved"])), len(ans)),
             "forced": dict(Counter(r["cause"] for r in rs if r["forced"])),
             "turns_mean": (sum(r["turns"] for r in rs) / len(rs)) if rs else None,
@@ -247,6 +253,7 @@ def render_markdown(meta, recall, metrics, review):
         ("Wrongful abstention (answerable)", _frac(a["wrongful_abstention"]), _frac(b["wrongful_abstention"])),
         ("Hallucinated citation, first attempt", _frac(a["hallucination_first"]), _frac(b["hallucination_first"])),
         ("Hallucinated citation, after the retry", _frac(a["hallucination_last"]), _frac(b["hallucination_last"])),
+        ("No retry after a failed citation", _frac(a["gave_up_after_failure"]), _frac(b["gave_up_after_failure"])),
         ("Expected article retrieved (answerable)", _frac(a["retrieved_expected"]), _frac(b["retrieved_expected"])),
         ("Model calls per run (mean)", "%.1f" % (a["turns_mean"] or 0), "%.1f" % (b["turns_mean"] or 0)),
         ("Input / output tokens", "%d / %d" % (a["tokens"]["input_tokens"], a["tokens"]["output_tokens"]),
