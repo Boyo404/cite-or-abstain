@@ -1,7 +1,7 @@
 {
  "meta": {
   "backend": "replay",
-  "cassette": "evals/cassettes/claude-haiku-5-5-desarrollo.jsonl",
+  "cassette": "evals/cassettes/prompt-v1/claude-haiku-5-5-desarrollo.jsonl",
   "complete": true,
   "date": "2026-12-06",
   "effort": null,

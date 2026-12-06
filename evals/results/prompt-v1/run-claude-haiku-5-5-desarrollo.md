@@ -1,7 +1,7 @@
 ### cite-or-abstain: desarrollo partition, 12 questions x 3 repeats
 
 Backend `replay`, model `claude-haiku-5-5`, 2026-12-06, effort model default, max_tokens 8000, k=5, at most 6 model calls per run. Prices as of 2026-11-03.
-Cassette: `evals/cassettes/claude-haiku-5-5-desarrollo.jsonl`, recorded with backend `anthropic`.
+Cassette: `evals/cassettes/prompt-v1/claude-haiku-5-5-desarrollo.jsonl`, recorded with backend `anthropic`.
 
 Retriever, BM25 on the question text (8 juridica and coloquial questions): recall@1 3/8 (38%), recall@5 5/8 (62%), recall@10 5/8 (62%).
 
