@@ -49,6 +49,14 @@ QUESTIONS = {
 PRICES = {"m": {"input": 1.0, "output": 10.0, "cache_read": None, "cache_write": None, "max_prompt_tokens": None}}
 
 
+def verdict(r, value, model="m", questions=QUESTIONS):
+    """A review entry for run r, keyed the way load_reviews keys it."""
+    entry = {"model": model, "question_id": r["question_id"], "variant": r["variant"], "repeat": r["repeat"],
+             "answer_sha256": run_eval.answer_sha256(r),
+             "rubric_sha256": run_eval.rubric_sha256(questions[r["question_id"]]["rubrica"]), "verdict": value}
+    return (model, r["question_id"], r["variant"], r["repeat"]), entry
+
+
 class MetricsTest(unittest.TestCase):
     def setUp(self):
         self.runs = [
@@ -62,7 +70,10 @@ class MetricsTest(unittest.TestCase):
             run("baseline", "U1", "sin_respuesta", outcome="abstain", attempts=()),
             run("baseline", "U2", "sin_respuesta", outcome="abstain", forced=True, cause="turn_limit", attempts=()),
         ]
-        self.m = run_eval.compute_metrics(self.runs, QUESTIONS, "m", PRICES)
+        # The rubric answers get a verdict so these tests keep measuring articles and abstentions.
+        self.reviews = dict([verdict(self.runs[1], "pass"), verdict(self.runs[2], "fail"),
+                             verdict(self.runs[5], "pass")])
+        self.m = run_eval.compute_metrics(self.runs, QUESTIONS, "m", PRICES, self.reviews)
 
     def test_answer_and_citation_metrics(self):
         a, b = self.m["agentic"], self.m["baseline"]
@@ -133,10 +144,11 @@ class MetricsTest(unittest.TestCase):
         self.assertIsNone(m["agentic"]["cost_usd"])
 
     def test_rubric_answers_go_to_manual_review(self):
-        review = run_eval.rubric_review(self.runs, QUESTIONS)
-        self.assertEqual([(r["question_id"], r["variant"]) for r in review],
-                         [("A2", "agentic"), ("A2", "baseline"), ("U1", "agentic")])
+        review = run_eval.rubric_review(self.runs, QUESTIONS, "m", self.reviews)
+        self.assertEqual([(r["question_id"], r["variant"], r["verdict"]) for r in review],
+                         [("A2", "agentic", "pass"), ("A2", "baseline", "pass"), ("U1", "agentic", "fail")])
         self.assertEqual(review[0]["rubrica"], "Prosa.")
+        self.assertEqual(review[0]["answer_sha256"], run_eval.answer_sha256(self.runs[1]))
 
     def test_percentile_nearest_rank(self):
         self.assertEqual(run_eval.percentile([5.0], 95), 5.0)
@@ -160,6 +172,155 @@ class MarkdownTest(unittest.TestCase):
             self.assertIn(needle, md)
         meta.update(complete=False, stop="budget: spent USD 2.0 of 2.00")
         self.assertIn("PARTIAL", run_eval.render_markdown(meta, None, m, []))
+
+
+class ManualReviewTest(unittest.TestCase):
+    def test_pending_answers_count_neither_as_success_nor_failure(self):
+        runs = [run("agentic", "A2", "coloquial", cited=("20",)),
+                run("agentic", "U1", "sin_respuesta", cited=("1",)),
+                run("agentic", "U2", "sin_respuesta", outcome="abstain", attempts=())]
+        a = run_eval.compute_metrics(runs, QUESTIONS, "m", PRICES)["agentic"]
+        self.assertEqual(a["correct"], (0, 0))
+        self.assertEqual(a["wrongful_abstention"], (0, 0))
+        self.assertEqual(a["correct_abstention"], (1, 1))
+        self.assertEqual(a["answered_unanswerable"], (0, 1))
+        self.assertEqual(a["answered_within_rubric"], (0, 1))
+        self.assertEqual(a["review"], {"needed": 2, "passed": 0, "failed": 0, "pending": 2, "stale": 0})
+        # Rows about citations and retrieval still see the pending answer.
+        self.assertEqual(a["citation_precision"], (1, 1))
+        self.assertEqual(a["retrieved_expected"], (0, 1))
+        md = run_eval.render_markdown(dict(MarkdownTest.META), None, run_eval.compute_metrics(
+            runs, QUESTIONS, "m", PRICES), run_eval.rubric_review(runs, QUESTIONS, "m"))
+        self.assertIn("| Pending manual review (left out of the rows on answers and abstentions) | 2 of 2 |", md)
+        self.assertIn("0 passed, 0 failed, 2 pending", md)
+        self.assertIn("U1, agentic, repeat 1, PENDING", md)
+
+    def test_unanswerable_rows_split_the_runs_by_verdict(self):
+        runs = [run("agentic", "U1", "sin_respuesta", cited=("1",), answer="a%d" % n, repeat=n) for n in (1, 2, 3)]
+        runs += [run("agentic", "U1", "sin_respuesta", outcome="abstain", attempts=(), repeat=4),
+                 run("agentic", "U1", "sin_respuesta", outcome="abstain", forced=True, cause="turn_limit",
+                     attempts=(), repeat=5)]
+        reviews = dict([verdict(runs[0], "pass"), verdict(runs[1], "fail")])  # repeat 3 stays pending
+        a = run_eval.compute_metrics(runs, QUESTIONS, "m", PRICES, reviews)["agentic"]
+        rows = ("correct_abstention", "failed_unanswerable", "answered_within_rubric", "answered_unanswerable")
+        self.assertEqual([a[k][0] for k in rows], [1, 1, 1, 1])
+        self.assertTrue(all(a[k][1] == 4 for k in rows))
+        self.assertEqual(sum(a[k][0] for k in rows) + a["review"]["pending"], len(runs))
+
+    def test_failed_review_cancels_a_correct_article(self):
+        runs = [run("agentic", "A2", "coloquial", cited=("20",), repeat=1),
+                run("agentic", "A2", "coloquial", cited=("20",), answer="y", repeat=2)]
+        reviews = dict([verdict(runs[0], "fail"), verdict(runs[1], "pass")])
+        a = run_eval.compute_metrics(runs, QUESTIONS, "m", PRICES, reviews)["agentic"]
+        self.assertEqual(a["correct"], (1, 2))
+
+    def test_a_verdict_applies_only_to_its_own_answer(self):
+        r1 = run("agentic", "U1", "sin_respuesta", cited=("1",), answer="La ley no lo prevé.")
+        _, entry = verdict(r1, "pass")
+        cases = {
+            "other text": (run("agentic", "U1", "sin_respuesta", cited=("1",), answer="Otra respuesta."), "stale"),
+            "other citation": (run("agentic", "U1", "sin_respuesta", cited=("2",), answer="La ley no lo prevé."),
+                               "stale"),
+            "other repeat": (run("agentic", "U1", "sin_respuesta", cited=("1",), answer="La ley no lo prevé.",
+                                 repeat=2), "pending"),
+            "other variant": (run("baseline", "U1", "sin_respuesta", cited=("1",), answer="La ley no lo prevé."),
+                              "pending"),
+        }
+        reviews = {("m", "U1", "agentic", 1): entry}
+        for name, (other, expected) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(run_eval.review_status(other, QUESTIONS["U1"], "m", reviews), expected)
+        self.assertEqual(run_eval.review_status(r1, QUESTIONS["U1"], "m", reviews), "pass")
+        self.assertEqual(run_eval.review_status(r1, QUESTIONS["U1"], "other-model", reviews), "pending")
+        edited = dict(QUESTIONS["U1"], rubrica="Abstenerse siempre.")
+        self.assertEqual(run_eval.review_status(r1, edited, "m", reviews), "stale")
+        self.assertIsNone(run_eval.review_status(r1, QUESTIONS["U2"], "m", reviews))  # no rubric
+
+    def test_stale_verdict_is_reported(self):
+        r = run("agentic", "U1", "sin_respuesta", cited=("1",), answer="nueva")
+        _, entry = verdict(run("agentic", "U1", "sin_respuesta", cited=("1",), answer="vieja"), "pass")
+        reviews = {("m", "U1", "agentic", 1): entry}
+        m = run_eval.compute_metrics([r], QUESTIONS, "m", PRICES, reviews)
+        self.assertEqual(m["agentic"]["review"]["stale"], 1)
+        self.assertEqual(m["agentic"]["answered_within_rubric"], (0, 0))
+        md = run_eval.render_markdown(dict(MarkdownTest.META), None, m,
+                                      run_eval.rubric_review([r], QUESTIONS, "m", reviews))
+        self.assertIn("1 pending, 1 of them with a stale verdict", md)
+        self.assertIn("STALE", md)
+
+    def test_answer_hash_is_stable_and_covers_accents(self):
+        r = run("agentic", "U1", "sin_respuesta", cited=("2",), answer="Según el artículo 2o., está derogado.")
+        self.assertEqual(run_eval.answer_sha256(r), run_eval.answer_sha256(json.loads(json.dumps(r))))
+        self.assertNotEqual(run_eval.answer_sha256(r), run_eval.answer_sha256(
+            dict(r, answer="Segun el articulo 2o., esta derogado.")))
+
+
+class LoadReviewsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.tmp.name, "revision.jsonl")
+        self.entry = {"model": "m", "question_id": "U1", "variant": "agentic", "repeat": 1, "answer_sha256": "a",
+                      "rubric_sha256": "b", "verdict": "pass", "reviewer": "r", "date": "2026-12-06", "note": ""}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, *entries):
+        with open(self.path, "w", encoding="utf-8", newline="\n") as fh:
+            for e in entries:
+                fh.write((e if isinstance(e, str) else json.dumps(e, ensure_ascii=False)) + "\n")
+
+    def test_missing_file_means_no_verdicts(self):
+        self.assertEqual(run_eval.load_reviews(os.path.join(self.tmp.name, "none.jsonl")), {})
+
+    def test_valid_file(self):
+        self.write(self.entry, "", dict(self.entry, repeat=2, verdict="fail"))
+        self.assertEqual(sorted(run_eval.load_reviews(self.path)), [("m", "U1", "agentic", 1),
+                                                                    ("m", "U1", "agentic", 2)])
+
+    def test_bad_files_are_refused(self):
+        bad = {
+            "verdict": [dict(self.entry, verdict="PASA")],
+            "duplicate": [self.entry, dict(self.entry, verdict="fail")],
+            "missing field": [{k: v for k, v in self.entry.items() if k != "answer_sha256"}],
+            "repeat as text": [dict(self.entry, repeat="1")],
+            "not json": ["{nope"],
+        }
+        for name, entries in bad.items():
+            with self.subTest(name):
+                self.write(*entries)
+                with self.assertRaises(run_eval.ReviewError):
+                    run_eval.load_reviews(self.path)
+
+    def test_main_refuses_a_bad_review_file(self):
+        self.write(dict(self.entry, verdict="maybe"))
+        toy = write_toy(self.tmp.name)
+        code, out = quiet(run_eval.main, ["--backend", "scripted", "--dataset", toy, "--reviews", self.path])
+        self.assertEqual(code, 2)
+        self.assertIn("verdict must be pass or fail", out)
+
+
+class CommittedReviewsTest(unittest.TestCase):
+    """Every verdict in evals/revision-manual.jsonl matches an answer in a saved result."""
+
+    def test_committed_verdicts_match_saved_answers(self):
+        reviews = run_eval.load_reviews(run_eval.REVIEWS)
+        if not reviews:
+            self.skipTest("no manual verdicts yet")
+        found = set()
+        for folder, _, names in os.walk(run_eval.RESULTS):
+            for name in names:
+                if not (name.startswith("run-") and name.endswith(".json")):
+                    continue
+                with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                    saved = json.load(fh)
+                for item in saved.get("review", []):
+                    key = (item["model"], item["question_id"], item["variant"], item["repeat"])
+                    entry = reviews.get(key)
+                    if (entry and entry["answer_sha256"] == item["answer_sha256"]
+                            and entry["rubric_sha256"] == item["rubric_sha256"]):
+                        found.add(key)
+        self.assertEqual(sorted(set(reviews) - found), [])
 
 
 def write_toy(folder):
