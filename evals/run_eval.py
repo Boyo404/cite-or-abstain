@@ -61,8 +61,10 @@ Metric definitions (counts are runs: questions x repeats, per variant):
   tokens, cost        summed over runs; cost is "n/d" if any call lacks a price
   latency             per run, the sum of its model calls; p50 and p95 by
                       nearest rank
-There is no LLM judge. Answers to questions with a "rubrica" are listed with
-their manual verdict ("pass", "fail" or "pending"). An answerable question
+This script calls no judge model. Answers to questions with a "rubrica" are
+listed with the verdict recorded for them ("pass", "fail" or "pending"); the
+recorded verdicts were written by the Claude Code session that built the
+system (see the README). An answerable question
 with a rubric scores a correct article only if the review also passed it.
 
 Manual review (evals/revision-manual.jsonl, one verdict per line): model,
