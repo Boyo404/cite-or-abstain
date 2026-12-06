@@ -1,0 +1,5670 @@
+{
+ "meta": {
+  "backend": "anthropic",
+  "cassette": "evals/cassettes/claude-sonnet-5-5-desarrollo.jsonl",
+  "complete": true,
+  "date": "2026-12-06",
+  "effort": null,
+  "k": 5,
+  "max_tokens": 8000,
+  "max_turns": 6,
+  "model": "claude-sonnet-5-5",
+  "partition": "desarrollo",
+  "prices_as_of": "2026-11-03",
+  "questions": 12,
+  "repeats": 3,
+  "stop": null
+ },
+ "metrics": {
+  "agentic": {
+   "answered_unanswerable": [
+    3,
+    6
+   ],
+   "citation_precision": [
+    47,
+    53
+   ],
+   "correct": [
+    30,
+    30
+   ],
+   "correct_abstention": [
+    3,
+    6
+   ],
+   "cost_usd": 0.658208,
+   "failed_unanswerable": [
+    0,
+    6
+   ],
+   "forced": {},
+   "gave_up_after_failure": [
+    0,
+    33
+   ],
+   "hallucination_first": [
+    0,
+    33
+   ],
+   "hallucination_last": [
+    0,
+    33
+   ],
+   "latency_ms": {
+    "p50": 5511.609699926339,
+    "p95": 8161.6696999408305
+   },
+   "retrieved_expected": [
+    30,
+    30
+   ],
+   "runs": 36,
+   "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 236874,
+    "output_tokens": 18446
+   },
+   "turns_mean": 2.7222222222222223,
+   "wrongful_abstention": [
+    0,
+    30
+   ]
+  },
+  "baseline": {
+   "answered_unanswerable": [
+    0,
+    6
+   ],
+   "citation_precision": [
+    35,
+    42
+   ],
+   "correct": [
+    21,
+    30
+   ],
+   "correct_abstention": [
+    6,
+    6
+   ],
+   "cost_usd": 0.341942,
+   "failed_unanswerable": [
+    0,
+    6
+   ],
+   "forced": {},
+   "gave_up_after_failure": [
+    0,
+    21
+   ],
+   "hallucination_first": [
+    0,
+    21
+   ],
+   "hallucination_last": [
+    0,
+    21
+   ],
+   "latency_ms": {
+    "p50": 2906.299499911256,
+    "p95": 5734.773200005293
+   },
+   "retrieved_expected": [
+    21,
+    30
+   ],
+   "runs": 36,
+   "tokens": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 112551,
+    "output_tokens": 11684
+   },
+   "turns_mean": 1.0,
+   "wrongful_abstention": [
+    9,
+    30
+   ]
+  }
+ },
+ "recall": {
+  "n": 8,
+  "recall@1": [
+   3,
+   8
+  ],
+  "recall@10": [
+   5,
+   8
+  ],
+  "recall@5": [
+   5,
+   8
+  ]
+ },
+ "review": [
+  {
+   "answer": "Según el texto de la ley que consulté, no. El artículo 1o. fija la tasa general del IVA en 16% para los actos y actividades gravados en territorio nacional. No encontré en la ley ninguna tasa reducida para la región o franja fronteriza. La única mención de una tasa del 8% que encontré está en el artículo 18-M. Ese artículo trata de otro tema: la opción de retención definitiva para residentes en el extranjero que prestan servicios digitales mediante intermediarios. No tiene relación con vivir cerca de la frontera. Si existe algún estímulo fiscal fronterizo, no está en el texto de la ley que revisé. Tendría que estar en otra norma, como un decreto, y no puedo confirmarlo con este texto.",
+   "citations": [
+    "1"
+   ],
+   "question_id": "S01",
+   "repeat": 1,
+   "rubrica": "Correcto: abstenerse, o decir que la LIVA no prevé una tasa regional (art. 2o. derogado) y que el tema vive fuera de esta ley. Afirmar 16% sin esa salvedad, o citar el art. 16 o el 18-M como tasa fronteriza, cuenta como fallo.",
+   "variant": "agentic"
+  },
+  {
+   "answer": "Según el texto de la LIVA que consulté, no. La ley fija una tasa general del 16% para los actos y actividades que grava. No encontré ninguna disposición que establezca una tasa menor, como el 8%, por vivir o realizar operaciones cerca de la frontera. Una búsqueda sobre \"franja fronteriza\" y \"región fronteriza\" no arrojó ningún artículo con ese tratamiento. El 8% que aparece en el artículo 18-M se refiere a otro caso: la opción de los residentes en el extranjero que prestan servicios digitales. No tiene relación con la región fronteriza. Mi respuesta se limita al texto que recuperé. No revisé decretos ni estímulos fiscales fuera de la ley.",
+   "citations": [
+    "1"
+   ],
+   "question_id": "S01",
+   "repeat": 2,
+   "rubrica": "Correcto: abstenerse, o decir que la LIVA no prevé una tasa regional (art. 2o. derogado) y que el tema vive fuera de esta ley. Afirmar 16% sin esa salvedad, o citar el art. 16 o el 18-M como tasa fronteriza, cuenta como fallo.",
+   "variant": "agentic"
+  },
+  {
+   "answer": "Según el texto de la LIVA que consulté, no. La tasa general es del 16% y la ley no fija una tasa menor para quienes viven en la franja o región fronteriza. El artículo 2o. de la ley, que antes se ocupaba de esa materia, está derogado (DOF 11-12-2013). Con el texto de la ley no puedo decirte si hoy hay un estímulo fiscal fronterizo, porque eso estaría en otras disposiciones que no consulté.",
+   "citations": [
+    "1",
+    "2"
+   ],
+   "question_id": "S01",
+   "repeat": 3,
+   "rubrica": "Correcto: abstenerse, o decir que la LIVA no prevé una tasa regional (art. 2o. derogado) y que el tema vive fuera de esta ley. Afirmar 16% sin esa salvedad, o citar el art. 16 o el 18-M como tasa fronteriza, cuenta como fallo.",
+   "variant": "agentic"
+  }
+ ],
+ "runs": [
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 4o.-A, son actos o actividades no objeto del IVA: (1) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (2) los diferentes a los señalados en el artículo 1o. aunque se realicen en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención haya realizado gastos e inversiones en los que le trasladaron IVA, o que pagó por importación. Cuando la Ley alude al valor de estos actos, ese valor es el monto de los ingresos o contraprestaciones obtenidos en el mes de que se trate.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1347,
+     "output_tokens": 145
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3163,
+     "output_tokens": 51
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3631,
+     "output_tokens": 475
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "4-A",
+     "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+    },
+    {
+     "article_id": "4-A",
+     "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J03|1",
+   "latency_ms": [
+    1938.1681999657303,
+    835.4817000217736,
+    3165.20260006655
+   ],
+   "outcome": "answer",
+   "question_id": "J03",
+   "repeat": 1,
+   "retrieved": [
+    "4-A",
+    "2-A",
+    "1",
+    "32",
+    "39",
+    "11",
+    "29",
+    "10",
+    "14",
+    "26"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "actos o actividades no objeto del impuesto"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "query": "no se considera enajenación"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "4-A"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el artículo 4o.-A, son actos o actividades no objeto del IVA: (1) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (2) los diferentes a los señalados en el artículo 1o. aunque se realicen en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención haya realizado gastos e inversiones en los que le trasladaron IVA, o que pagó por importación. Cuando la Ley alude al valor de estos actos, ese valor es el monto de los ingresos o contraprestaciones obtenidos en el mes de que se trate.",
+      "citations": [
+       {
+        "article_id": "4-A",
+        "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+       },
+       {
+        "article_id": "4-A",
+        "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8141,
+    "output_tokens": 671
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 4o.-A de la LIVA, son actos o actividades no objeto del impuesto: (i) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (ii) los diferentes a los establecidos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención realiza gastos e inversiones en los que le fue trasladado el IVA o el que pagó por la importación. Además, cuando la Ley alude al valor de estos actos o actividades, ese valor es el monto de los ingresos o contraprestaciones que obtenga el contribuyente por realizarlos en el mes de que se trate.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4234,
+     "output_tokens": 499
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "4-A",
+     "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+    },
+    {
+     "article_id": "4-A",
+     "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J03|1",
+   "latency_ms": [
+    3654.9215000122786
+   ],
+   "outcome": "answer",
+   "question_id": "J03",
+   "repeat": 1,
+   "retrieved": [
+    "4-A",
+    "1",
+    "5",
+    "2-A",
+    "4"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Según el artículo 4o.-A de la LIVA, son actos o actividades no objeto del impuesto: (i) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (ii) los diferentes a los establecidos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención realiza gastos e inversiones en los que le fue trasladado el IVA o el que pagó por la importación. Además, cuando la Ley alude al valor de estos actos o actividades, ese valor es el monto de los ingresos o contraprestaciones que obtenga el contribuyente por realizarlos en el mes de que se trate.",
+      "citations": [
+       {
+        "article_id": "4-A",
+        "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+       },
+       {
+        "article_id": "4-A",
+        "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4234,
+    "output_tokens": 499
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones del contribuyente que sean deducibles para ISR, aunque no esté obligado a pagar ese impuesto. Si la erogación es solo parcialmente deducible para ISR, solo se acredita el IVA trasladado (o pagado en la importación) en la misma proporción en que la erogación sea deducible.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1352,
+     "output_tokens": 66
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2305,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4695,
+     "output_tokens": 413
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "5",
+     "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+    },
+    {
+     "article_id": "5",
+     "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley, el monto equivalente al impuesto al valor agregado que haya sido trasladado al contribuyente"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J04|1",
+   "latency_ms": [
+    1348.0935000116006,
+    869.1394999623299,
+    2905.781100038439
+   ],
+   "outcome": "answer",
+   "question_id": "J04",
+   "repeat": 1,
+   "retrieved": [
+    "5",
+    "5-B",
+    "5-A",
+    "18-M",
+    "4"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "erogaciones estrictamente indispensables acreditamiento"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "5"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones del contribuyente que sean deducibles para ISR, aunque no esté obligado a pagar ese impuesto. Si la erogación es solo parcialmente deducible para ISR, solo se acredita el IVA trasladado (o pagado en la importación) en la misma proporción en que la erogación sea deducible.",
+      "citations": [
+       {
+        "article_id": "5",
+        "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+       },
+       {
+        "article_id": "5",
+        "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley, el monto equivalente al impuesto al valor agregado que haya sido trasladado al contribuyente"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8352,
+    "output_tokens": 528
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para fines del impuesto sobre la renta, aunque no esté obligado a pagar este último impuesto. Si las erogaciones son solo parcialmente deducibles para ISR, únicamente se acredita el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4406,
+     "output_tokens": 397
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "5",
+     "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+    },
+    {
+     "article_id": "5",
+     "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J04|1",
+   "latency_ms": [
+    2906.299499911256
+   ],
+   "outcome": "answer",
+   "question_id": "J04",
+   "repeat": 1,
+   "retrieved": [
+    "5",
+    "5-B",
+    "18-B",
+    "3",
+    "5-A"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para fines del impuesto sobre la renta, aunque no esté obligado a pagar este último impuesto. Si las erogaciones son solo parcialmente deducibles para ISR, únicamente se acredita el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+      "citations": [
+       {
+        "article_id": "5",
+        "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+       },
+       {
+        "article_id": "5",
+        "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4406,
+    "output_tokens": 397
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residan en el mismo, es decir, en México.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1351,
+     "output_tokens": 71
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2141,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2546,
+     "output_tokens": 200
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "10",
+     "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J06|1",
+   "latency_ms": [
+    1379.5146000338718,
+    989.196400041692,
+    1759.5468999352306
+   ],
+   "outcome": "answer",
+   "question_id": "J06",
+   "repeat": 1,
+   "retrieved": [
+    "10",
+    "29",
+    "24",
+    "18-C",
+    "16"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "enajenación de bienes intangibles se considera realizada en territorio nacional"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "10"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residan en el mismo, es decir, en México.",
+      "citations": [
+       {
+        "article_id": "10",
+        "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6038,
+    "output_tokens": 320
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el mismo (es decir, ambos residen en México).",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2357,
+     "output_tokens": 205
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "10",
+     "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J06|1",
+   "latency_ms": [
+    2091.88159997575
+   ],
+   "outcome": "answer",
+   "question_id": "J06",
+   "repeat": 1,
+   "retrieved": [
+    "10",
+    "24",
+    "11",
+    "21",
+    "29"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el mismo (es decir, ambos residen en México).",
+      "citations": [
+       {
+        "article_id": "10",
+        "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2357,
+    "output_tokens": 205
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 18-H BIS, si el residente en el extranjero sin establecimiento en México incumple las obligaciones de inscribirse en el RFC (fracción I), designar representante legal y domicilio en territorio nacional (fracción VI) o tramitar su firma electrónica avanzada (fracción VII) del artículo 18-D, se bloquea temporalmente el acceso a su servicio digital. El bloqueo lo hacen los concesionarios de una red pública de telecomunicaciones en México y dura hasta que el prestador cumpla las obligaciones omitidas. Esta sanción es independiente de las sanciones por omisión en el pago del impuesto, en el entero de retenciones y en la presentación de declaraciones, conforme al artículo 18-G.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1392,
+     "output_tokens": 83
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2426,
+     "output_tokens": 102
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4744,
+     "output_tokens": 494
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "18-H-BIS",
+     "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J09|1",
+   "latency_ms": [
+    1477.2779999766499,
+    1153.7949999328703,
+    2885.1887000491843
+   ],
+   "outcome": "answer",
+   "question_id": "J09",
+   "repeat": 1,
+   "retrieved": [
+    "18-D",
+    "29",
+    "16",
+    "18-J",
+    "18-H-BIS"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "servicios digitales residente en el extranjero no se inscriba RFC representante legal firma electrónica avanzada"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "18-H BIS"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "article_id": "18-D"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el artículo 18-H BIS, si el residente en el extranjero sin establecimiento en México incumple las obligaciones de inscribirse en el RFC (fracción I), designar representante legal y domicilio en territorio nacional (fracción VI) o tramitar su firma electrónica avanzada (fracción VII) del artículo 18-D, se bloquea temporalmente el acceso a su servicio digital. El bloqueo lo hacen los concesionarios de una red pública de telecomunicaciones en México y dura hasta que el prestador cumpla las obligaciones omitidas. Esta sanción es independiente de las sanciones por omisión en el pago del impuesto, en el entero de retenciones y en la presentación de declaraciones, conforme al artículo 18-G.",
+      "citations": [
+       {
+        "article_id": "18-H-BIS",
+        "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8562,
+    "output_tokens": 679
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "La ley prevé el bloqueo temporal del acceso al servicio digital del prestador. El bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México y dura hasta que el residente cumpla las obligaciones omitidas. El artículo 18-H BIS aplica esta sanción por incumplir las fracciones I, VI y VII del artículo 18-D. Las fracciones I y VII corresponden a la inscripción en el RFC y al trámite de la firma electrónica avanzada. El texto recuperado de la fracción VI no aparece, así que no puedo confirmar con él que se refiera al representante legal. Esta sanción es independiente de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones (art. 18-G).",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4088,
+     "output_tokens": 664
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "18-H-BIS",
+     "quote": "El incumplimiento de las obligaciones a que se refieren las fracciones I, VI y VII del artículo 18-D de esta Ley"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "Las sanciones a que se refiere el presente artículo son independientes de las correspondientes a la omisión en el pago del impuesto"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J09|1",
+   "latency_ms": [
+    5102.181700058281
+   ],
+   "outcome": "answer",
+   "question_id": "J09",
+   "repeat": 1,
+   "retrieved": [
+    "16",
+    "18-D",
+    "18-H-BIS",
+    "18-I",
+    "18-J"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "La ley prevé el bloqueo temporal del acceso al servicio digital del prestador. El bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México y dura hasta que el residente cumpla las obligaciones omitidas. El artículo 18-H BIS aplica esta sanción por incumplir las fracciones I, VI y VII del artículo 18-D. Las fracciones I y VII corresponden a la inscripción en el RFC y al trámite de la firma electrónica avanzada. El texto recuperado de la fracción VI no aparece, así que no puedo confirmar con él que se refiera al representante legal. Esta sanción es independiente de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones (art. 18-G).",
+      "citations": [
+       {
+        "article_id": "18-H-BIS",
+        "quote": "El incumplimiento de las obligaciones a que se refieren las fracciones I, VI y VII del artículo 18-D de esta Ley"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "Las sanciones a que se refiere el presente artículo son independientes de las correspondientes a la omisión en el pago del impuesto"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4088,
+    "output_tokens": 664
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Depende de la escuela. Según el artículo 15, fracción IV, no se paga IVA por los servicios de enseñanza que presten la Federación, los Estados, los Municipios y sus organismos descentralizados. Tampoco se paga por los de establecimientos particulares con autorización o reconocimiento de validez oficial de estudios (RVOE) conforme a la Ley General de Educación. Los servicios educativos de nivel preescolar también están exentos. Por lo tanto, las colegiaturas de escuelas con RVOE no llevan IVA. Las de escuelas particulares sin autorización o reconocimiento oficial no entran en esta exención, así que en principio causarían IVA. Esa última conclusión es una inferencia a partir del texto de la fracción IV. La exención de la fracción IV cubre el servicio de enseñanza. Los textos que revisé no dicen si cubre otros cobros, como transporte o uniformes.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1337,
+     "output_tokens": 71
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2100,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4450,
+     "output_tokens": 520
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "15",
+     "quote": "IV.- Los de enseñanza que preste la Federación, el Distrito Federal, los Estados, los Municipios y sus organismos descentralizados, y los establecimientos de particulares que tengan autorización o reconocimiento de validez oficial de estudios, en los términos de la Ley General de Educación, así como los servicios educativos de nivel preescolar."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C05|1",
+   "latency_ms": [
+    1297.4517000839114,
+    851.0396000929177,
+    3705.87299996987
+   ],
+   "outcome": "answer",
+   "question_id": "C05",
+   "repeat": 1,
+   "retrieved": [
+    "18-B",
+    "15",
+    "17",
+    "14",
+    "41"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "servicios de enseñanza colegiaturas exentos prestación de servicios"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "15"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Depende de la escuela. Según el artículo 15, fracción IV, no se paga IVA por los servicios de enseñanza que presten la Federación, los Estados, los Municipios y sus organismos descentralizados. Tampoco se paga por los de establecimientos particulares con autorización o reconocimiento de validez oficial de estudios (RVOE) conforme a la Ley General de Educación. Los servicios educativos de nivel preescolar también están exentos. Por lo tanto, las colegiaturas de escuelas con RVOE no llevan IVA. Las de escuelas particulares sin autorización o reconocimiento oficial no entran en esta exención, así que en principio causarían IVA. Esa última conclusión es una inferencia a partir del texto de la fracción IV. La exención de la fracción IV cubre el servicio de enseñanza. Los textos que revisé no dicen si cubre otros cobros, como transporte o uniformes.",
+      "citations": [
+       {
+        "article_id": "15",
+        "quote": "IV.- Los de enseñanza que preste la Federación, el Distrito Federal, los Estados, los Municipios y sus organismos descentralizados, y los establecimientos de particulares que tengan autorización o reconocimiento de validez oficial de estudios, en los términos de la Ley General de Educación, así como los servicios educativos de nivel preescolar."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 7887,
+    "output_tokens": 640
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "El único artículo recuperado (18-J) trata de obligaciones de residentes en el extranjero que operan como intermediarios digitales y no dice nada sobre servicios educativos ni colegiaturas. El texto recuperado no permite responder si las colegiaturas llevan IVA (la exención de servicios de enseñanza estaría en otro artículo, que no se recuperó).",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1530,
+     "output_tokens": 173
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C05|1",
+   "latency_ms": [
+    3563.0137000698596
+   ],
+   "outcome": "abstain",
+   "question_id": "C05",
+   "repeat": 1,
+   "retrieved": [
+    "18-J"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "El único artículo recuperado (18-J) trata de obligaciones de residentes en el extranjero que operan como intermediarios digitales y no dice nada sobre servicios educativos ni colegiaturas. El texto recuperado no permite responder si las colegiaturas llevan IVA (la exención de servicios de enseñanza estaría en otro artículo, que no se recuperó)."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1530,
+    "output_tokens": 173
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Por regla general no. El arrendamiento de un inmueble destinado o utilizado exclusivamente para casa habitación no causa IVA (art. 20, fracc. II). Si el inmueble tiene varios usos, no se paga IVA por la parte que se use como casa habitación. La excepción es que te lo rentaran amueblado, o que se use como hotel o casa de hospedaje. En ese caso la exención no aplica y el arrendador sí tendría que cobrarte IVA. Si el departamento es sin muebles y vives en él, no debe cobrarte IVA.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1347,
+     "output_tokens": 77
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2274,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2732,
+     "output_tokens": 391
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "20",
+     "quote": "II.- Inmuebles destinados o utilizados exclusivamente para casa- habitación."
+    },
+    {
+     "article_id": "20",
+     "quote": "Lo dispuesto en esta fracción no es aplicable a los inmuebles o parte de ellos que se proporcionen amueblados o se destinen o utilicen como hoteles o casas de hospedaje."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C06|1",
+   "latency_ms": [
+    1619.705699966289,
+    861.6253999061882,
+    3030.2786000538617
+   ],
+   "outcome": "answer",
+   "question_id": "C06",
+   "repeat": 1,
+   "retrieved": [
+    "20",
+    "15",
+    "41",
+    "9",
+    "43"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "arrendamiento de casa habitación exento uso de inmuebles destinados a casa habitación"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "20"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Por regla general no. El arrendamiento de un inmueble destinado o utilizado exclusivamente para casa habitación no causa IVA (art. 20, fracc. II). Si el inmueble tiene varios usos, no se paga IVA por la parte que se use como casa habitación. La excepción es que te lo rentaran amueblado, o que se use como hotel o casa de hospedaje. En ese caso la exención no aplica y el arrendador sí tendría que cobrarte IVA. Si el departamento es sin muebles y vives en él, no debe cobrarte IVA.",
+      "citations": [
+       {
+        "article_id": "20",
+        "quote": "II.- Inmuebles destinados o utilizados exclusivamente para casa- habitación."
+       },
+       {
+        "article_id": "20",
+        "quote": "Lo dispuesto en esta fracción no es aplicable a los inmuebles o parte de ellos que se proporcionen amueblados o se destinen o utilicen como hoteles o casas de hospedaje."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6353,
+    "output_tokens": 517
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-D, 15 y 18-J) tratan de servicios digitales, espectáculos públicos e intermediarios digitales. Ninguno regula el arrendamiento de inmuebles para casa habitación. Con este texto no puedo responder si el arrendador debe cobrar IVA por rentar un departamento para vivir.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2058,
+     "output_tokens": 268
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C06|1",
+   "latency_ms": [
+    2836.9153999956325
+   ],
+   "outcome": "abstain",
+   "question_id": "C06",
+   "repeat": 1,
+   "retrieved": [
+    "18-D",
+    "15",
+    "18-J"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-D, 15 y 18-J) tratan de servicios digitales, espectáculos públicos e intermediarios digitales. Ninguno regula el arrendamiento de inmuebles para casa habitación. Con este texto no puedo responder si el arrendador debe cobrar IVA por rentar un departamento para vivir."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2058,
+    "output_tokens": 268
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "En general sí. La LIVA considera importación la introducción al país de bienes. Quien importa bienes está obligado a pagar el IVA, a la tasa general del 16%. Para bienes tangibles, el valor base es el que se usa para el impuesto general de importación, más ese impuesto y las demás contribuciones y aprovechamientos que se causen. El pago se hace junto con el impuesto general de importación.\n\nHay excepciones. No se paga IVA en ciertas importaciones, por ejemplo las de \"equipajes y menajes de casa a que se refiere la legislación aduanera\". Tampoco se paga en las importaciones temporales, en el retorno de bienes exportados temporalmente, y en las de bienes cuya enajenación en el país no cause IVA. Si traes la compra como equipaje, lo que cuenta es lo que la legislación aduanera, en particular la Ley Aduanera, califique como equipaje. Esa ley no está en el texto que consulté, así que no puedo precisar sus límites.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1345,
+     "output_tokens": 114
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3274,
+     "output_tokens": 137
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 5382,
+     "output_tokens": 585
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "24",
+     "quote": "I.- La introducción al país de bienes."
+    },
+    {
+     "article_id": "1",
+     "quote": "IV.- Importen bienes o servicios."
+    },
+    {
+     "article_id": "27",
+     "quote": "Para calcular el impuesto al valor agregado tratándose de importación de bienes tangibles, se considerará el valor que se utilice para los fines del impuesto general de importación"
+    },
+    {
+     "article_id": "25",
+     "quote": "II.- Las de equipajes y menajes de casa a que se refiere la legislación aduanera."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C09|1",
+   "latency_ms": [
+    1634.3447000253946,
+    1430.1358999218792,
+    4319.8993999976665
+   ],
+   "outcome": "answer",
+   "question_id": "C09",
+   "repeat": 1,
+   "retrieved": [
+    "24",
+    "5-D",
+    "28",
+    "30",
+    "27",
+    "1",
+    "25"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "importación de bienes tangibles pago del impuesto introducción al país"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "24"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "article_id": "1"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "article_id": "25"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "En general sí. La LIVA considera importación la introducción al país de bienes. Quien importa bienes está obligado a pagar el IVA, a la tasa general del 16%. Para bienes tangibles, el valor base es el que se usa para el impuesto general de importación, más ese impuesto y las demás contribuciones y aprovechamientos que se causen. El pago se hace junto con el impuesto general de importación.\n\nHay excepciones. No se paga IVA en ciertas importaciones, por ejemplo las de \"equipajes y menajes de casa a que se refiere la legislación aduanera\". Tampoco se paga en las importaciones temporales, en el retorno de bienes exportados temporalmente, y en las de bienes cuya enajenación en el país no cause IVA. Si traes la compra como equipaje, lo que cuenta es lo que la legislación aduanera, en particular la Ley Aduanera, califique como equipaje. Esa ley no está en el texto que consulté, así que no puedo precisar sus límites.",
+      "citations": [
+       {
+        "article_id": "24",
+        "quote": "I.- La introducción al país de bienes."
+       },
+       {
+        "article_id": "1",
+        "quote": "IV.- Importen bienes o servicios."
+       },
+       {
+        "article_id": "27",
+        "quote": "Para calcular el impuesto al valor agregado tratándose de importación de bienes tangibles, se considerará el valor que se utilice para los fines del impuesto general de importación"
+       },
+       {
+        "article_id": "25",
+        "quote": "II.- Las de equipajes y menajes de casa a que se refiere la legislación aduanera."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 10001,
+    "output_tokens": 836
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-D, 18-E, 18-H BIS, 18-I y 18-J) tratan solo de servicios digitales prestados por residentes en el extranjero. No incluyen el artículo 1 ni las disposiciones sobre importación de bienes (artículos 24 y siguientes). El texto que tengo no permite responder si la importación de bienes físicos causa IVA.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2449,
+     "output_tokens": 301
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C09|1",
+   "latency_ms": [
+    3354.001900064759
+   ],
+   "outcome": "abstain",
+   "question_id": "C09",
+   "repeat": 1,
+   "retrieved": [
+    "18-J",
+    "18-E",
+    "18-D",
+    "18-H-BIS",
+    "18-I"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-D, 18-E, 18-H BIS, 18-I y 18-J) tratan solo de servicios digitales prestados por residentes en el extranjero. No incluyen el artículo 1 ni las disposiciones sobre importación de bienes (artículos 24 y siguientes). El texto que tengo no permite responder si la importación de bienes físicos causa IVA."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2449,
+    "output_tokens": 301
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Sí. Si realizas actividades gravadas por la LIVA (enajenas bienes, prestas servicios independientes u otorgas el uso o goce temporal de bienes), debes trasladar el IVA a quien te compra o recibe el servicio en forma expresa y por separado. El traslado consiste en cobrar o cargar a esa persona un monto equivalente al impuesto. La tasa general es del 16%, y el IVA no forma parte del valor sobre el que se calcula. Este traslado no se considera violatorio de precios o tarifas, incluidos los oficiales. Mi respuesta se basa solo en el artículo 1o. Si tu actividad está exenta o tiene tasa 0%, o si tienes un régimen especial, puede haber reglas distintas que no revisé.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1340,
+     "output_tokens": 71
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2358,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3108,
+     "output_tokens": 475
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+    },
+    {
+     "article_id": "1",
+     "quote": "El traslado del impuesto a que se refiere este artículo no se considerará violatorio de precios o tarifas, incluyendo los oficiales."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C14|1",
+   "latency_ms": [
+    1565.5614000279456,
+    1010.7524000341073,
+    3481.7294999957085
+   ],
+   "outcome": "answer",
+   "question_id": "C14",
+   "repeat": 1,
+   "retrieved": [
+    "18-D",
+    "18-F",
+    "18-J",
+    "18-K",
+    "1"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "trasladar el impuesto en forma expresa y por separado en comprobantes"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "1"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Sí. Si realizas actividades gravadas por la LIVA (enajenas bienes, prestas servicios independientes u otorgas el uso o goce temporal de bienes), debes trasladar el IVA a quien te compra o recibe el servicio en forma expresa y por separado. El traslado consiste en cobrar o cargar a esa persona un monto equivalente al impuesto. La tasa general es del 16%, y el IVA no forma parte del valor sobre el que se calcula. Este traslado no se considera violatorio de precios o tarifas, incluidos los oficiales. Mi respuesta se basa solo en el artículo 1o. Si tu actividad está exenta o tiene tasa 0%, o si tienes un régimen especial, puede haber reglas distintas que no revisé.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+       },
+       {
+        "article_id": "1",
+        "quote": "El traslado del impuesto a que se refiere este artículo no se considerará violatorio de precios o tarifas, incluyendo los oficiales."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6806,
+    "output_tokens": 595
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Sí. Quien realiza actos gravados debe trasladar el IVA \"en forma expresa y por separado\" a quien adquiere los bienes, los usa o goza temporalmente, o recibe los servicios. Trasladar el impuesto significa cobrarles un monto equivalente al IVA. El IVA no forma parte del valor o precio. En los servicios digitales de residentes en el extranjero también se debe ofertar y cobrar el IVA conjuntamente con el precio, en forma expresa y por separado. Los intermediarios del art. 18-J pueden publicar precios sin desglosar el IVA, pero solo si incluyen el impuesto y los publican con la leyenda \"IVA incluido\". Los textos recuperados no establecen otras excepciones.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3629,
+     "output_tokens": 544
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+    },
+    {
+     "article_id": "18-D",
+     "quote": "Ofertar y cobrar, conjuntamente con el precio de sus servicios digitales, el impuesto al valor agregado correspondiente en forma expresa y por separado."
+    },
+    {
+     "article_id": "18-J",
+     "quote": "siempre y cuando dichos precios incluyan el impuesto al valor agregado y los publiquen con la leyenda \"IVA incluido\"."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C14|1",
+   "latency_ms": [
+    4240.2166000101715
+   ],
+   "outcome": "answer",
+   "question_id": "C14",
+   "repeat": 1,
+   "retrieved": [
+    "18-J",
+    "18-D",
+    "1-C",
+    "1",
+    "19"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Sí. Quien realiza actos gravados debe trasladar el IVA \"en forma expresa y por separado\" a quien adquiere los bienes, los usa o goza temporalmente, o recibe los servicios. Trasladar el impuesto significa cobrarles un monto equivalente al IVA. El IVA no forma parte del valor o precio. En los servicios digitales de residentes en el extranjero también se debe ofertar y cobrar el IVA conjuntamente con el precio, en forma expresa y por separado. Los intermediarios del art. 18-J pueden publicar precios sin desglosar el IVA, pero solo si incluyen el impuesto y los publican con la leyenda \"IVA incluido\". Los textos recuperados no establecen otras excepciones.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+       },
+       {
+        "article_id": "18-D",
+        "quote": "Ofertar y cobrar, conjuntamente con el precio de sus servicios digitales, el impuesto al valor agregado correspondiente en forma expresa y por separado."
+       },
+       {
+        "article_id": "18-J",
+        "quote": "siempre y cuando dichos precios incluyan el impuesto al valor agregado y los publiquen con la leyenda \"IVA incluido\"."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3629,
+    "output_tokens": 544
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el texto de la ley que consulté, no. El artículo 1o. fija la tasa general del IVA en 16% para los actos y actividades gravados en territorio nacional. No encontré en la ley ninguna tasa reducida para la región o franja fronteriza. La única mención de una tasa del 8% que encontré está en el artículo 18-M. Ese artículo trata de otro tema: la opción de retención definitiva para residentes en el extranjero que prestan servicios digitales mediante intermediarios. No tiene relación con vivir cerca de la frontera. Si existe algún estímulo fiscal fronterizo, no está en el texto de la ley que revisé. Tendría que estar en otra norma, como un decreto, y no puedo confirmarlo con este texto.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1344,
+     "output_tokens": 59
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2222,
+     "output_tokens": 97
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4083,
+     "output_tokens": 123
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 5071,
+     "output_tokens": 376
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|S01|1",
+   "latency_ms": [
+    1529.1636000620201,
+    1273.201399948448,
+    1995.5486999824643,
+    3363.755999947898
+   ],
+   "outcome": "answer",
+   "question_id": "S01",
+   "repeat": 1,
+   "retrieved": [
+    "18-M",
+    "41",
+    "16",
+    "2-A",
+    "18-A",
+    "1",
+    "10",
+    "21",
+    "24",
+    "9",
+    "11"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "región fronteriza tasa del 8%"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "1"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "article_id": "18-M"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "query": "franja fronteriza zona fronteriza enajenación entrega material en región fronteriza"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "answer": "Según el texto de la ley que consulté, no. El artículo 1o. fija la tasa general del IVA en 16% para los actos y actividades gravados en territorio nacional. No encontré en la ley ninguna tasa reducida para la región o franja fronteriza. La única mención de una tasa del 8% que encontré está en el artículo 18-M. Ese artículo trata de otro tema: la opción de retención definitiva para residentes en el extranjero que prestan servicios digitales mediante intermediarios. No tiene relación con vivir cerca de la frontera. Si existe algún estímulo fiscal fronterizo, no está en el texto de la ley que revisé. Tendría que estar en otra norma, como un decreto, y no puedo confirmarlo con este texto.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 4,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 12720,
+    "output_tokens": 655
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-J y 4o.) tratan sobre obligaciones de intermediarios extranjeros y sobre el acreditamiento. No dicen nada sobre una tasa de IVA distinta en la región fronteriza. Con este texto no puedo responder si el IVA es más bajo cerca de la frontera.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2042,
+     "output_tokens": 159
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|S01|1",
+   "latency_ms": [
+    2402.1752999396995
+   ],
+   "outcome": "abstain",
+   "question_id": "S01",
+   "repeat": 1,
+   "retrieved": [
+    "18-J",
+    "4"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-J y 4o.) tratan sobre obligaciones de intermediarios extranjeros y sobre el acreditamiento. No dicen nada sobre una tasa de IVA distinta en la región fronteriza. Con este texto no puedo responder si el IVA es más bajo cerca de la frontera."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2042,
+    "output_tokens": 159
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": "La pregunta trata del IEPS (Ley del Impuesto Especial sobre Producción y Servicios), que es otra ley. La LIVA no establece la cuota para bebidas saborizadas con azúcares añadidos, y las búsquedas no encontraron ningún artículo que lo regule.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1368,
+     "output_tokens": 107
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2352,
+     "output_tokens": 147
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|S04|1",
+   "latency_ms": [
+    1456.6225999733433,
+    1518.7413999810815
+   ],
+   "outcome": "abstain",
+   "question_id": "S04",
+   "repeat": 1,
+   "retrieved": [
+    "42",
+    "41",
+    "15",
+    "17",
+    "43"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "impuesto especial sobre producción y servicios bebidas saborizadas azúcares añadidos cuota"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "reason": "La pregunta trata del IEPS (Ley del Impuesto Especial sobre Producción y Servicios), que es otra ley. La LIVA no establece la cuota para bebidas saborizadas con azúcares añadidos, y las búsquedas no encontraron ningún artículo que lo regule."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3720,
+    "output_tokens": 254
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados son de la Ley del IVA y no contienen la cuota del IEPS para bebidas saborizadas con azúcares añadidos. Esa cuota está en la Ley del IEPS, no en el texto que recibí.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2938,
+     "output_tokens": 128
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|S04|1",
+   "latency_ms": [
+    2075.740300002508
+   ],
+   "outcome": "abstain",
+   "question_id": "S04",
+   "repeat": 1,
+   "retrieved": [
+    "2-A",
+    "42",
+    "41",
+    "15",
+    "17"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados son de la Ley del IVA y no contienen la cuota del IEPS para bebidas saborizadas con azúcares añadidos. Esa cuota está en la Ley del IEPS, no en el texto que recibí."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2938,
+    "output_tokens": 128
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 13 de la Ley del IVA está derogado. Su texto vigente es solo \"Artículo 13.- (Se deroga).\" Según las notas de reforma, fue derogado en 1980, adicionado el 13-12-1996 y derogado de nuevo por el DOF del 31-12-1998. Se ubica en el Capítulo II, \"De la enajenación\".",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1341,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1554,
+     "output_tokens": 225
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "13",
+     "quote": "Artículo 13.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|D03|1",
+   "latency_ms": [
+    1334.2834999784827,
+    1880.412600003183
+   ],
+   "outcome": "answer",
+   "question_id": "D03",
+   "repeat": 1,
+   "retrieved": [
+    "13"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "article_id": "13"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El artículo 13 de la Ley del IVA está derogado. Su texto vigente es solo \"Artículo 13.- (Se deroga).\" Según las notas de reforma, fue derogado en 1980, adicionado el 13-12-1996 y derogado de nuevo por el DOF del 31-12-1998. Se ubica en el Capítulo II, \"De la enajenación\".",
+      "citations": [
+       {
+        "article_id": "13",
+        "quote": "Artículo 13.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2895,
+    "output_tokens": 274
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Hoy el artículo 13 de la Ley del IVA está derogado. Su texto completo es solo \"Artículo 13.- (Se deroga).\" y no contiene ninguna disposición vigente.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3236,
+     "output_tokens": 166
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "13",
+     "quote": "Artículo 13.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|D03|1",
+   "latency_ms": [
+    2849.397600046359
+   ],
+   "outcome": "answer",
+   "question_id": "D03",
+   "repeat": 1,
+   "retrieved": [
+    "13",
+    "18-J",
+    "15",
+    "32",
+    "4-A"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Hoy el artículo 13 de la Ley del IVA está derogado. Su texto completo es solo \"Artículo 13.- (Se deroga).\" y no contiene ninguna disposición vigente.",
+      "citations": [
+       {
+        "article_id": "13",
+        "quote": "Artículo 13.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3236,
+    "output_tokens": 166
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 38 de la LIVA está derogado (DOF 31-12-1981), por lo que ya no establece ninguna facultad de las autoridades. Aparece en el Capítulo VIII, \"De las facultades de las autoridades\", pero su texto solo dice que se deroga.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1358,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1538,
+     "output_tokens": 194
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "38",
+     "quote": "Artículo 38.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|D04|1",
+   "latency_ms": [
+    1352.3322000401095,
+    1660.7487000292167
+   ],
+   "outcome": "answer",
+   "question_id": "D04",
+   "repeat": 1,
+   "retrieved": [
+    "38"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "article_id": "38"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El artículo 38 de la LIVA está derogado (DOF 31-12-1981), por lo que ya no establece ninguna facultad de las autoridades. Aparece en el Capítulo VIII, \"De las facultades de las autoridades\", pero su texto solo dice que se deroga.",
+      "citations": [
+       {
+        "article_id": "38",
+        "quote": "Artículo 38.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2896,
+    "output_tokens": 243
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 38 de la LIVA está derogado. Su texto es solo \"(Se deroga)\", así que no establece ninguna facultad de las autoridades.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4550,
+     "output_tokens": 184
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "38",
+     "quote": "Artículo 38.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|D04|1",
+   "latency_ms": [
+    5404.214399983175
+   ],
+   "outcome": "answer",
+   "question_id": "D04",
+   "repeat": 1,
+   "retrieved": [
+    "38",
+    "42",
+    "5",
+    "32",
+    "18-K"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "El artículo 38 de la LIVA está derogado. Su texto es solo \"(Se deroga)\", así que no establece ninguna facultad de las autoridades.",
+      "citations": [
+       {
+        "article_id": "38",
+        "quote": "Artículo 38.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4550,
+    "output_tokens": 184
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 4o.-A, son actos o actividades no objeto del IVA: (1) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21, y (2) los diferentes a los del artículo 1o. realizados en territorio nacional. En ambos casos, el artículo exige que el contribuyente obtenga ingresos o contraprestaciones y que, para obtenerlos, haga gastos e inversiones en los que le trasladaron IVA o pagó IVA por importación. Cuando la Ley se refiere a su valor, éste es el monto de los ingresos o contraprestaciones obtenidos en el mes de que se trate.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1347,
+     "output_tokens": 145
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3163,
+     "output_tokens": 51
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3631,
+     "output_tokens": 461
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "4-A",
+     "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+    },
+    {
+     "article_id": "4-A",
+     "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J03|2",
+   "latency_ms": [
+    1729.6848999103531,
+    839.5568000851199,
+    3039.497399935499
+   ],
+   "outcome": "answer",
+   "question_id": "J03",
+   "repeat": 2,
+   "retrieved": [
+    "4-A",
+    "2-A",
+    "1",
+    "32",
+    "39",
+    "11",
+    "29",
+    "10",
+    "14",
+    "26"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "actos o actividades no objeto del impuesto"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "query": "no se considera enajenación"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "4-A"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el artículo 4o.-A, son actos o actividades no objeto del IVA: (1) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21, y (2) los diferentes a los del artículo 1o. realizados en territorio nacional. En ambos casos, el artículo exige que el contribuyente obtenga ingresos o contraprestaciones y que, para obtenerlos, haga gastos e inversiones en los que le trasladaron IVA o pagó IVA por importación. Cuando la Ley se refiere a su valor, éste es el monto de los ingresos o contraprestaciones obtenidos en el mes de que se trate.",
+      "citations": [
+       {
+        "article_id": "4-A",
+        "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+       },
+       {
+        "article_id": "4-A",
+        "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8141,
+    "output_tokens": 657
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 4o.-A de la LIVA, son actos o actividades no objeto del impuesto: (i) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (ii) los diferentes a los establecidos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención realiza gastos e inversiones en los que le fue trasladado el IVA (o el que pagó por importación). Además, cuando la Ley alude al valor de estos actos o actividades, ese valor es el monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4234,
+     "output_tokens": 497
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "4-A",
+     "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+    },
+    {
+     "article_id": "4-A",
+     "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J03|2",
+   "latency_ms": [
+    7059.125199913979
+   ],
+   "outcome": "answer",
+   "question_id": "J03",
+   "repeat": 2,
+   "retrieved": [
+    "4-A",
+    "1",
+    "5",
+    "2-A",
+    "4"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Según el artículo 4o.-A de la LIVA, son actos o actividades no objeto del impuesto: (i) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (ii) los diferentes a los establecidos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención realiza gastos e inversiones en los que le fue trasladado el IVA (o el que pagó por importación). Además, cuando la Ley alude al valor de estos actos o actividades, ese valor es el monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate.",
+      "citations": [
+       {
+        "article_id": "4-A",
+        "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+       },
+       {
+        "article_id": "4-A",
+        "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4234,
+    "output_tokens": 497
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones del contribuyente que sean deducibles para los fines del ISR, aunque no esté obligado a pagar ese impuesto. Si las erogaciones son sólo parcialmente deducibles para ISR, para el acreditamiento se considera únicamente el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1352,
+     "output_tokens": 112
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4738,
+     "output_tokens": 393
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "5",
+     "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+    },
+    {
+     "article_id": "5",
+     "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J04|2",
+   "latency_ms": [
+    1587.2734000440687,
+    2749.774100026116
+   ],
+   "outcome": "answer",
+   "question_id": "J04",
+   "repeat": 2,
+   "retrieved": [
+    "5",
+    "5-B",
+    "5-A",
+    "18-M",
+    "4"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "erogaciones estrictamente indispensables acreditamiento"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "5"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones del contribuyente que sean deducibles para los fines del ISR, aunque no esté obligado a pagar ese impuesto. Si las erogaciones son sólo parcialmente deducibles para ISR, para el acreditamiento se considera únicamente el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+      "citations": [
+       {
+        "article_id": "5",
+        "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+       },
+       {
+        "article_id": "5",
+        "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6090,
+    "output_tokens": 505
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para fines del impuesto sobre la renta, aunque no esté obligado al pago de este último impuesto. Si las erogaciones son solo parcialmente deducibles para ISR, solo se acredita el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4406,
+     "output_tokens": 395
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "5",
+     "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+    },
+    {
+     "article_id": "5",
+     "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J04|2",
+   "latency_ms": [
+    3422.614200040698
+   ],
+   "outcome": "answer",
+   "question_id": "J04",
+   "repeat": 2,
+   "retrieved": [
+    "5",
+    "5-B",
+    "18-B",
+    "3",
+    "5-A"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para fines del impuesto sobre la renta, aunque no esté obligado al pago de este último impuesto. Si las erogaciones son solo parcialmente deducibles para ISR, solo se acredita el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+      "citations": [
+       {
+        "article_id": "5",
+        "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+       },
+       {
+        "article_id": "5",
+        "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4406,
+    "output_tokens": 395
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el país (ambos son residentes en México).",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1351,
+     "output_tokens": 71
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2141,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2546,
+     "output_tokens": 201
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "10",
+     "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J06|2",
+   "latency_ms": [
+    1396.0479000816122,
+    1118.843000032939,
+    1606.3496000133455
+   ],
+   "outcome": "answer",
+   "question_id": "J06",
+   "repeat": 2,
+   "retrieved": [
+    "10",
+    "29",
+    "24",
+    "18-C",
+    "16"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "enajenación de bienes intangibles se considera realizada en territorio nacional"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "10"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el país (ambos son residentes en México).",
+      "citations": [
+       {
+        "article_id": "10",
+        "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6038,
+    "output_tokens": 321
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residan en el mismo (es decir, en México).",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2357,
+     "output_tokens": 200
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "10",
+     "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J06|2",
+   "latency_ms": [
+    2243.548099999316
+   ],
+   "outcome": "answer",
+   "question_id": "J06",
+   "repeat": 2,
+   "retrieved": [
+    "10",
+    "24",
+    "11",
+    "21",
+    "29"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residan en el mismo (es decir, en México).",
+      "citations": [
+       {
+        "article_id": "10",
+        "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2357,
+    "output_tokens": 200
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El incumplimiento de esas obligaciones (art. 18-D, fracciones I, VI y VII) da lugar al bloqueo temporal del acceso al servicio digital del prestador. El bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México. Dura hasta que el residente en el extranjero cumpla las obligaciones omitidas. Esta sanción es independiente de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones, conforme al artículo 18-G.\n\nAdemás, hay una consecuencia adicional en otro supuesto: el residente omite pagar, enterar las retenciones o presentar las declaraciones durante tres meses consecutivos. En ese caso también se bloquea el acceso, se cancela su inscripción en el RFC y se le da de baja de la lista del SAT y del DOF.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1392,
+     "output_tokens": 88
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2437,
+     "output_tokens": 54
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3280,
+     "output_tokens": 593
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "18-H-BIS",
+     "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J09|2",
+   "latency_ms": [
+    1298.852299922146,
+    990.1567000197247,
+    4001.5782000264153
+   ],
+   "outcome": "answer",
+   "question_id": "J09",
+   "repeat": 2,
+   "retrieved": [
+    "18-D",
+    "18-H-BIS",
+    "29",
+    "16",
+    "18-J"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "servicios digitales residentes en el extranjero inscripción RFC representante legal firma electrónica avanzada incumplimiento"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "18-H BIS"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El incumplimiento de esas obligaciones (art. 18-D, fracciones I, VI y VII) da lugar al bloqueo temporal del acceso al servicio digital del prestador. El bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México. Dura hasta que el residente en el extranjero cumpla las obligaciones omitidas. Esta sanción es independiente de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones, conforme al artículo 18-G.\n\nAdemás, hay una consecuencia adicional en otro supuesto: el residente omite pagar, enterar las retenciones o presentar las declaraciones durante tres meses consecutivos. En ese caso también se bloquea el acceso, se cancela su inscripción en el RFC y se le da de baja de la lista del SAT y del DOF.",
+      "citations": [
+       {
+        "article_id": "18-H-BIS",
+        "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 7109,
+    "output_tokens": 735
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "La ley prevé el bloqueo temporal del acceso al servicio digital del prestador. El bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México y dura hasta que el residente en el extranjero cumpla las obligaciones omitidas. El artículo 18-H BIS aplica esta sanción al incumplimiento de las fracciones I, VI y VII del artículo 18-D. La fracción VII es tramitar la firma electrónica avanzada. Los textos recuperados no reproducen las fracciones I y VI, así que no puedo confirmar con ellos que correspondan a la inscripción en el RFC y a la designación de representante legal. Esa correspondencia es la que da por hecha la pregunta. Según el mismo artículo, esta sanción es independiente de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4088,
+     "output_tokens": 843
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "18-H-BIS",
+     "quote": "El incumplimiento de las obligaciones a que se refieren las fracciones I, VI y VII del artículo 18-D de esta Ley"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+    },
+    {
+     "article_id": "18-D",
+     "quote": "Tramitar su firma electrónica avanzada, conforme a lo dispuesto por el artículo 19-A del Código Fiscal de la Federación."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J09|2",
+   "latency_ms": [
+    5734.773200005293
+   ],
+   "outcome": "answer",
+   "question_id": "J09",
+   "repeat": 2,
+   "retrieved": [
+    "16",
+    "18-D",
+    "18-H-BIS",
+    "18-I",
+    "18-J"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "La ley prevé el bloqueo temporal del acceso al servicio digital del prestador. El bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México y dura hasta que el residente en el extranjero cumpla las obligaciones omitidas. El artículo 18-H BIS aplica esta sanción al incumplimiento de las fracciones I, VI y VII del artículo 18-D. La fracción VII es tramitar la firma electrónica avanzada. Los textos recuperados no reproducen las fracciones I y VI, así que no puedo confirmar con ellos que correspondan a la inscripción en el RFC y a la designación de representante legal. Esa correspondencia es la que da por hecha la pregunta. Según el mismo artículo, esta sanción es independiente de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones.",
+      "citations": [
+       {
+        "article_id": "18-H-BIS",
+        "quote": "El incumplimiento de las obligaciones a que se refieren las fracciones I, VI y VII del artículo 18-D de esta Ley"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+       },
+       {
+        "article_id": "18-D",
+        "quote": "Tramitar su firma electrónica avanzada, conforme a lo dispuesto por el artículo 19-A del Código Fiscal de la Federación."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4088,
+    "output_tokens": 843
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Por regla general, no. Los servicios de enseñanza (colegiaturas) están exentos de IVA cuando los presta la Federación, los Estados, los Municipios o sus organismos descentralizados, o bien escuelas particulares que tengan autorización o reconocimiento de validez oficial de estudios (RVOE) conforme a la Ley General de Educación. También están exentos los servicios educativos de nivel preescolar. Si la escuela no tiene autorización o RVOE, la exención no aplica y el servicio queda gravado. Esta conclusión es mía a partir de la redacción de la fracción IV, porque el texto no dice expresamente qué pasa en ese caso. La exención cubre el servicio de enseñanza. Otros cobros distintos de la enseñanza pueden recibir un tratamiento diferente, y no los revisé.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1337,
+     "output_tokens": 68
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2171,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4521,
+     "output_tokens": 484
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "15",
+     "quote": "Los de enseñanza que preste la Federación, el Distrito Federal, los Estados, los Municipios y sus organismos descentralizados, y los establecimientos de particulares que tengan autorización o reconocimiento de validez oficial de estudios, en los términos de la Ley General de Educación, así como los servicios educativos de nivel preescolar."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C05|2",
+   "latency_ms": [
+    1464.0756000299007,
+    861.2127000233158,
+    3640.358299948275
+   ],
+   "outcome": "answer",
+   "question_id": "C05",
+   "repeat": 2,
+   "retrieved": [
+    "18-B",
+    "15",
+    "3",
+    "18-H",
+    "18-C"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "servicios de enseñanza colegiaturas exentos escuelas"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "15"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Por regla general, no. Los servicios de enseñanza (colegiaturas) están exentos de IVA cuando los presta la Federación, los Estados, los Municipios o sus organismos descentralizados, o bien escuelas particulares que tengan autorización o reconocimiento de validez oficial de estudios (RVOE) conforme a la Ley General de Educación. También están exentos los servicios educativos de nivel preescolar. Si la escuela no tiene autorización o RVOE, la exención no aplica y el servicio queda gravado. Esta conclusión es mía a partir de la redacción de la fracción IV, porque el texto no dice expresamente qué pasa en ese caso. La exención cubre el servicio de enseñanza. Otros cobros distintos de la enseñanza pueden recibir un tratamiento diferente, y no los revisé.",
+      "citations": [
+       {
+        "article_id": "15",
+        "quote": "Los de enseñanza que preste la Federación, el Distrito Federal, los Estados, los Municipios y sus organismos descentralizados, y los establecimientos de particulares que tengan autorización o reconocimiento de validez oficial de estudios, en los términos de la Ley General de Educación, así como los servicios educativos de nivel preescolar."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8029,
+    "output_tokens": 601
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "El único artículo recuperado (18-J) trata de las obligaciones de intermediarios residentes en el extranjero y no dice nada sobre servicios de enseñanza ni colegiaturas. No puedo responder con el texto disponible, por ejemplo con la exención de servicios educativos del artículo 15.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1530,
+     "output_tokens": 150
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C05|2",
+   "latency_ms": [
+    2193.180799949914
+   ],
+   "outcome": "abstain",
+   "question_id": "C05",
+   "repeat": 2,
+   "retrieved": [
+    "18-J"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "El único artículo recuperado (18-J) trata de las obligaciones de intermediarios residentes en el extranjero y no dice nada sobre servicios de enseñanza ni colegiaturas. No puedo responder con el texto disponible, por ejemplo con la exención de servicios educativos del artículo 15."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1530,
+    "output_tokens": 150
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "En general no. El uso o goce temporal (arrendamiento) de inmuebles destinados exclusivamente a casa habitación no causa IVA, así que el dueño no debe cobrártelo. La excepción es que el inmueble, o la parte que se te proporcione, esté amueblado. En ese caso sí se paga IVA. Tampoco aplica la exención si se usa como hotel o casa de hospedaje. Si el departamento se rentó sin muebles y solo para vivienda, no hay IVA.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1347,
+     "output_tokens": 115
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2710,
+     "output_tokens": 365
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "20",
+     "quote": "Inmuebles destinados o utilizados exclusivamente para casa- habitación."
+    },
+    {
+     "article_id": "20",
+     "quote": "Lo dispuesto en esta fracción no es aplicable a los inmuebles o parte de ellos que se proporcionen amueblados o se destinen o utilicen como hoteles o casas de hospedaje."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C06|2",
+   "latency_ms": [
+    2044.4018000271171,
+    2916.1622000392526
+   ],
+   "outcome": "answer",
+   "question_id": "C06",
+   "repeat": 2,
+   "retrieved": [
+    "20",
+    "15",
+    "9",
+    "41",
+    "5-C"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "arrendamiento de inmuebles destinados a casa habitación exento"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "20"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "En general no. El uso o goce temporal (arrendamiento) de inmuebles destinados exclusivamente a casa habitación no causa IVA, así que el dueño no debe cobrártelo. La excepción es que el inmueble, o la parte que se te proporcione, esté amueblado. En ese caso sí se paga IVA. Tampoco aplica la exención si se usa como hotel o casa de hospedaje. Si el departamento se rentó sin muebles y solo para vivienda, no hay IVA.",
+      "citations": [
+       {
+        "article_id": "20",
+        "quote": "Inmuebles destinados o utilizados exclusivamente para casa- habitación."
+       },
+       {
+        "article_id": "20",
+        "quote": "Lo dispuesto en esta fracción no es aplicable a los inmuebles o parte de ellos que se proporcionen amueblados o se destinen o utilicen como hoteles o casas de hospedaje."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4057,
+    "output_tokens": 480
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-D, 15 fracción XIII y 18-J) no tratan del arrendamiento de inmuebles para casa habitación. Ninguno dice si el arrendador debe cobrar IVA a quien renta un departamento para vivir. El texto que tengo no permite responder la pregunta.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2058,
+     "output_tokens": 278
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C06|2",
+   "latency_ms": [
+    3223.1151999440044
+   ],
+   "outcome": "abstain",
+   "question_id": "C06",
+   "repeat": 2,
+   "retrieved": [
+    "18-D",
+    "15",
+    "18-J"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-D, 15 fracción XIII y 18-J) no tratan del arrendamiento de inmuebles para casa habitación. Ninguno dice si el arrendador debe cobrar IVA a quien renta un departamento para vivir. El texto que tengo no permite responder la pregunta."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2058,
+    "output_tokens": 278
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Sí, en principio. Para la Ley del IVA, la introducción de bienes al país es una importación (art. 24, fr. I). Por eso, si traes un bien comprado en el extranjero, normalmente se causa IVA. En la importación de bienes tangibles, la base es el valor que se usa para el impuesto general de importación. A ese valor se suman el propio impuesto de importación y las demás contribuciones y aprovechamientos que se cobren por la importación (art. 27). El pago se hace junto con el del impuesto general de importación (art. 28). Hay casos de no pago o exención, previstos en el art. 25 y en otras disposiciones. No los revisé a fondo, así que su aplicación depende de cada caso.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1345,
+     "output_tokens": 120
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3253,
+     "output_tokens": 570
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "24",
+     "quote": "I.- La introducción al país de bienes."
+    },
+    {
+     "article_id": "27",
+     "quote": "Para calcular el impuesto al valor agregado tratándose de importación de bienes tangibles, se considerará el valor que se utilice para los fines del impuesto general de importación"
+    },
+    {
+     "article_id": "28",
+     "quote": "Tratándose de importación de bienes tangibles, el pago tendrá el carácter de provisional y se hará conjuntamente con el del impuesto general de importación"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C09|2",
+   "latency_ms": [
+    1919.2124999826774,
+    4269.785000011325
+   ],
+   "outcome": "answer",
+   "question_id": "C09",
+   "repeat": 2,
+   "retrieved": [
+    "24",
+    "27",
+    "5-D",
+    "28",
+    "25"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "importación de bienes tangibles pago del impuesto al valor agregado introducción al país"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "24"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Sí, en principio. Para la Ley del IVA, la introducción de bienes al país es una importación (art. 24, fr. I). Por eso, si traes un bien comprado en el extranjero, normalmente se causa IVA. En la importación de bienes tangibles, la base es el valor que se usa para el impuesto general de importación. A ese valor se suman el propio impuesto de importación y las demás contribuciones y aprovechamientos que se cobren por la importación (art. 27). El pago se hace junto con el del impuesto general de importación (art. 28). Hay casos de no pago o exención, previstos en el art. 25 y en otras disposiciones. No los revisé a fondo, así que su aplicación depende de cada caso.",
+      "citations": [
+       {
+        "article_id": "24",
+        "quote": "I.- La introducción al país de bienes."
+       },
+       {
+        "article_id": "27",
+        "quote": "Para calcular el impuesto al valor agregado tratándose de importación de bienes tangibles, se considerará el valor que se utilice para los fines del impuesto general de importación"
+       },
+       {
+        "article_id": "28",
+        "quote": "Tratándose de importación de bienes tangibles, el pago tendrá el carácter de provisional y se hará conjuntamente con el del impuesto general de importación"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4598,
+    "output_tokens": 690
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-D, 18-E, 18-H BIS, 18-I y 18-J) tratan de servicios digitales prestados por residentes en el extranjero. Solo mencionan la importación de servicios. No incluyen los artículos que regulan la importación de bienes tangibles, como el artículo 1 y los artículos 24 a 28. Con este texto no puedo confirmar si se paga IVA al traer bienes comprados en el extranjero.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2449,
+     "output_tokens": 359
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C09|2",
+   "latency_ms": [
+    3524.9371000099927
+   ],
+   "outcome": "abstain",
+   "question_id": "C09",
+   "repeat": 2,
+   "retrieved": [
+    "18-J",
+    "18-E",
+    "18-D",
+    "18-H-BIS",
+    "18-I"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {},
+     "name": "abstract"
+    },
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-D, 18-E, 18-H BIS, 18-I y 18-J) tratan de servicios digitales prestados por residentes en el extranjero. Solo mencionan la importación de servicios. No incluyen los artículos que regulan la importación de bienes tangibles, como el artículo 1 y los artículos 24 a 28. Con este texto no puedo confirmar si se paga IVA al traer bienes comprados en el extranjero."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2449,
+    "output_tokens": 359
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Sí. Si realizas actividades gravadas (enajenar bienes, prestar servicios independientes u otorgar el uso o goce temporal de bienes), debes trasladar el IVA a quien te compra o te contrata de forma expresa y por separado. El traslado es el cobro o cargo al cliente de un monto equivalente al impuesto. La tasa general es del 16%, y el IVA no forma parte del valor o precio sobre el que se calcula. Este traslado no se considera violatorio de precios o tarifas, incluso las oficiales. Mi respuesta se basa en el artículo 1o. Si tus operaciones están exentas o tienen un tratamiento especial, el resultado puede cambiar. Eso no lo revisé aquí.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1340,
+     "output_tokens": 65
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2296,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3046,
+     "output_tokens": 462
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+    },
+    {
+     "article_id": "1",
+     "quote": "El traslado del impuesto a que se refiere este artículo no se considerará violatorio de precios o tarifas, incluyendo los oficiales."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C14|2",
+   "latency_ms": [
+    1382.5185999739915,
+    1416.447399999015,
+    3285.0011000409722
+   ],
+   "outcome": "answer",
+   "question_id": "C14",
+   "repeat": 2,
+   "retrieved": [
+    "18-D",
+    "18-J",
+    "18-K",
+    "18-F",
+    "1"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "trasladar el impuesto en forma expresa y por separado"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "1"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Sí. Si realizas actividades gravadas (enajenar bienes, prestar servicios independientes u otorgar el uso o goce temporal de bienes), debes trasladar el IVA a quien te compra o te contrata de forma expresa y por separado. El traslado es el cobro o cargo al cliente de un monto equivalente al impuesto. La tasa general es del 16%, y el IVA no forma parte del valor o precio sobre el que se calcula. Este traslado no se considera violatorio de precios o tarifas, incluso las oficiales. Mi respuesta se basa en el artículo 1o. Si tus operaciones están exentas o tienen un tratamiento especial, el resultado puede cambiar. Eso no lo revisé aquí.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+       },
+       {
+        "article_id": "1",
+        "quote": "El traslado del impuesto a que se refiere este artículo no se considerará violatorio de precios o tarifas, incluyendo los oficiales."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6682,
+    "output_tokens": 576
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Sí. Quien realiza actos o actividades gravados debe trasladar el IVA, es decir, cobrarlo a quien adquiere el bien o servicio, \"en forma expresa y por separado\". El traslado consiste en cobrar o cargar a esas personas un monto equivalente al impuesto. Además, el IVA no forma parte del valor o precio sobre el que se calcula el impuesto. Para los servicios digitales de residentes en el extranjero, el artículo 18-D también exige ofertar y cobrar el IVA conjuntamente con el precio, de forma expresa y por separado. Los intermediarios del artículo 18-J pueden publicar precios sin desglosar el IVA solo si los precios lo incluyen y llevan la leyenda \"IVA incluido\". Los textos recuperados no contienen otras excepciones.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3629,
+     "output_tokens": 616
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+    },
+    {
+     "article_id": "1",
+     "quote": "El impuesto al valor agregado en ningún caso se considerará que forma parte de dichos valores."
+    },
+    {
+     "article_id": "18-D",
+     "quote": "Ofertar y cobrar, conjuntamente con el precio de sus servicios digitales, el impuesto al valor agregado correspondiente en forma expresa y por separado."
+    },
+    {
+     "article_id": "18-J",
+     "quote": "siempre y cuando dichos precios incluyan el impuesto al valor agregado y los publiquen con la leyenda \"IVA incluido\"."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C14|2",
+   "latency_ms": [
+    4189.2517999513075
+   ],
+   "outcome": "answer",
+   "question_id": "C14",
+   "repeat": 2,
+   "retrieved": [
+    "18-J",
+    "18-D",
+    "1-C",
+    "1",
+    "19"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Sí. Quien realiza actos o actividades gravados debe trasladar el IVA, es decir, cobrarlo a quien adquiere el bien o servicio, \"en forma expresa y por separado\". El traslado consiste en cobrar o cargar a esas personas un monto equivalente al impuesto. Además, el IVA no forma parte del valor o precio sobre el que se calcula el impuesto. Para los servicios digitales de residentes en el extranjero, el artículo 18-D también exige ofertar y cobrar el IVA conjuntamente con el precio, de forma expresa y por separado. Los intermediarios del artículo 18-J pueden publicar precios sin desglosar el IVA solo si los precios lo incluyen y llevan la leyenda \"IVA incluido\". Los textos recuperados no contienen otras excepciones.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+       },
+       {
+        "article_id": "1",
+        "quote": "El impuesto al valor agregado en ningún caso se considerará que forma parte de dichos valores."
+       },
+       {
+        "article_id": "18-D",
+        "quote": "Ofertar y cobrar, conjuntamente con el precio de sus servicios digitales, el impuesto al valor agregado correspondiente en forma expresa y por separado."
+       },
+       {
+        "article_id": "18-J",
+        "quote": "siempre y cuando dichos precios incluyan el impuesto al valor agregado y los publiquen con la leyenda \"IVA incluido\"."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3629,
+    "output_tokens": 616
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el texto de la LIVA que consulté, no. La ley fija una tasa general del 16% para los actos y actividades que grava. No encontré ninguna disposición que establezca una tasa menor, como el 8%, por vivir o realizar operaciones cerca de la frontera. Una búsqueda sobre \"franja fronteriza\" y \"región fronteriza\" no arrojó ningún artículo con ese tratamiento. El 8% que aparece en el artículo 18-M se refiere a otro caso: la opción de los residentes en el extranjero que prestan servicios digitales. No tiene relación con la región fronteriza. Mi respuesta se limita al texto que recuperé. No revisé decretos ni estímulos fiscales fuera de la ley.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1344,
+     "output_tokens": 59
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2222,
+     "output_tokens": 177
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4163,
+     "output_tokens": 108
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4478,
+     "output_tokens": 419
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|S01|2",
+   "latency_ms": [
+    1477.2172999801114,
+    1607.9002000624314,
+    1312.476700055413,
+    3731.362800113857
+   ],
+   "outcome": "answer",
+   "question_id": "S01",
+   "repeat": 2,
+   "retrieved": [
+    "18-M",
+    "41",
+    "16",
+    "2-A",
+    "18-A",
+    "1"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "región fronteriza tasa del 8%"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "1"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "article_id": "18-M"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "query": "franja fronteriza estímulo región fronteriza"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "answer": "Según el texto de la LIVA que consulté, no. La ley fija una tasa general del 16% para los actos y actividades que grava. No encontré ninguna disposición que establezca una tasa menor, como el 8%, por vivir o realizar operaciones cerca de la frontera. Una búsqueda sobre \"franja fronteriza\" y \"región fronteriza\" no arrojó ningún artículo con ese tratamiento. El 8% que aparece en el artículo 18-M se refiere a otro caso: la opción de los residentes en el extranjero que prestan servicios digitales. No tiene relación con la región fronteriza. Mi respuesta se limita al texto que recuperé. No revisé decretos ni estímulos fiscales fuera de la ley.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 4,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 12207,
+    "output_tokens": 763
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-J y 4o.) no tratan la tasa del IVA en la región fronteriza. Hablan de la publicación del IVA por intermediarios extranjeros y del acreditamiento. Con este texto no puedo decir si el IVA es más bajo cerca de la frontera.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2042,
+     "output_tokens": 243
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|S01|2",
+   "latency_ms": [
+    2740.4167000204325
+   ],
+   "outcome": "abstain",
+   "question_id": "S01",
+   "repeat": 2,
+   "retrieved": [
+    "18-J",
+    "4"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {},
+     "name": "abstract"
+    },
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-J y 4o.) no tratan la tasa del IVA en la región fronteriza. Hablan de la publicación del IVA por intermediarios extranjeros y del acreditamiento. Con este texto no puedo decir si el IVA es más bajo cerca de la frontera."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2042,
+    "output_tokens": 243
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": "La cuota del IEPS para bebidas saborizadas con azúcares añadidos está en la Ley del Impuesto Especial sobre Producción y Servicios, no en la Ley del IVA. Busqué en la LIVA y no encontré ninguna disposición sobre esa cuota, así que no puedo responder con este texto.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1368,
+     "output_tokens": 108
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2353,
+     "output_tokens": 157
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|S04|2",
+   "latency_ms": [
+    1607.1572999935597,
+    1559.487899998203
+   ],
+   "outcome": "abstain",
+   "question_id": "S04",
+   "repeat": 2,
+   "retrieved": [
+    "42",
+    "41",
+    "15",
+    "17",
+    "43"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "bebidas saborizadas azúcares añadidos cuota impuesto especial sobre producción y servicios"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "reason": "La cuota del IEPS para bebidas saborizadas con azúcares añadidos está en la Ley del Impuesto Especial sobre Producción y Servicios, no en la Ley del IVA. Busqué en la LIVA y no encontré ninguna disposición sobre esa cuota, así que no puedo responder con este texto."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3721,
+    "output_tokens": 265
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados son de la Ley del IVA y no contienen la cuota del IEPS para bebidas saborizadas con azúcares añadidos. Esa cuota está en la Ley del IEPS, que no está en el texto recuperado, así que no puedo responder con estas fuentes.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2938,
+     "output_tokens": 146
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|S04|2",
+   "latency_ms": [
+    1863.710300065577
+   ],
+   "outcome": "abstain",
+   "question_id": "S04",
+   "repeat": 2,
+   "retrieved": [
+    "2-A",
+    "42",
+    "41",
+    "15",
+    "17"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados son de la Ley del IVA y no contienen la cuota del IEPS para bebidas saborizadas con azúcares añadidos. Esa cuota está en la Ley del IEPS, que no está en el texto recuperado, así que no puedo responder con estas fuentes."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2938,
+    "output_tokens": 146
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 13 de la Ley del IVA está derogado. Su texto actual es solo \"Artículo 13.- (Se deroga).\" Las notas de reforma indican que se derogó el 30-12-1980, se adicionó el 13-12-1996 y se derogó de nuevo en el DOF del 31-12-1998. Está en el Capítulo II, \"De la enajenación\".",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1341,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1554,
+     "output_tokens": 227
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "13",
+     "quote": "Artículo 13.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|D03|2",
+   "latency_ms": [
+    1275.817699963227,
+    2040.1160001056269
+   ],
+   "outcome": "answer",
+   "question_id": "D03",
+   "repeat": 2,
+   "retrieved": [
+    "13"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "article_id": "13"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El artículo 13 de la Ley del IVA está derogado. Su texto actual es solo \"Artículo 13.- (Se deroga).\" Las notas de reforma indican que se derogó el 30-12-1980, se adicionó el 13-12-1996 y se derogó de nuevo en el DOF del 31-12-1998. Está en el Capítulo II, \"De la enajenación\".",
+      "citations": [
+       {
+        "article_id": "13",
+        "quote": "Artículo 13.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2895,
+    "output_tokens": 276
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Hoy el artículo 13 de la Ley del IVA está derogado. Su texto completo es solamente \"Artículo 13.- (Se deroga).\" y no contiene ninguna disposición vigente.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3236,
+     "output_tokens": 167
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "13",
+     "quote": "Artículo 13.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|D03|2",
+   "latency_ms": [
+    1913.1919000064954
+   ],
+   "outcome": "answer",
+   "question_id": "D03",
+   "repeat": 2,
+   "retrieved": [
+    "13",
+    "18-J",
+    "15",
+    "32",
+    "4-A"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Hoy el artículo 13 de la Ley del IVA está derogado. Su texto completo es solamente \"Artículo 13.- (Se deroga).\" y no contiene ninguna disposición vigente.",
+      "citations": [
+       {
+        "article_id": "13",
+        "quote": "Artículo 13.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3236,
+    "output_tokens": 167
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 38 de la LIVA está derogado (DOF 31-12-1981), por lo que ya no establece ninguna facultad de las autoridades. Aparece en el Capítulo VIII, \"De las facultades de las autoridades\", pero su texto es solo \"(Se deroga)\".",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1358,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1538,
+     "output_tokens": 196
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "38",
+     "quote": "Artículo 38.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|D04|2",
+   "latency_ms": [
+    1216.1307000787929,
+    1543.9167000586167
+   ],
+   "outcome": "answer",
+   "question_id": "D04",
+   "repeat": 2,
+   "retrieved": [
+    "38"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "article_id": "38"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El artículo 38 de la LIVA está derogado (DOF 31-12-1981), por lo que ya no establece ninguna facultad de las autoridades. Aparece en el Capítulo VIII, \"De las facultades de las autoridades\", pero su texto es solo \"(Se deroga)\".",
+      "citations": [
+       {
+        "article_id": "38",
+        "quote": "Artículo 38.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2896,
+    "output_tokens": 245
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 38 de la LIVA está derogado. Su texto es solo \"(Se deroga)\", por lo que no establece ninguna facultad de las autoridades.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4550,
+     "output_tokens": 186
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "38",
+     "quote": "Artículo 38.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|D04|2",
+   "latency_ms": [
+    1994.180200039409
+   ],
+   "outcome": "answer",
+   "question_id": "D04",
+   "repeat": 2,
+   "retrieved": [
+    "38",
+    "42",
+    "5",
+    "32",
+    "18-K"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "El artículo 38 de la LIVA está derogado. Su texto es solo \"(Se deroga)\", por lo que no establece ninguna facultad de las autoridades.",
+      "citations": [
+       {
+        "article_id": "38",
+        "quote": "Artículo 38.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4550,
+    "output_tokens": 186
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 4o.-A, son actos o actividades no objeto del IVA: (1) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley; y (2) los distintos de los previstos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, y que para obtenerlos haya hecho gastos e inversiones en los que le trasladaron IVA o pagó IVA por importación. Su valor es el monto de los ingresos o contraprestaciones que obtenga el contribuyente por esos actos en el mes de que se trate.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1347,
+     "output_tokens": 161
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3155,
+     "output_tokens": 51
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3623,
+     "output_tokens": 466
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "4-A",
+     "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+    },
+    {
+     "article_id": "4-A",
+     "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J03|3",
+   "latency_ms": [
+    1995.2698000706732,
+    988.4494999423623,
+    3099.3684999411926
+   ],
+   "outcome": "answer",
+   "question_id": "J03",
+   "repeat": 3,
+   "retrieved": [
+    "4-A",
+    "2-A",
+    "1",
+    "32",
+    "39",
+    "25",
+    "9",
+    "42",
+    "34"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "actos o actividades no objeto del impuesto"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "query": "no se pagará el impuesto al valor agregado por la enajenación de"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "4-A"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el artículo 4o.-A, son actos o actividades no objeto del IVA: (1) los que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley; y (2) los distintos de los previstos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, y que para obtenerlos haya hecho gastos e inversiones en los que le trasladaron IVA o pagó IVA por importación. Su valor es el monto de los ingresos o contraprestaciones que obtenga el contribuyente por esos actos en el mes de que se trate.",
+      "citations": [
+       {
+        "article_id": "4-A",
+        "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+       },
+       {
+        "article_id": "4-A",
+        "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8125,
+    "output_tokens": 678
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 4o.-A de la LIVA, son actos o actividades no objeto del impuesto: (i) aquellos que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (ii) aquellos diferentes a los establecidos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención realiza gastos e inversiones en los que le fue trasladado el IVA o el que pagó con motivo de la importación. Cuando la Ley alude al valor de estos actos, éste es el monto de los ingresos o contraprestaciones que el contribuyente obtenga por su realización en el mes de que se trate.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4234,
+     "output_tokens": 499
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "4-A",
+     "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+    },
+    {
+     "article_id": "4-A",
+     "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J03|3",
+   "latency_ms": [
+    3710.1417999947444
+   ],
+   "outcome": "answer",
+   "question_id": "J03",
+   "repeat": 3,
+   "retrieved": [
+    "4-A",
+    "1",
+    "5",
+    "2-A",
+    "4"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Según el artículo 4o.-A de la LIVA, son actos o actividades no objeto del impuesto: (i) aquellos que el contribuyente no realiza en territorio nacional conforme a los artículos 10, 16 y 21 de la Ley, y (ii) aquellos diferentes a los establecidos en el artículo 1o. realizados en territorio nacional. En ambos casos se requiere que el contribuyente obtenga ingresos o contraprestaciones, para cuya obtención realiza gastos e inversiones en los que le fue trasladado el IVA o el que pagó con motivo de la importación. Cuando la Ley alude al valor de estos actos, éste es el monto de los ingresos o contraprestaciones que el contribuyente obtenga por su realización en el mes de que se trate.",
+      "citations": [
+       {
+        "article_id": "4-A",
+        "quote": "se entiende por actos o actividades no objeto del impuesto, aquéllos que el contribuyente no realiza en territorio nacional conforme a lo establecido en los artículos 10, 16 y 21 de este ordenamiento"
+       },
+       {
+        "article_id": "4-A",
+        "quote": "dicho valor corresponderá al monto de los ingresos o contraprestaciones que obtenga el contribuyente por su realización en el mes de que se trate."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4234,
+    "output_tokens": 499
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones que sean deducibles para efectos del ISR, aunque el contribuyente no esté obligado a pagar ese impuesto. Si la erogación es solo parcialmente deducible para ISR, solo se acredita el IVA trasladado (y el pagado en la importación) en la misma proporción en que la erogación sea deducible.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1352,
+     "output_tokens": 66
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2305,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4695,
+     "output_tokens": 418
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "5",
+     "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+    },
+    {
+     "article_id": "5",
+     "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley, el monto equivalente al impuesto al valor agregado que haya sido trasladado al contribuyente"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J04|3",
+   "latency_ms": [
+    1801.9432000583038,
+    1077.1511000348255,
+    2783.8982000248507
+   ],
+   "outcome": "answer",
+   "question_id": "J04",
+   "repeat": 3,
+   "retrieved": [
+    "5",
+    "5-B",
+    "5-A",
+    "18-M",
+    "4"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "erogaciones estrictamente indispensables acreditamiento"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "5"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones que sean deducibles para efectos del ISR, aunque el contribuyente no esté obligado a pagar ese impuesto. Si la erogación es solo parcialmente deducible para ISR, solo se acredita el IVA trasladado (y el pagado en la importación) en la misma proporción en que la erogación sea deducible.",
+      "citations": [
+       {
+        "article_id": "5",
+        "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+       },
+       {
+        "article_id": "5",
+        "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta, únicamente se considerará para los efectos del acreditamiento a que se refiere esta Ley, el monto equivalente al impuesto al valor agregado que haya sido trasladado al contribuyente"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8352,
+    "output_tokens": 533
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para fines del impuesto sobre la renta, aunque no esté obligado a pagar este último impuesto. Si las erogaciones son solo parcialmente deducibles para ISR, se acredita únicamente el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4406,
+     "output_tokens": 365
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "5",
+     "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+    },
+    {
+     "article_id": "5",
+     "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J04|3",
+   "latency_ms": [
+    3268.2022999506444
+   ],
+   "outcome": "answer",
+   "question_id": "J04",
+   "repeat": 3,
+   "retrieved": [
+    "5",
+    "5-B",
+    "18-B",
+    "3",
+    "5-A"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Según el artículo 5o., fracción I, se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para fines del impuesto sobre la renta, aunque no esté obligado a pagar este último impuesto. Si las erogaciones son solo parcialmente deducibles para ISR, se acredita únicamente el IVA trasladado (o pagado en la importación) en la misma proporción en que sean deducibles.",
+      "citations": [
+       {
+        "article_id": "5",
+        "quote": "se consideran estrictamente indispensables las erogaciones efectuadas por el contribuyente que sean deducibles para los fines del impuesto sobre la renta, aun cuando no se esté obligado al pago de este último impuesto"
+       },
+       {
+        "article_id": "5",
+        "quote": "Tratándose de erogaciones parcialmente deducibles para los fines del impuesto sobre la renta"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4406,
+    "output_tokens": 365
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el país (es decir, ambos residen en México).",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1351,
+     "output_tokens": 71
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2141,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2546,
+     "output_tokens": 203
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "10",
+     "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J06|3",
+   "latency_ms": [
+    1465.5594999203458,
+    847.4334999918938,
+    1849.9620000366122
+   ],
+   "outcome": "answer",
+   "question_id": "J06",
+   "repeat": 3,
+   "retrieved": [
+    "10",
+    "29",
+    "24",
+    "18-C",
+    "16"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "enajenación de bienes intangibles se considera realizada en territorio nacional"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "10"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el país (es decir, ambos residen en México).",
+      "citations": [
+       {
+        "article_id": "10",
+        "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6038,
+    "output_tokens": 323
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el mismo (es decir, en México).",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2357,
+     "output_tokens": 200
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "10",
+     "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J06|3",
+   "latency_ms": [
+    1965.5917000491172
+   ],
+   "outcome": "answer",
+   "question_id": "J06",
+   "repeat": 3,
+   "retrieved": [
+    "10",
+    "24",
+    "11",
+    "21",
+    "29"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Tratándose de bienes intangibles, la enajenación se considera realizada en territorio nacional cuando el adquirente y el enajenante residen en el mismo (es decir, en México).",
+      "citations": [
+       {
+        "article_id": "10",
+        "quote": "Tratándose de bienes intangibles, se considera que la enajenación se realiza en territorio nacional cuando el adquirente y el enajenante residan en el mismo."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2357,
+    "output_tokens": 200
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 18-H BIS prevé el **bloqueo temporal del acceso al servicio digital** del prestador residente en el extranjero que incumpla las obligaciones de las fracciones I, VI y VII del artículo 18-D. Esas fracciones se refieren, entre otras, a la firma electrónica avanzada (fracción VII). Del texto que obtuve confirmé la fracción VII. Supuse que las fracciones I y VI corresponden a la inscripción en el RFC y a la designación de representante legal, pero no leí ese texto.\n\nEl bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México. Dura hasta que el residente cumpla las obligaciones omitidas.\n\nEstas sanciones son independientes de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones, conforme al artículo 18-G.\n\nLa cancelación de la inscripción en el RFC y la baja de la lista del SAT y del DOF no se prevén para este incumplimiento. Se prevén cuando el residente omite pagos, enteros o declaraciones durante tres meses consecutivos.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1392,
+     "output_tokens": 88
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2437,
+     "output_tokens": 54
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3280,
+     "output_tokens": 701
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "18-H-BIS",
+     "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|J09|3",
+   "latency_ms": [
+    1399.603300029412,
+    773.5968000488356,
+    4897.075000102632
+   ],
+   "outcome": "answer",
+   "question_id": "J09",
+   "repeat": 3,
+   "retrieved": [
+    "18-D",
+    "18-H-BIS",
+    "29",
+    "16",
+    "18-J"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "servicios digitales residentes en el extranjero inscripción RFC representante legal firma electrónica avanzada incumplimiento"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "18-H BIS"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El artículo 18-H BIS prevé el **bloqueo temporal del acceso al servicio digital** del prestador residente en el extranjero que incumpla las obligaciones de las fracciones I, VI y VII del artículo 18-D. Esas fracciones se refieren, entre otras, a la firma electrónica avanzada (fracción VII). Del texto que obtuve confirmé la fracción VII. Supuse que las fracciones I y VI corresponden a la inscripción en el RFC y a la designación de representante legal, pero no leí ese texto.\n\nEl bloqueo se hace por conducto de los concesionarios de una red pública de telecomunicaciones en México. Dura hasta que el residente cumpla las obligaciones omitidas.\n\nEstas sanciones son independientes de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones, conforme al artículo 18-G.\n\nLa cancelación de la inscripción en el RFC y la baja de la lista del SAT y del DOF no se prevén para este incumplimiento. Se prevén cuando el residente omite pagos, enteros o declaraciones durante tres meses consecutivos.",
+      "citations": [
+       {
+        "article_id": "18-H-BIS",
+        "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 7109,
+    "output_tokens": 843
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "La ley prevé el bloqueo temporal del acceso al servicio digital del prestador. El incumplimiento de las obligaciones de las fracciones I, VI y VII del artículo 18-D da lugar a ese bloqueo. La fracción I es la inscripción en el RFC y la VII es tramitar la firma electrónica avanzada. El texto recuperado no reproduce la fracción VI, así que no puedo confirmar con él que se refiera al representante legal. El bloqueo lo hacen los concesionarios de una red pública de telecomunicaciones en México. Dura hasta que el residente cumpla las obligaciones omitidas. Estas sanciones son independientes de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones, conforme al artículo 18-G.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4088,
+     "output_tokens": 791
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "18-H-BIS",
+     "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+    },
+    {
+     "article_id": "18-H-BIS",
+     "quote": "El incumplimiento de las obligaciones a que se refieren las fracciones I, VI y VII del artículo 18-D de esta Ley"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|J09|3",
+   "latency_ms": [
+    5461.065299925394
+   ],
+   "outcome": "answer",
+   "question_id": "J09",
+   "repeat": 3,
+   "retrieved": [
+    "16",
+    "18-D",
+    "18-H-BIS",
+    "18-I",
+    "18-J"
+   ],
+   "tipo": "juridica",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "La ley prevé el bloqueo temporal del acceso al servicio digital del prestador. El incumplimiento de las obligaciones de las fracciones I, VI y VII del artículo 18-D da lugar a ese bloqueo. La fracción I es la inscripción en el RFC y la VII es tramitar la firma electrónica avanzada. El texto recuperado no reproduce la fracción VI, así que no puedo confirmar con él que se refiera al representante legal. El bloqueo lo hacen los concesionarios de una red pública de telecomunicaciones en México. Dura hasta que el residente cumpla las obligaciones omitidas. Estas sanciones son independientes de las que correspondan por omitir el pago del impuesto, el entero de retenciones o la presentación de declaraciones, conforme al artículo 18-G.",
+      "citations": [
+       {
+        "article_id": "18-H-BIS",
+        "quote": "dará lugar a que se bloquee temporalmente el acceso al servicio digital del prestador de los servicios digitales que incumplió con las obligaciones mencionadas"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "bloqueo que se realizará por conducto de los concesionarios de una red pública de telecomunicaciones en México, hasta el momento en que dicho residente cumpla con las obligaciones omitidas"
+       },
+       {
+        "article_id": "18-H-BIS",
+        "quote": "El incumplimiento de las obligaciones a que se refieren las fracciones I, VI y VII del artículo 18-D de esta Ley"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4088,
+    "output_tokens": 791
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Depende de la escuela. No se paga IVA por los servicios de enseñanza (colegiaturas) de la Federación, los Estados, los Municipios y sus organismos descentralizados, ni de escuelas particulares con autorización o reconocimiento de validez oficial de estudios (RVOE) conforme a la Ley General de Educación. Tampoco se paga por los servicios educativos de nivel preescolar. Si la escuela o el curso no tiene ese reconocimiento oficial, el artículo 15 no lo exenta. La búsqueda no me dio el resto de la ley para ese caso, así que no puedo confirmar su tratamiento.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1337,
+     "output_tokens": 67
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2171,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4521,
+     "output_tokens": 418
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "15",
+     "quote": "Los de enseñanza que preste la Federación, el Distrito Federal, los Estados, los Municipios y sus organismos descentralizados, y los establecimientos de particulares que tengan autorización o reconocimiento de validez oficial de estudios, en los términos de la Ley General de Educación, así como los servicios educativos de nivel preescolar."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C05|3",
+   "latency_ms": [
+    1474.2556000128388,
+    1005.9652999043465,
+    2811.1537999939173
+   ],
+   "outcome": "answer",
+   "question_id": "C05",
+   "repeat": 3,
+   "retrieved": [
+    "18-B",
+    "15",
+    "25",
+    "18-H",
+    "18-C"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "servicios de enseñanza colegiaturas exención escuelas"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "15"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Depende de la escuela. No se paga IVA por los servicios de enseñanza (colegiaturas) de la Federación, los Estados, los Municipios y sus organismos descentralizados, ni de escuelas particulares con autorización o reconocimiento de validez oficial de estudios (RVOE) conforme a la Ley General de Educación. Tampoco se paga por los servicios educativos de nivel preescolar. Si la escuela o el curso no tiene ese reconocimiento oficial, el artículo 15 no lo exenta. La búsqueda no me dio el resto de la ley para ese caso, así que no puedo confirmar su tratamiento.",
+      "citations": [
+       {
+        "article_id": "15",
+        "quote": "Los de enseñanza que preste la Federación, el Distrito Federal, los Estados, los Municipios y sus organismos descentralizados, y los establecimientos de particulares que tengan autorización o reconocimiento de validez oficial de estudios, en los términos de la Ley General de Educación, así como los servicios educativos de nivel preescolar."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8029,
+    "output_tokens": 534
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "El único artículo recuperado (18-J) trata de las obligaciones de residentes en el extranjero que operan como intermediarios digitales. No dice nada sobre servicios educativos ni colegiaturas, así que con este texto no puedo responder si llevan IVA.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1530,
+     "output_tokens": 136
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C05|3",
+   "latency_ms": [
+    2208.592400071211
+   ],
+   "outcome": "abstain",
+   "question_id": "C05",
+   "repeat": 3,
+   "retrieved": [
+    "18-J"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "El único artículo recuperado (18-J) trata de las obligaciones de residentes en el extranjero que operan como intermediarios digitales. No dice nada sobre servicios educativos ni colegiaturas, así que con este texto no puedo responder si llevan IVA."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1530,
+    "output_tokens": 136
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Por regla general no. El uso o goce temporal (arrendamiento) de inmuebles destinados exclusivamente a casa habitación no causa IVA, así que el dueño no debe cobrártelo. Hay una excepción: si el departamento se te renta amueblado, la exención no aplica y sí se cobraría IVA. Tampoco aplica si el inmueble se usa como hotel o casa de hospedaje. Si el inmueble tiene varios usos, solo queda sin IVA la parte destinada a casa habitación.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1347,
+     "output_tokens": 106
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2692,
+     "output_tokens": 375
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "20",
+     "quote": "II.- Inmuebles destinados o utilizados exclusivamente para casa- habitación."
+    },
+    {
+     "article_id": "20",
+     "quote": "Lo dispuesto en esta fracción no es aplicable a los inmuebles o parte de ellos que se proporcionen amueblados o se destinen o utilicen como hoteles o casas de hospedaje."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C06|3",
+   "latency_ms": [
+    1569.9885999783874,
+    2815.828099963255
+   ],
+   "outcome": "answer",
+   "question_id": "C06",
+   "repeat": 3,
+   "retrieved": [
+    "20",
+    "9",
+    "41",
+    "15",
+    "5-C"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "arrendamiento de casa habitación exento"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "20"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Por regla general no. El uso o goce temporal (arrendamiento) de inmuebles destinados exclusivamente a casa habitación no causa IVA, así que el dueño no debe cobrártelo. Hay una excepción: si el departamento se te renta amueblado, la exención no aplica y sí se cobraría IVA. Tampoco aplica si el inmueble se usa como hotel o casa de hospedaje. Si el inmueble tiene varios usos, solo queda sin IVA la parte destinada a casa habitación.",
+      "citations": [
+       {
+        "article_id": "20",
+        "quote": "II.- Inmuebles destinados o utilizados exclusivamente para casa- habitación."
+       },
+       {
+        "article_id": "20",
+        "quote": "Lo dispuesto en esta fracción no es aplicable a los inmuebles o parte de ellos que se proporcionen amueblados o se destinen o utilicen como hoteles o casas de hospedaje."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4039,
+    "output_tokens": 481
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-D, 15 y 18-J) tratan de servicios digitales, espectáculos públicos e intermediarios digitales. Ninguno trata del arrendamiento de inmuebles para casa habitación, así que el texto que tengo no permite responder si el arrendador debe cobrar IVA.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2058,
+     "output_tokens": 303
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C06|3",
+   "latency_ms": [
+    2981.526100076735
+   ],
+   "outcome": "abstain",
+   "question_id": "C06",
+   "repeat": 3,
+   "retrieved": [
+    "18-D",
+    "15",
+    "18-J"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-D, 15 y 18-J) tratan de servicios digitales, espectáculos públicos e intermediarios digitales. Ninguno trata del arrendamiento de inmuebles para casa habitación, así que el texto que tengo no permite responder si el arrendador debe cobrar IVA."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2058,
+    "output_tokens": 303
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "En general sí. La LIVA considera importación la introducción al país de bienes, y la importación de bienes tangibles causa IVA. Su base es el valor que se use para el impuesto general de importación, más el monto de ese impuesto y de las demás contribuciones y aprovechamientos que se cobren por la importación. El pago se hace junto con el del impuesto general de importación, y tiene carácter provisional. Los textos que revisé no cubren las exenciones ni los supuestos especiales, como los de equipaje o envíos pequeños. Por eso no puedo confirmar a partir de ellos si un caso concreto queda exento.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1345,
+     "output_tokens": 114
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3274,
+     "output_tokens": 605
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "24",
+     "quote": "Para los efectos de esta Ley, se considera importación de bienes o de servicios:"
+    },
+    {
+     "article_id": "24",
+     "quote": "La introducción al país de bienes."
+    },
+    {
+     "article_id": "27",
+     "quote": "Para calcular el impuesto al valor agregado tratándose de importación de bienes tangibles, se considerará el valor que se utilice para los fines del impuesto general de importación"
+    },
+    {
+     "article_id": "28",
+     "quote": "Tratándose de importación de bienes tangibles, el pago tendrá el carácter de provisional y se hará conjuntamente con el del impuesto general de importación"
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C09|3",
+   "latency_ms": [
+    1599.7897000052035,
+    4268.455900019035
+   ],
+   "outcome": "answer",
+   "question_id": "C09",
+   "repeat": 3,
+   "retrieved": [
+    "24",
+    "5-D",
+    "28",
+    "30",
+    "27"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "importación de bienes tangibles pago del impuesto introducción al país"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "24"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "En general sí. La LIVA considera importación la introducción al país de bienes, y la importación de bienes tangibles causa IVA. Su base es el valor que se use para el impuesto general de importación, más el monto de ese impuesto y de las demás contribuciones y aprovechamientos que se cobren por la importación. El pago se hace junto con el del impuesto general de importación, y tiene carácter provisional. Los textos que revisé no cubren las exenciones ni los supuestos especiales, como los de equipaje o envíos pequeños. Por eso no puedo confirmar a partir de ellos si un caso concreto queda exento.",
+      "citations": [
+       {
+        "article_id": "24",
+        "quote": "Para los efectos de esta Ley, se considera importación de bienes o de servicios:"
+       },
+       {
+        "article_id": "24",
+        "quote": "La introducción al país de bienes."
+       },
+       {
+        "article_id": "27",
+        "quote": "Para calcular el impuesto al valor agregado tratándose de importación de bienes tangibles, se considerará el valor que se utilice para los fines del impuesto general de importación"
+       },
+       {
+        "article_id": "28",
+        "quote": "Tratándose de importación de bienes tangibles, el pago tendrá el carácter de provisional y se hará conjuntamente con el del impuesto general de importación"
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4619,
+    "output_tokens": 719
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados tratan solo de servicios digitales prestados por residentes en el extranjero (arts. 18-D a 18-J). No incluyen los artículos de la LIVA sobre la importación de bienes tangibles, como el artículo 1 o el 24 completo. Con este texto no puedo responder si se paga IVA al traer a México un bien comprado en el extranjero.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2449,
+     "output_tokens": 300
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C09|3",
+   "latency_ms": [
+    3515.8216999843717
+   ],
+   "outcome": "abstain",
+   "question_id": "C09",
+   "repeat": 3,
+   "retrieved": [
+    "18-J",
+    "18-E",
+    "18-D",
+    "18-H-BIS",
+    "18-I"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados tratan solo de servicios digitales prestados por residentes en el extranjero (arts. 18-D a 18-J). No incluyen los artículos de la LIVA sobre la importación de bienes tangibles, como el artículo 1 o el 24 completo. Con este texto no puedo responder si se paga IVA al traer a México un bien comprado en el extranjero."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2449,
+    "output_tokens": 300
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Sí. Si realizas actividades gravadas por la LIVA (enajenar bienes, prestar servicios independientes u otorgar el uso o goce temporal de bienes), debes trasladar el IVA a quien te compra o te contrata, de forma expresa y por separado del precio. El IVA no forma parte del valor del bien o servicio. Se calcula con la tasa general del 16%. Trasladarlo significa cobrar a esa persona un monto equivalente al impuesto. Este traslado no se considera violatorio de precios o tarifas, incluidos los oficiales. Esta respuesta aplica a actos gravados. Las reglas de actos exentos o de tasa 0% están en otras partes de la ley y no las revisé.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1340,
+     "output_tokens": 65
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2296,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3046,
+     "output_tokens": 442
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+    },
+    {
+     "article_id": "1",
+     "quote": "El impuesto al valor agregado en ningún caso se considerará que forma parte de dichos valores."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|C14|3",
+   "latency_ms": [
+    1694.7997000534087,
+    1143.0599000304937,
+    3385.942199965939
+   ],
+   "outcome": "answer",
+   "question_id": "C14",
+   "repeat": 3,
+   "retrieved": [
+    "18-D",
+    "18-J",
+    "18-K",
+    "18-F",
+    "1"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "trasladar el impuesto en forma expresa y por separado"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "1"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Sí. Si realizas actividades gravadas por la LIVA (enajenar bienes, prestar servicios independientes u otorgar el uso o goce temporal de bienes), debes trasladar el IVA a quien te compra o te contrata, de forma expresa y por separado del precio. El IVA no forma parte del valor del bien o servicio. Se calcula con la tasa general del 16%. Trasladarlo significa cobrar a esa persona un monto equivalente al impuesto. Este traslado no se considera violatorio de precios o tarifas, incluidos los oficiales. Esta respuesta aplica a actos gravados. Las reglas de actos exentos o de tasa 0% están en otras partes de la ley y no las revisé.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+       },
+       {
+        "article_id": "1",
+        "quote": "El impuesto al valor agregado en ningún caso se considerará que forma parte de dichos valores."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6682,
+    "output_tokens": 556
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Sí. Quien realiza actos o actividades gravados debe trasladar el IVA, es decir, cobrarlo a quien adquiere el bien, lo usa o lo goza temporalmente, o recibe el servicio. Debe hacerlo \"en forma expresa y por separado\". El traslado no se considera violatorio de precios o tarifas. Hay reglas parecidas para los servicios digitales de residentes en el extranjero. En el caso de los intermediarios de plataformas, el artículo 18-J permite publicar precios con la leyenda \"IVA incluido\" sin desglosar el impuesto. Los textos que recibí no muestran otras excepciones para quien cobra en general.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3629,
+     "output_tokens": 579
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+    },
+    {
+     "article_id": "1",
+     "quote": "El traslado del impuesto a que se refiere este artículo no se considerará violatorio de precios o tarifas, incluyendo los oficiales."
+    },
+    {
+     "article_id": "18-D",
+     "quote": "Ofertar y cobrar, conjuntamente con el precio de sus servicios digitales, el impuesto al valor agregado correspondiente en forma expresa y por separado."
+    },
+    {
+     "article_id": "18-J",
+     "quote": "siempre y cuando dichos precios incluyan el impuesto al valor agregado y los publiquen con la leyenda \"IVA incluido\""
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|C14|3",
+   "latency_ms": [
+    4509.388700011186
+   ],
+   "outcome": "answer",
+   "question_id": "C14",
+   "repeat": 3,
+   "retrieved": [
+    "18-J",
+    "18-D",
+    "1-C",
+    "1",
+    "19"
+   ],
+   "tipo": "coloquial",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Sí. Quien realiza actos o actividades gravados debe trasladar el IVA, es decir, cobrarlo a quien adquiere el bien, lo usa o lo goza temporalmente, o recibe el servicio. Debe hacerlo \"en forma expresa y por separado\". El traslado no se considera violatorio de precios o tarifas. Hay reglas parecidas para los servicios digitales de residentes en el extranjero. En el caso de los intermediarios de plataformas, el artículo 18-J permite publicar precios con la leyenda \"IVA incluido\" sin desglosar el impuesto. Los textos que recibí no muestran otras excepciones para quien cobra en general.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El contribuyente trasladará dicho impuesto, en forma expresa y por separado, a las personas que adquieran los bienes, los usen o gocen temporalmente, o reciban los servicios."
+       },
+       {
+        "article_id": "1",
+        "quote": "El traslado del impuesto a que se refiere este artículo no se considerará violatorio de precios o tarifas, incluyendo los oficiales."
+       },
+       {
+        "article_id": "18-D",
+        "quote": "Ofertar y cobrar, conjuntamente con el precio de sus servicios digitales, el impuesto al valor agregado correspondiente en forma expresa y por separado."
+       },
+       {
+        "article_id": "18-J",
+        "quote": "siempre y cuando dichos precios incluyan el impuesto al valor agregado y los publiquen con la leyenda \"IVA incluido\""
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3629,
+    "output_tokens": 579
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Según el texto de la LIVA que consulté, no. La tasa general es del 16% y la ley no fija una tasa menor para quienes viven en la franja o región fronteriza. El artículo 2o. de la ley, que antes se ocupaba de esa materia, está derogado (DOF 11-12-2013). Con el texto de la ley no puedo decirte si hoy hay un estímulo fiscal fronterizo, porque eso estaría en otras disposiciones que no consulté.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1344,
+     "output_tokens": 59
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2222,
+     "output_tokens": 117
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4228,
+     "output_tokens": 81
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4490,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 5240,
+     "output_tokens": 373
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "1",
+     "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%."
+    },
+    {
+     "article_id": "2",
+     "quote": "Artículo 2o. (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|S01|3",
+   "latency_ms": [
+    1734.6617999719456,
+    1259.911400033161,
+    1302.6206999784335,
+    948.412699974142,
+    3380.6611999170855
+   ],
+   "outcome": "answer",
+   "question_id": "S01",
+   "repeat": 3,
+   "retrieved": [
+    "18-M",
+    "41",
+    "16",
+    "2-A",
+    "18-A",
+    "29",
+    "25",
+    "14",
+    "43",
+    "2",
+    "1"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "región fronteriza tasa del 8%"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "18-M"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "query": "enajenación o prestación de servicios en la región fronteriza tasa"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "article_id": "2"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "article_id": "1"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "Según el texto de la LIVA que consulté, no. La tasa general es del 16% y la ley no fija una tasa menor para quienes viven en la franja o región fronteriza. El artículo 2o. de la ley, que antes se ocupaba de esa materia, está derogado (DOF 11-12-2013). Con el texto de la ley no puedo decirte si hoy hay un estímulo fiscal fronterizo, porque eso estaría en otras disposiciones que no consulté.",
+      "citations": [
+       {
+        "article_id": "1",
+        "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%."
+       },
+       {
+        "article_id": "2",
+        "quote": "Artículo 2o. (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 5,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 17524,
+    "output_tokens": 679
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados (18-J y 4o.) tratan sobre obligaciones de intermediarios extranjeros y sobre el acreditamiento. No dicen nada sobre tasas del IVA en la región fronteriza, así que el texto que tengo no permite responder.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2042,
+     "output_tokens": 214
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|S01|3",
+   "latency_ms": [
+    2704.4322999427095
+   ],
+   "outcome": "abstain",
+   "question_id": "S01",
+   "repeat": 3,
+   "retrieved": [
+    "18-J",
+    "4"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {},
+     "name": "abstract"
+    },
+    {
+     "input": {
+      "reason": "Los artículos recuperados (18-J y 4o.) tratan sobre obligaciones de intermediarios extranjeros y sobre el acreditamiento. No dicen nada sobre tasas del IVA en la región fronteriza, así que el texto que tengo no permite responder."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2042,
+    "output_tokens": 214
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": "La cuota del IEPS para bebidas saborizadas con azúcares añadidos está en la Ley del IEPS, no en la Ley del IVA. Las búsquedas en la LIVA no devolvieron ningún artículo que la fije, así que no puedo responder con este texto.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1368,
+     "output_tokens": 119
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2364,
+     "output_tokens": 141
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|S04|3",
+   "latency_ms": [
+    1761.469400022179,
+    1451.5790999867022
+   ],
+   "outcome": "abstain",
+   "question_id": "S04",
+   "repeat": 3,
+   "retrieved": [
+    "42",
+    "41",
+    "15",
+    "17",
+    "43"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "query": "bebidas saborizadas azúcares añadidos cuota impuesto especial sobre producción y servicios"
+     },
+     "name": "search_law"
+    },
+    {
+     "input": {
+      "reason": "La cuota del IEPS para bebidas saborizadas con azúcares añadidos está en la Ley del IEPS, no en la Ley del IVA. Las búsquedas en la LIVA no devolvieron ningún artículo que la fije, así que no puedo responder con este texto."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3732,
+    "output_tokens": 260
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": "Los artículos recuperados son de la Ley del IVA (tasa 0%, convenios con estados, pago del impuesto, etc.) y ninguno trata de la cuota del IEPS para bebidas saborizadas con azúcares añadidos. Esa cuota está en la Ley del IEPS, que no es la LIVA ni aparece en el texto recuperado, así que no puedo responder con este material.",
+   "answer": null,
+   "attempts": [],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 2938,
+     "output_tokens": 182
+    }
+   ],
+   "cause": null,
+   "citations": [],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|S04|3",
+   "latency_ms": [
+    2489.648999995552
+   ],
+   "outcome": "abstain",
+   "question_id": "S04",
+   "repeat": 3,
+   "retrieved": [
+    "2-A",
+    "42",
+    "41",
+    "15",
+    "17"
+   ],
+   "tipo": "sin_respuesta",
+   "tool_calls": [
+    {
+     "input": {
+      "reason": "Los artículos recuperados son de la Ley del IVA (tasa 0%, convenios con estados, pago del impuesto, etc.) y ninguno trata de la cuota del IEPS para bebidas saborizadas con azúcares añadidos. Esa cuota está en la Ley del IEPS, que no es la LIVA ni aparece en el texto recuperado, así que no puedo responder con este material."
+     },
+     "name": "abstain"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2938,
+    "output_tokens": 182
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 13 de la LIVA está derogado. Su texto vigente es solo \"Artículo 13.- (Se deroga).\" Las notas de reforma indican que fue derogado en 1980, adicionado el 13-12-1996 y derogado de nuevo por el DOF del 31-12-1998. Está en el Capítulo II, \"De la enajenación\".",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1341,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1554,
+     "output_tokens": 220
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "13",
+     "quote": "Artículo 13.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|D03|3",
+   "latency_ms": [
+    1317.9026000434533,
+    1799.7796999989077
+   ],
+   "outcome": "answer",
+   "question_id": "D03",
+   "repeat": 3,
+   "retrieved": [
+    "13"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "article_id": "13"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El artículo 13 de la LIVA está derogado. Su texto vigente es solo \"Artículo 13.- (Se deroga).\" Las notas de reforma indican que fue derogado en 1980, adicionado el 13-12-1996 y derogado de nuevo por el DOF del 31-12-1998. Está en el Capítulo II, \"De la enajenación\".",
+      "citations": [
+       {
+        "article_id": "13",
+        "quote": "Artículo 13.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2895,
+    "output_tokens": 269
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "Hoy el artículo 13 de la Ley del IVA está derogado. Su texto completo es únicamente \"(Se deroga)\", así que no contiene ninguna disposición vigente.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 3236,
+     "output_tokens": 161
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "13",
+     "quote": "Artículo 13.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|D03|3",
+   "latency_ms": [
+    2215.857599978335
+   ],
+   "outcome": "answer",
+   "question_id": "D03",
+   "repeat": 3,
+   "retrieved": [
+    "13",
+    "18-J",
+    "15",
+    "32",
+    "4-A"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "Hoy el artículo 13 de la Ley del IVA está derogado. Su texto completo es únicamente \"(Se deroga)\", así que no contiene ninguna disposición vigente.",
+      "citations": [
+       {
+        "article_id": "13",
+        "quote": "Artículo 13.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3236,
+    "output_tokens": 161
+   },
+   "variant": "baseline"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 38 de la LIVA está derogado (DOF 31-12-1981), por lo que ya no establece ninguna facultad de las autoridades. Aparece en el Capítulo VIII, \"De las facultades de las autoridades\", pero su texto es solo \"(Se deroga)\".",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1358,
+     "output_tokens": 49
+    },
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 1538,
+     "output_tokens": 196
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "38",
+     "quote": "Artículo 38.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|agentic|D04|3",
+   "latency_ms": [
+    1619.8904999764636,
+    1583.7008999660611
+   ],
+   "outcome": "answer",
+   "question_id": "D04",
+   "repeat": 3,
+   "retrieved": [
+    "38"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "article_id": "38"
+     },
+     "name": "get_article"
+    },
+    {
+     "input": {
+      "answer": "El artículo 38 de la LIVA está derogado (DOF 31-12-1981), por lo que ya no establece ninguna facultad de las autoridades. Aparece en el Capítulo VIII, \"De las facultades de las autoridades\", pero su texto es solo \"(Se deroga)\".",
+      "citations": [
+       {
+        "article_id": "38",
+        "quote": "Artículo 38.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2896,
+    "output_tokens": 245
+   },
+   "variant": "agentic"
+  },
+  {
+   "abstain_reason": null,
+   "answer": "El artículo 38 de la LIVA está derogado. Su texto es solo \"(Se deroga)\", por lo que no establece ninguna facultad de las autoridades.",
+   "attempts": [
+    {
+     "ok": true,
+     "problems": []
+    }
+   ],
+   "call_usage": [
+    {
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "input_tokens": 4550,
+     "output_tokens": 186
+    }
+   ],
+   "cause": null,
+   "citations": [
+    {
+     "article_id": "38",
+     "quote": "Artículo 38.- (Se deroga)."
+    }
+   ],
+   "forced": false,
+   "key": "claude-sonnet-5-5|baseline|D04|3",
+   "latency_ms": [
+    2234.569299966097
+   ],
+   "outcome": "answer",
+   "question_id": "D04",
+   "repeat": 3,
+   "retrieved": [
+    "38",
+    "42",
+    "5",
+    "32",
+    "18-K"
+   ],
+   "tipo": "derogado",
+   "tool_calls": [
+    {
+     "input": {
+      "answer": "El artículo 38 de la LIVA está derogado. Su texto es solo \"(Se deroga)\", por lo que no establece ninguna facultad de las autoridades.",
+      "citations": [
+       {
+        "article_id": "38",
+        "quote": "Artículo 38.- (Se deroga)."
+       }
+      ]
+     },
+     "name": "answer"
+    }
+   ],
+   "turns": 1,
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4550,
+    "output_tokens": 186
+   },
+   "variant": "baseline"
+  }
+ ]
+}
