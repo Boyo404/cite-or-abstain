@@ -71,7 +71,8 @@ question_id, variant, repeat, answer_sha256, rubric_sha256, verdict ("pass" or
 citations (see answer_sha256 below) and rubric_sha256 the rubric text, so a
 verdict never applies to another answer or to a rubric edited later: if the
 hashes do not match, the answer stays pending and the table says the verdict
-is stale. The hashes of every answer waiting for review are in the "review"
+is stale. A slot (model, question, variant, repeat) can hold one verdict per
+answer, so a later run keeps the verdicts of the earlier one. The hashes of every answer waiting for review are in the "review"
 list of the saved .json.
 """
 
@@ -191,7 +192,12 @@ class ReviewError(ValueError):
 
 
 def load_reviews(path):
-    """{(model, question_id, variant, repeat): entry}. A missing file means no verdicts yet."""
+    """{(model, question_id, variant, repeat): [entries]}. A missing file means no verdicts yet.
+
+    A slot can hold several verdicts, one per answer: a later run of the same
+    model, question, variant and repeat gives another answer and needs its own.
+    The same answer under the same rubric can have only one verdict.
+    """
     if not path or not os.path.exists(path):
         return {}
     out = {}
@@ -211,9 +217,12 @@ def load_reviews(path):
             if not isinstance(entry["repeat"], int):
                 raise ReviewError("line %d: repeat must be an integer" % n)
             key = (entry["model"], entry["question_id"], entry["variant"], entry["repeat"])
-            if key in out:
-                raise ReviewError("line %d: a second verdict for %s" % (n, "|".join(map(str, key))))
-            out[key] = entry
+            for other in out.get(key, []):
+                if (other["answer_sha256"], other["rubric_sha256"]) == (entry["answer_sha256"],
+                                                                         entry["rubric_sha256"]):
+                    raise ReviewError("line %d: a second verdict for the same answer of %s"
+                                      % (n, "|".join(map(str, key))))
+            out.setdefault(key, []).append(entry)
     return out
 
 
@@ -227,12 +236,12 @@ def review_status(run, question, model, reviews):
     rubric = question.get("rubrica")
     if not rubric or run["outcome"] != "answer":
         return None
-    entry = (reviews or {}).get((model, run["question_id"], run["variant"], run["repeat"]))
-    if entry is None:
-        return "pending"
-    if entry["answer_sha256"] != answer_sha256(run) or entry["rubric_sha256"] != rubric_sha256(rubric):
-        return "stale"
-    return entry["verdict"]
+    entries = (reviews or {}).get((model, run["question_id"], run["variant"], run["repeat"]), [])
+    hashes = (answer_sha256(run), rubric_sha256(rubric))
+    for entry in entries:
+        if (entry["answer_sha256"], entry["rubric_sha256"]) == hashes:
+            return entry["verdict"]
+    return "stale" if entries else "pending"
 
 
 # -- metrics -----------------------------------------------------------------

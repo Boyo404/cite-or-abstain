@@ -54,7 +54,7 @@ def verdict(r, value, model="m", questions=QUESTIONS):
     entry = {"model": model, "question_id": r["question_id"], "variant": r["variant"], "repeat": r["repeat"],
              "answer_sha256": run_eval.answer_sha256(r),
              "rubric_sha256": run_eval.rubric_sha256(questions[r["question_id"]]["rubrica"]), "verdict": value}
-    return (model, r["question_id"], r["variant"], r["repeat"]), entry
+    return (model, r["question_id"], r["variant"], r["repeat"]), [entry]
 
 
 class MetricsTest(unittest.TestCase):
@@ -216,7 +216,7 @@ class ManualReviewTest(unittest.TestCase):
 
     def test_a_verdict_applies_only_to_its_own_answer(self):
         r1 = run("agentic", "U1", "sin_respuesta", cited=("1",), answer="La ley no lo prevé.")
-        _, entry = verdict(r1, "pass")
+        _, [entry] = verdict(r1, "pass")
         cases = {
             "other text": (run("agentic", "U1", "sin_respuesta", cited=("1",), answer="Otra respuesta."), "stale"),
             "other citation": (run("agentic", "U1", "sin_respuesta", cited=("2",), answer="La ley no lo prevé."),
@@ -226,7 +226,7 @@ class ManualReviewTest(unittest.TestCase):
             "other variant": (run("baseline", "U1", "sin_respuesta", cited=("1",), answer="La ley no lo prevé."),
                               "pending"),
         }
-        reviews = {("m", "U1", "agentic", 1): entry}
+        reviews = {("m", "U1", "agentic", 1): [entry]}
         for name, (other, expected) in cases.items():
             with self.subTest(name):
                 self.assertEqual(run_eval.review_status(other, QUESTIONS["U1"], "m", reviews), expected)
@@ -236,10 +236,19 @@ class ManualReviewTest(unittest.TestCase):
         self.assertEqual(run_eval.review_status(r1, edited, "m", reviews), "stale")
         self.assertIsNone(run_eval.review_status(r1, QUESTIONS["U2"], "m", reviews))  # no rubric
 
+    def test_a_slot_keeps_one_verdict_per_answer(self):
+        old = run("agentic", "U1", "sin_respuesta", cited=("1",), answer="respuesta de la corrida anterior")
+        new = run("agentic", "U1", "sin_respuesta", cited=("1",), answer="respuesta de la corrida nueva")
+        key, [a] = verdict(old, "fail")
+        _, [b] = verdict(new, "pass")
+        reviews = {key: [a, b]}
+        self.assertEqual(run_eval.review_status(old, QUESTIONS["U1"], "m", reviews), "fail")
+        self.assertEqual(run_eval.review_status(new, QUESTIONS["U1"], "m", reviews), "pass")
+
     def test_stale_verdict_is_reported(self):
         r = run("agentic", "U1", "sin_respuesta", cited=("1",), answer="nueva")
-        _, entry = verdict(run("agentic", "U1", "sin_respuesta", cited=("1",), answer="vieja"), "pass")
-        reviews = {("m", "U1", "agentic", 1): entry}
+        _, entries = verdict(run("agentic", "U1", "sin_respuesta", cited=("1",), answer="vieja"), "pass")
+        reviews = {("m", "U1", "agentic", 1): entries}
         m = run_eval.compute_metrics([r], QUESTIONS, "m", PRICES, reviews)
         self.assertEqual(m["agentic"]["review"]["stale"], 1)
         self.assertEqual(m["agentic"]["answered_within_rubric"], (0, 0))
@@ -274,14 +283,16 @@ class LoadReviewsTest(unittest.TestCase):
         self.assertEqual(run_eval.load_reviews(os.path.join(self.tmp.name, "none.jsonl")), {})
 
     def test_valid_file(self):
-        self.write(self.entry, "", dict(self.entry, repeat=2, verdict="fail"))
-        self.assertEqual(sorted(run_eval.load_reviews(self.path)), [("m", "U1", "agentic", 1),
-                                                                    ("m", "U1", "agentic", 2)])
+        self.write(self.entry, "", dict(self.entry, repeat=2, verdict="fail"),
+                   dict(self.entry, answer_sha256="c", verdict="fail"))
+        reviews = run_eval.load_reviews(self.path)
+        self.assertEqual(sorted(reviews), [("m", "U1", "agentic", 1), ("m", "U1", "agentic", 2)])
+        self.assertEqual([e["answer_sha256"] for e in reviews[("m", "U1", "agentic", 1)]], ["a", "c"])
 
     def test_bad_files_are_refused(self):
         bad = {
             "verdict": [dict(self.entry, verdict="PASA")],
-            "duplicate": [self.entry, dict(self.entry, verdict="fail")],
+            "same answer twice": [self.entry, dict(self.entry, verdict="fail")],
             "missing field": [{k: v for k, v in self.entry.items() if k != "answer_sha256"}],
             "repeat as text": [dict(self.entry, repeat="1")],
             "not json": ["{nope"],
@@ -307,6 +318,7 @@ class CommittedReviewsTest(unittest.TestCase):
         reviews = run_eval.load_reviews(run_eval.REVIEWS)
         if not reviews:
             self.skipTest("no manual verdicts yet")
+        wanted = {(key, e["answer_sha256"], e["rubric_sha256"]) for key, entries in reviews.items() for e in entries}
         found = set()
         for folder, _, names in os.walk(run_eval.RESULTS):
             for name in names:
@@ -316,11 +328,8 @@ class CommittedReviewsTest(unittest.TestCase):
                     saved = json.load(fh)
                 for item in saved.get("review", []):
                     key = (item["model"], item["question_id"], item["variant"], item["repeat"])
-                    entry = reviews.get(key)
-                    if (entry and entry["answer_sha256"] == item["answer_sha256"]
-                            and entry["rubric_sha256"] == item["rubric_sha256"]):
-                        found.add(key)
-        self.assertEqual(sorted(set(reviews) - found), [])
+                    found.add((key, item["answer_sha256"], item["rubric_sha256"]))
+        self.assertEqual(sorted(wanted - found), [])
 
 
 def write_toy(folder):
