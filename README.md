@@ -2,7 +2,7 @@
 
 Work in progress. An agent that answers questions about the Mexican VAT law (Ley del Impuesto al Valor Agregado) with a quoted, checked article, or abstains.
 
-The corpus, the retriever, the agent, the citation verifier and the evaluation harness are in place. No live model run has been recorded yet, so there are no results to report.
+The corpus, the retriever, the agent, the citation verifier and the evaluation harness are in place. The first live runs, on the development partition only, are in `evals/results/prompt-v1/`; the system prompt changed after them (see "Evaluation log"), so they describe the previous prompt. The held-out partition has not been run.
 
 ## What is here
 
@@ -13,7 +13,8 @@ The corpus, the retriever, the agent, the citation verifier and the evaluation h
 - `cite_or_abstain/agent.py` is a manual tool-use loop over the Messages API with four tools: `search_law`, `get_article` (paged, 6,000 characters per page), `answer` (with a verbatim quote per citation) and `abstain`. At most 6 model calls per run. The same file has the baseline: one BM25 search on the question, the top 5 articles in the prompt, the same model and the same verifier.
 - `cite_or_abstain/verify.py` checks every citation: the article exists, a tool showed it in this conversation, and the quote appears in its text (whitespace aside). A failed check gives the model one retry; a second failure ends the run as a forced abstention, with the cause recorded.
 - `cite_or_abstain/backends/` has three backends: `anthropic` (the official SDK, imported only when used; the key is read only from `ANTHROPIC_API_KEY`), `scripted` (fixed responses for tests and the offline fixture) and `replay` (recorded calls in `evals/cassettes/`, no network).
-- `evals/run_eval.py` runs both variants on the evaluation questions and prints a Markdown table: correct article, citation precision, correct and wrongful abstention, hallucinated citations before and after the retry, tokens, cost and latency p50/p95. The held-out partition refuses to run without `--i-know-this-is-holdout`. Prices live in `cite_or_abstain/pricing.py`, with their date.
+- `evals/run_eval.py` runs both variants on the evaluation questions and prints a Markdown table: correct article, citation precision, correct and wrongful abstention, hallucinated citations before and after the retry, answers pending manual review, tokens, cost and latency p50/p95.
+- `evals/revision-manual.jsonl` holds the manual verdicts ("pass" or "fail") on answers to questions with a rubric. Each verdict is tied to the model, question, variant and repeat and to the SHA-256 of the answer with its citations and of the rubric, so it never applies to another answer. An answer without a valid verdict is shown as pending and scored neither as a success nor as a failure. The held-out partition refuses to run without `--i-know-this-is-holdout`. Prices live in `cite_or_abstain/pricing.py`, with their date.
 - `scripts/check_leaks.py` scans the tree and the whole git history for personal data, local paths, keys, the wrong commit author and model trailers.
 
 Standard library only. The tests and the replay need no network and no API key.
@@ -25,7 +26,7 @@ python -I -m unittest -v
 python -I scripts/check_leaks.py
 ```
 
-The offline evaluation replays a cassette. Today the only one is `evals/cassettes/scripted-desarrollo.jsonl`, recorded with the scripted stand-in; it tests the pipeline and its numbers say nothing about any model:
+The offline evaluation replays a cassette. The one in `evals/cassettes/` for the current prompt is `scripted-desarrollo.jsonl`, recorded with the scripted stand-in; it tests the pipeline and its numbers say nothing about any model:
 
 ```
 python -I evals/run_eval.py --backend replay --partition desarrollo --model scripted
@@ -58,6 +59,18 @@ Every citation in an answer goes through `cite_or_abstain/verify.py`. A citation
 - the quote appears in the text of that article the model actually received: a search snippet, the pages of it the model read, or the baseline's retrieved articles. A quote that is in the article but outside what the model received fails as `quote_not_in_seen_text`, and counts as a hallucinated citation: the model cited text it did not read.
 
 A failed check gives the model one retry, inside the limit of 6 model calls. A second failure ends the run as a forced abstention. The definition of every metric is at the top of `evals/run_eval.py`.
+
+## Evaluation log
+
+- 2026-12-06. First live runs on the development partition, Haiku 5.5 and Sonnet 5.5, 3 repeats each. Cassettes in `evals/cassettes/prompt-v1/`, reports in `evals/results/prompt-v1/`. They replay only with the code up to the commit that archived them, because a cassette is tied to the exact requests, system prompt included:
+
+  ```
+  git checkout a31116d   # "Keep the first dev runs as prompt-v1"
+  python -I evals/run_eval.py --backend replay --cassette evals/cassettes/prompt-v1/claude-haiku-5-5-desarrollo.jsonl --repeats 3
+  ```
+
+- 2026-12-06. Manual review added. The table used to count every answer to S01 (no answer in the law, but a rubric that accepts an answer with the right caveats) as answered without basis, while the text listed them as not scored. Six verdicts were loaded for those answers and both reports were rebuilt from the cassettes; outside S01 no number changed.
+- 2026-12-06, after seeing the development results. One rule was added to the system prompt of both variants: when the answer is that the law does not contain something, say it as a limit of the text consulted and warn that it could be in another rule the system does not review (a decree, a regulation, a resolution or another law). The rule is generic; it names no question and no topic. This is tuning on the development partition, done before the single run of the held-out partition. The development runs have to be recorded again with this prompt.
 
 ## Limits
 

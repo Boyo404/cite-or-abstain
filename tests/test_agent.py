@@ -183,6 +183,21 @@ class AgentTest(unittest.TestCase):
         json.dumps(result, allow_nan=False)
 
 
+class PromptTest(unittest.TestCase):
+    def test_both_variants_frame_absence_as_a_limit_of_the_text(self):
+        for name, system in (("agentic", agent.SYSTEM_AGENTIC), ("baseline", agent.SYSTEM_BASELINE)):
+            with self.subTest(name):
+                for needle in ("limit of the text you consulted", "decree", "regulation", "resolution",
+                               "reason of abstain"):
+                    self.assertIn(needle, system)
+
+    def test_the_rule_is_generic(self):
+        # The rule was written after seeing the dev results; it must not name a question or its topic.
+        text = (agent.SYSTEM_AGENTIC + agent.SYSTEM_BASELINE).lower()
+        for word in ("frontera", "fronteriz", "border", "s01", "8%", "18-m", "regional"):
+            self.assertNotIn(word, text)
+
+
 class BaselineTest(unittest.TestCase):
     QUESTION = "tasa del 0% a medicinas de patente y alimentos"
 

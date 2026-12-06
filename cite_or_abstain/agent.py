@@ -38,6 +38,7 @@ _RULES = """Rules:
 - Each quote has at least 5 words or 25 characters.
 - If the article that answers is derogated ("(Se deroga)"), say so and cite it, quoting its whole text (for example "Artículo 13.- (Se deroga).").
 - When the law does not answer the question, or the text you have does not support an answer, call abstain with the reason.
+- When you say that the law does not contain something (a rate, a rule, an exception), say it as a limit of the text you consulted, not as a fact about all Mexican law, and warn that it could be in another rule this system does not review: a decree, a regulation, a resolution or another law. This applies to the text of answer and to the reason of abstain.
 - End with exactly one call to answer or abstain. Citations are checked; a failed check gives you one more attempt."""
 
 SYSTEM_AGENTIC = (
