@@ -41,7 +41,7 @@ The baseline is a floor, not a tuned single-shot RAG: no query rewriting, no emb
 - The questions, the expected articles and the rubrics are synthetic and were written for this project by the same side that built the system; the checks are in `evals/verificacion.md` (in Spanish). A question with several expected articles scores on any one of them. The partition was drawn per question type with a fixed seed, before any run.
 - Haiku's 3 "answered without basis" are answers that say the IVA law does not cover the question and name where it might be. The model sent them through `answer` with a citation instead of `abstain`. The table counts runs by the tool used, as defined before the run.
 - The baseline's 18/18 correct abstentions come with 21/72 (Haiku) and 27/72 (Sonnet) wrongful abstentions: it abstains often, including on questions the law answers.
-- C10 is the one held-out question with a rubric. Its twelve answers were graded after the run by the Claude Code session that built the system, against one written criterion: pass only if the 0% rate is tied to the sale qualifying as an export under article 29 and the answer says that a sale that does not qualify pays the general rate. 3 of 12 passed (Haiku agent 1, Sonnet agent 2, baselines 0). This is a model grading model output, not blind and not independent; I have not re-graded the answers myself. The same goes for the twelve verdicts on S01 in development (six per prompt). "Manual" in this repository means recorded outside the script, not graded by a person. The verdicts and their notes are in `evals/revision-manual.jsonl`. The review lowers every column: counting all twelve C10 answers as correct would give 71/72, 47/72, 72/72 and 45/72 in the first row.
+- C10 is the one held-out question with a rubric. Its twelve answers were graded after the run by the Claude Code session that built the system, against one written criterion: pass only if the 0% rate is tied to the sale qualifying as an export under article 29 and the answer says that a sale that does not qualify pays the general rate. 3 of 12 passed (Haiku agent 1, Sonnet agent 2, baselines 0). This is a model grading model output, not blind and not independent; I have not re-graded the answers myself. The same goes for the twelve verdicts on S01 in development (six per prompt). "Manual" in this repository means recorded outside the script, not graded by a person. The verdicts and their notes are in `evals/revision-manual.jsonl`. The review lowers every column: counting all twelve C10 answers as correct would give 71/72, 47/72, 72/72 and 45/72 in the first row. One of the three passes is lenient: Haiku's answer says the 0% rate does not apply to a sale that does not qualify, without naming the general rate. Read strictly, Haiku's agent has 68/72 in the first row.
 - The sample is small: 30 questions, 3 repeats, one law and two models. On the development partition, Haiku went from 30/30 to 28/30 correct article between two prompts that differ only in the rule on missing content; with 3 repeats, differences of that size can be run-to-run variation.
 
 ### Cost and how to reproduce
@@ -91,10 +91,10 @@ python -I evals/run_eval.py --backend anthropic --partition desarrollo --max-usd
 
 The pre-push hook in `scripts/hooks/` runs the full leak scan, history included, and blocks the push if it finds anything. Enable it once per clone with `git config core.hooksPath scripts/hooks` and set `LEAK_TERMS_FILE` to a private term list kept outside the repo.
 
-To check the corpus against the source text recorded in the manifest (same SHA-256), run:
+The source text is not in the repository; `data/manifest.json` has only its name and SHA-256. With that exact file and the same PDF, `--check` rebuilds `data/` in memory and compares. The file must keep the name recorded in the manifest, because the manifest stores it:
 
 ```
-python -I build_corpus.py --text liva.txt --pdf LIVA.pdf --check
+python -I build_corpus.py --text liva__2026-10-02.txt --pdf LIVA.pdf --check
 ```
 
 A fresh extraction of the official PDF with `pdftotext -layout -enc UTF-8` (Xpdf 4.06) gives the same 80 articles with the same words, but typographic quotes and some spacing differ from the source text, so its hashes differ and `--check` reports the files as out of date.

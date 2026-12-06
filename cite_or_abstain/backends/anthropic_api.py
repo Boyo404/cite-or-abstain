@@ -7,7 +7,7 @@ other credential source (auth token, CLI profile) is used. The key is not
 stored on the backend, printed or recorded.
 
 Interface used, as documented in Anthropic's claude-api skill (checked
-2026-12-05, not against an installed SDK; pin the version in F4 [confirmar]):
+2026-12-05). The live runs used SDK 2.17.0; the version is not pinned here:
   anthropic.Anthropic(api_key=...).messages.create(model, max_tokens, system,
   tools, messages[, output_config={"effort": ...}]); tools as dicts with name,
   description and input_schema; response.content blocks with .type (text,

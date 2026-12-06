@@ -3,9 +3,9 @@
 Edit PRICES when the official page changes. A price that is not known is
 None, never a guess: a call that uses it costs None, shown as "n/d".
 
-Source: the price table of Anthropic's claude-api skill, cached 2026-11-03,
-as copied in the project plan (section 6). [confirmar] on the official
-pricing page before the live run.
+Source: Anthropic's pricing page
+(https://platform.claude.com/docs/en/about-claude/pricing). The values were
+copied on 2026-11-03 and matched the page when checked on 2026-12-06.
 """
 
 import math

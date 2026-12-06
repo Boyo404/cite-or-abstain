@@ -23,8 +23,8 @@ jobs:
       - name: Validate the evaluation dataset against data/
         run: python -I evals/check_dataset.py
       - name: Run the evaluation offline from the recorded cassette
-        # Replay only: no network and no key. Until the live run is recorded,
-        # the cassette is the scripted fixture, which is not a model.
+        # Replay only: no network and no key. This step replays the scripted
+        # fixture, which is not a model.
         run: python -I evals/run_eval.py --backend replay --partition desarrollo --model scripted
       - name: Scan the tree for leaks
         run: python -I scripts/check_leaks.py --no-history

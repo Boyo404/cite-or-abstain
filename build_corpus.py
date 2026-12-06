@@ -1,7 +1,7 @@
 """Rebuild data/articles.jsonl and data/manifest.json from the official text.
 
-    python build_corpus.py --text liva.txt --pdf LIVA.pdf
-    python build_corpus.py --text liva.txt --pdf LIVA.pdf --check
+    python build_corpus.py --text liva__2026-10-02.txt --pdf LIVA.pdf
+    python build_corpus.py --text liva__2026-10-02.txt --pdf LIVA.pdf --check
 
 --text is the layout text of the PDF that the Chamber of Deputies publishes
 (https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf). --check only passes
