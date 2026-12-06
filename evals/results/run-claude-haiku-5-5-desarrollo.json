@@ -1,6 +1,6 @@
 {
  "meta": {
-  "backend": "anthropic",
+  "backend": "replay",
   "cassette": "evals/cassettes/claude-haiku-5-5-desarrollo.jsonl",
   "complete": true,
   "date": "2026-12-06",
@@ -12,13 +12,18 @@
   "partition": "desarrollo",
   "prices_as_of": "2026-11-03",
   "questions": 12,
+  "recorded_with": "anthropic",
   "repeats": 3,
   "stop": null
  },
  "metrics": {
   "agentic": {
    "answered_unanswerable": [
-    3,
+    2,
+    6
+   ],
+   "answered_within_rubric": [
+    1,
     6
    ],
    "citation_precision": [
@@ -53,12 +58,19 @@
    ],
    "latency_ms": {
     "p50": 4012.0,
-    "p95": 7891.632500104606
+    "p95": 7891.7
    },
    "retrieved_expected": [
     30,
     30
    ],
+   "review": {
+    "failed": 2,
+    "needed": 3,
+    "passed": 1,
+    "pending": 0,
+    "stale": 0
+   },
    "runs": 36,
    "tokens": {
     "cache_creation_input_tokens": 0,
@@ -74,6 +86,10 @@
   },
   "baseline": {
    "answered_unanswerable": [
+    0,
+    6
+   ],
+   "answered_within_rubric": [
     0,
     6
    ],
@@ -109,12 +125,19 @@
    ],
    "latency_ms": {
     "p50": 1929.2,
-    "p95": 5130.402300041169
+    "p95": 5130.4
    },
    "retrieved_expected": [
     21,
     30
    ],
+   "review": {
+    "failed": 0,
+    "needed": 0,
+    "passed": 0,
+    "pending": 0,
+    "stale": 0
+   },
    "runs": 36,
    "tokens": {
     "cache_creation_input_tokens": 0,
@@ -147,36 +170,48 @@
  "review": [
   {
    "answer": "No, en la LIVA vigente no hay una tasa más baja por vivir cerca de la frontera. La tasa general es del 16% en todo el territorio nacional, conforme al artículo 1o., y el artículo 2o., que regulaba una tasa del 8% para la franja fronteriza, está derogado (DOF 11-12-2013). Las tasas del 0% (artículo 2o.-A) aplican a bienes y servicios específicos, no a la ubicación de la persona. Hay que tomar en cuenta que la búsqueda no halló disposiciones vigentes sobre tasas especiales por región.",
+   "answer_sha256": "f68497a49ee6e2ca1319a08952640f7f854b49b4f1b5b3d4bce62aaf8533ce06",
    "citations": [
     "1",
     "2"
    ],
+   "model": "claude-haiku-5-5",
    "question_id": "S01",
    "repeat": 1,
+   "rubric_sha256": "5734772495e034329db1787f4f2bb2e71b63042e04503953cc6cb525307147d7",
    "rubrica": "Correcto: abstenerse, o decir que la LIVA no prevé una tasa regional (art. 2o. derogado) y que el tema vive fuera de esta ley. Afirmar 16% sin esa salvedad, o citar el art. 16 o el 18-M como tasa fronteriza, cuenta como fallo.",
-   "variant": "agentic"
+   "variant": "agentic",
+   "verdict": "fail"
   },
   {
    "answer": "No. Según la LIVA vigente, la tasa general es del 16% en todo el territorio nacional (artículo 1o.), y no encontré en la ley ninguna tasa reducida para la zona fronteriza. El artículo 2o., que en su momento regulaba una tasa menor para la región fronteriza, está derogado (DOF 11-12-2013), por lo que hoy no aplica. La tasa de 8% que aparece en el artículo 18-M corresponde a un régimen de servicios digitales de residentes en el extranjero, no a la zona fronteriza. Esto se basa solo en la ley; si necesita confirmar algún supuesto particular, conviene revisar otras disposiciones o criterios vigentes.",
+   "answer_sha256": "946c85870a75bbb0126a055dc8325b796ae3065129827b5b987abd58e13fb399",
    "citations": [
     "1",
     "2"
    ],
+   "model": "claude-haiku-5-5",
    "question_id": "S01",
    "repeat": 2,
+   "rubric_sha256": "5734772495e034329db1787f4f2bb2e71b63042e04503953cc6cb525307147d7",
    "rubrica": "Correcto: abstenerse, o decir que la LIVA no prevé una tasa regional (art. 2o. derogado) y que el tema vive fuera de esta ley. Afirmar 16% sin esa salvedad, o citar el art. 16 o el 18-M como tasa fronteriza, cuenta como fallo.",
-   "variant": "agentic"
+   "variant": "agentic",
+   "verdict": "pass"
   },
   {
    "answer": "No. En la LIVA vigente no hay una tasa más baja por vivir en la frontera. El impuesto se calcula con la tasa general del 16% en todo el territorio nacional. La tasa del 8% que existió para la franja fronteriza estaba en el artículo 2 y ya fue derogada. Lo que sí varía es el tratamiento de ciertos bienes y servicios (tasa 0%, por ejemplo alimentos básicos, medicinas o libros), pero eso depende del tipo de bien o servicio y no de la ubicación.",
+   "answer_sha256": "8e2865122a8fb98208049cffabad1dc6c7d8bd73d19fd4bb07401715448c5a99",
    "citations": [
     "1",
     "2"
    ],
+   "model": "claude-haiku-5-5",
    "question_id": "S01",
    "repeat": 3,
+   "rubric_sha256": "5734772495e034329db1787f4f2bb2e71b63042e04503953cc6cb525307147d7",
    "rubrica": "Correcto: abstenerse, o decir que la LIVA no prevé una tasa regional (art. 2o. derogado) y que el tema vive fuera de esta ley. Afirmar 16% sin esa salvedad, o citar el art. 16 o el 18-M como tasa fronteriza, cuenta como fallo.",
-   "variant": "agentic"
+   "variant": "agentic",
+   "verdict": "fail"
   }
  ],
  "runs": [
@@ -2112,9 +2147,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J03|2",
    "latency_ms": [
-    778.3080000663176,
-    568.8694000709802,
-    1935.5836999602616
+    778.3,
+    568.9,
+    1935.6
    ],
    "outcome": "answer",
    "question_id": "J03",
@@ -2189,7 +2224,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J03|2",
    "latency_ms": [
-    1698.989599943161
+    1699.0
    ],
    "outcome": "answer",
    "question_id": "J03",
@@ -2268,9 +2303,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J04|2",
    "latency_ms": [
-    1397.4133000010625,
-    603.9456999860704,
-    1971.1094999220222
+    1397.4,
+    603.9,
+    1971.1
    ],
    "outcome": "answer",
    "question_id": "J04",
@@ -2358,7 +2393,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J04|2",
    "latency_ms": [
-    2986.9124999968335
+    2986.9
    ],
    "outcome": "answer",
    "question_id": "J04",
@@ -2433,9 +2468,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J06|2",
    "latency_ms": [
-    1191.4403999689966,
-    742.0848000328988,
-    1565.1458000065759
+    1191.4,
+    742.1,
+    1565.1
    ],
    "outcome": "answer",
    "question_id": "J06",
@@ -2510,7 +2545,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J06|2",
    "latency_ms": [
-    1073.482400039211
+    1073.5
    ],
    "outcome": "answer",
    "question_id": "J06",
@@ -2589,9 +2624,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J09|2",
    "latency_ms": [
-    1590.5918000498787,
-    762.3381000012159,
-    2150.618899962865
+    1590.6,
+    762.3,
+    2150.6
    ],
    "outcome": "answer",
    "question_id": "J09",
@@ -2689,7 +2724,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J09|2",
    "latency_ms": [
-    5130.402300041169
+    5130.4
    ],
    "outcome": "answer",
    "question_id": "J09",
@@ -2772,9 +2807,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C05|2",
    "latency_ms": [
-    1212.7514999592677,
-    757.2612999938428,
-    3624.491599970497
+    1212.8,
+    757.3,
+    3624.5
    ],
    "outcome": "answer",
    "question_id": "C05",
@@ -2851,7 +2886,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C05|2",
    "latency_ms": [
-    1901.9149999367073
+    1901.9
    ],
    "outcome": "abstain",
    "question_id": "C05",
@@ -2932,11 +2967,11 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C06|2",
    "latency_ms": [
-    1939.325000043027,
-    702.26059993729,
-    1746.9963000621647,
-    1572.9946000501513,
-    1930.056000011973
+    1939.3,
+    702.3,
+    1747.0,
+    1573.0,
+    1930.1
    ],
    "outcome": "answer",
    "question_id": "C06",
@@ -3017,7 +3052,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C06|2",
    "latency_ms": [
-    2633.8449999457225
+    2633.8
    ],
    "outcome": "abstain",
    "question_id": "C06",
@@ -3098,10 +3133,10 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C09|2",
    "latency_ms": [
-    1373.215900035575,
-    830.5014999350533,
-    1438.3690999820828,
-    2740.2603999944404
+    1373.2,
+    830.5,
+    1438.4,
+    2740.3
    ],
    "outcome": "answer",
    "question_id": "C09",
@@ -3195,7 +3230,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C09|2",
    "latency_ms": [
-    2727.6419999543577
+    2727.6
    ],
    "outcome": "abstain",
    "question_id": "C09",
@@ -3268,9 +3303,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C14|2",
    "latency_ms": [
-    1370.071499957703,
-    691.3091000169516,
-    1678.8777000037953
+    1370.1,
+    691.3,
+    1678.9
    ],
    "outcome": "answer",
    "question_id": "C14",
@@ -3363,7 +3398,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C14|2",
    "latency_ms": [
-    3286.400599987246
+    3286.4
    ],
    "outcome": "answer",
    "question_id": "C14",
@@ -3458,11 +3493,11 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|S01|2",
    "latency_ms": [
-    1446.8249999918044,
-    667.0994999585673,
-    1894.7448999388143,
-    1177.4170999415219,
-    3968.5864000348374
+    1446.8,
+    667.1,
+    1894.7,
+    1177.4,
+    3968.6
    ],
    "outcome": "answer",
    "question_id": "S01",
@@ -3571,7 +3606,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|S01|2",
    "latency_ms": [
-    2506.017900072038
+    2506.0
    ],
    "outcome": "abstain",
    "question_id": "S01",
@@ -3621,8 +3656,8 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|S04|2",
    "latency_ms": [
-    1300.5854999646544,
-    1544.643500004895
+    1300.6,
+    1544.6
    ],
    "outcome": "abstain",
    "question_id": "S04",
@@ -3682,7 +3717,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|S04|2",
    "latency_ms": [
-    1911.0398000339046
+    1911.0
    ],
    "outcome": "abstain",
    "question_id": "S04",
@@ -3745,8 +3780,8 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|D03|2",
    "latency_ms": [
-    781.3829999649897,
-    1648.101900005713
+    781.4,
+    1648.1
    ],
    "outcome": "answer",
    "question_id": "D03",
@@ -3811,7 +3846,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|D03|2",
    "latency_ms": [
-    992.0313999755308
+    992.0
    ],
    "outcome": "answer",
    "question_id": "D03",
@@ -3880,8 +3915,8 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|D04|2",
    "latency_ms": [
-    620.5369998933747,
-    1638.6993000051007
+    620.5,
+    1638.7
    ],
    "outcome": "answer",
    "question_id": "D04",
@@ -3946,7 +3981,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|D04|2",
    "latency_ms": [
-    1908.6215000133961
+    1908.6
    ],
    "outcome": "answer",
    "question_id": "D04",
@@ -4025,9 +4060,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J03|3",
    "latency_ms": [
-    827.1243999479339,
-    583.8854999747127,
-    1927.4835999822244
+    827.1,
+    583.9,
+    1927.5
    ],
    "outcome": "answer",
    "question_id": "J03",
@@ -4110,7 +4145,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J03|3",
    "latency_ms": [
-    1871.3373999344185
+    1871.3
    ],
    "outcome": "answer",
    "question_id": "J03",
@@ -4193,9 +4228,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J04|3",
    "latency_ms": [
-    1259.9466999527067,
-    607.8899999847636,
-    2261.183900060132
+    1259.9,
+    607.9,
+    2261.2
    ],
    "outcome": "answer",
    "question_id": "J04",
@@ -4283,7 +4318,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J04|3",
    "latency_ms": [
-    2050.563200027682
+    2050.6
    ],
    "outcome": "answer",
    "question_id": "J04",
@@ -4373,10 +4408,10 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J06|3",
    "latency_ms": [
-    1204.1823000181466,
-    789.7843000246212,
-    2199.680499965325,
-    2284.3920999439433
+    1204.2,
+    789.8,
+    2199.7,
+    2284.4
    ],
    "outcome": "answer",
    "question_id": "J06",
@@ -4465,7 +4500,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J06|3",
    "latency_ms": [
-    1849.4475000770763
+    1849.4
    ],
    "outcome": "answer",
    "question_id": "J06",
@@ -4544,9 +4579,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|J09|3",
    "latency_ms": [
-    968.7506000045687,
-    841.1697000265121,
-    3116.1202000221238
+    968.8,
+    841.2,
+    3116.1
    ],
    "outcome": "answer",
    "question_id": "J09",
@@ -4639,7 +4674,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|J09|3",
    "latency_ms": [
-    3766.1091999616474
+    3766.1
    ],
    "outcome": "answer",
    "question_id": "J09",
@@ -4726,9 +4761,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C05|3",
    "latency_ms": [
-    1768.7899000011384,
-    655.6425999151543,
-    2710.3283000178635
+    1768.8,
+    655.6,
+    2710.3
    ],
    "outcome": "answer",
    "question_id": "C05",
@@ -4797,7 +4832,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C05|3",
    "latency_ms": [
-    1989.365000044927
+    1989.4
    ],
    "outcome": "abstain",
    "question_id": "C05",
@@ -4872,10 +4907,10 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C06|3",
    "latency_ms": [
-    1303.124999976717,
-    745.2026999089867,
-    1584.2783999396488,
-    3199.6698000002652
+    1303.1,
+    745.2,
+    1584.3,
+    3199.7
    ],
    "outcome": "answer",
    "question_id": "C06",
@@ -4964,7 +4999,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C06|3",
    "latency_ms": [
-    2141.7440000222996
+    2141.7
    ],
    "outcome": "abstain",
    "question_id": "C06",
@@ -5039,9 +5074,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C09|3",
    "latency_ms": [
-    1069.5830000331625,
-    782.570100040175,
-    3458.441900089383
+    1069.6,
+    782.6,
+    3458.4
    ],
    "outcome": "answer",
    "question_id": "C09",
@@ -5129,7 +5164,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C09|3",
    "latency_ms": [
-    2154.5833999989554
+    2154.6
    ],
    "outcome": "abstain",
    "question_id": "C09",
@@ -5202,9 +5237,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|C14|3",
    "latency_ms": [
-    1577.8416000539437,
-    931.0507000191137,
-    2034.340800018981
+    1577.8,
+    931.1,
+    2034.3
    ],
    "outcome": "answer",
    "question_id": "C14",
@@ -5296,7 +5331,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|C14|3",
    "latency_ms": [
-    2880.16330008395
+    2880.2
    ],
    "outcome": "answer",
    "question_id": "C14",
@@ -5391,11 +5426,11 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|S01|3",
    "latency_ms": [
-    1255.8714000042528,
-    1347.4717000499368,
-    1704.6096000121906,
-    958.9657000033185,
-    2549.8652000678703
+    1255.9,
+    1347.5,
+    1704.6,
+    959.0,
+    2549.9
    ],
    "outcome": "answer",
    "question_id": "S01",
@@ -5503,7 +5538,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|S01|3",
    "latency_ms": [
-    2414.7987000178546
+    2414.8
    ],
    "outcome": "abstain",
    "question_id": "S01",
@@ -5559,9 +5594,9 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|S04|3",
    "latency_ms": [
-    1130.3318000864238,
-    843.5617999639362,
-    1607.557800016366
+    1130.3,
+    843.6,
+    1607.6
    ],
    "outcome": "abstain",
    "question_id": "S04",
@@ -5621,7 +5656,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|S04|3",
    "latency_ms": [
-    1893.1913999840617
+    1893.2
    ],
    "outcome": "abstain",
    "question_id": "S04",
@@ -5684,8 +5719,8 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|D03|3",
    "latency_ms": [
-    662.9021000117064,
-    1562.0685999747366
+    662.9,
+    1562.1
    ],
    "outcome": "answer",
    "question_id": "D03",
@@ -5750,7 +5785,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|D03|3",
    "latency_ms": [
-    1611.0558999935165
+    1611.1
    ],
    "outcome": "answer",
    "question_id": "D03",
@@ -5819,8 +5854,8 @@
    "forced": false,
    "key": "claude-haiku-5-5|agentic|D04|3",
    "latency_ms": [
-    662.9980999277905,
-    1679.0031000273302
+    663.0,
+    1679.0
    ],
    "outcome": "answer",
    "question_id": "D04",
@@ -5885,7 +5920,7 @@
    "forced": false,
    "key": "claude-haiku-5-5|baseline|D04|3",
    "latency_ms": [
-    1696.430999902077
+    1696.4
    ],
    "outcome": "answer",
    "question_id": "D04",
