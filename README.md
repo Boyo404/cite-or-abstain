@@ -2,7 +2,7 @@
 
 Work in progress. An agent that answers questions about the Mexican VAT law (Ley del Impuesto al Valor Agregado) with a quoted, checked article, or abstains.
 
-The corpus, the retriever, the agent, the citation verifier and the evaluation harness are in place. The first live runs, on the development partition only, are in `evals/results/prompt-v1/`; the system prompt changed after them (see "Evaluation log"), so they describe the previous prompt. The held-out partition has not been run.
+The corpus, the retriever, the agent, the citation verifier and the evaluation harness are in place. Live runs on the development partition with the current prompt are in `evals/results/`; the first ones, with the previous prompt, are in `evals/results/prompt-v1/` (see "Evaluation log"). The held-out partition has not been run.
 
 ## What is here
 
@@ -26,7 +26,7 @@ python -I -m unittest -v
 python -I scripts/check_leaks.py
 ```
 
-The offline evaluation replays a cassette. The one in `evals/cassettes/` for the current prompt is `scripted-desarrollo.jsonl`, recorded with the scripted stand-in; it tests the pipeline and its numbers say nothing about any model:
+The offline evaluation replays a cassette. `evals/cassettes/` holds three for the current prompt: `claude-haiku-5-5-desarrollo.jsonl` and `claude-sonnet-5-5-desarrollo.jsonl`, recorded live on 2026-12-06, and `scripted-desarrollo.jsonl`, recorded with the scripted stand-in, which tests the pipeline and whose numbers say nothing about any model:
 
 ```
 python -I evals/run_eval.py --backend replay --partition desarrollo --model scripted
@@ -71,6 +71,7 @@ A failed check gives the model one retry, inside the limit of 6 model calls. A s
 
 - 2026-12-06. Manual review added. The table used to count every answer to S01 (no answer in the law, but a rubric that accepts an answer with the right caveats) as answered without basis, while the text listed them as not scored. Six verdicts were loaded for those answers and both reports were rebuilt from the cassettes; outside S01 no number changed.
 - 2026-12-06, after seeing the development results. One rule was added to the system prompt of both variants: when the answer is that the law does not contain something, say it as a limit of the text consulted and warn that it could be in another rule the system does not review (a decree, a regulation, a resolution or another law). The rule is generic; it names no question and no topic. This is tuning on the development partition, done before the single run of the held-out partition. The development runs have to be recorded again with this prompt.
+- 2026-12-06. Development runs recorded again with the current prompt, Haiku 5.5 and Sonnet 5.5, 3 repeats each; reports in `evals/results/`. Six new manual verdicts on S01, all pass: every answer now says the law text has no border rate and that another rule could have one. Haiku cited the expected article in 28 of 30 answerable runs, against 30 of 30 before; the two misses are colloquial questions (C09 and C14) that already varied between repeats, and the new rule only changes what is said when the law lacks something, so this is most likely run-to-run variation. With 3 repeats that is an inference, not a measured effect.
 
 ## Limits
 
