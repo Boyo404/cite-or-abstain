@@ -116,7 +116,7 @@ A failed check gives the model one retry, inside the limit of 6 model calls. A s
 - 2026-12-06. First live runs on the development partition, Haiku 5.5 and Sonnet 5.5, 3 repeats each. Cassettes in `evals/cassettes/prompt-v1/`, reports in `evals/results/prompt-v1/`. They replay only with the code up to the commit that archived them, because a cassette is tied to the exact requests, system prompt included:
 
   ```
-  git checkout a31116d   # "Keep the first dev runs as prompt-v1"
+  git checkout 6ca8de6   # "Keep the first dev runs as prompt-v1"
   python -I evals/run_eval.py --backend replay --cassette evals/cassettes/prompt-v1/claude-haiku-5-5-desarrollo.jsonl --repeats 3
   ```
 
